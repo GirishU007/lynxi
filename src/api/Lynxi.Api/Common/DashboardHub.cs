@@ -24,8 +24,8 @@ public sealed class DashboardHub : Hub<IDashboardClient>
 
     public override async Task OnConnectedAsync()
     {
-        var practice = Context.User?.FindFirst(IdentityMiddleware.PracticeClaim)?.Value ?? throw new HubException("No practice.");
-        await Groups.AddToGroupAsync(Context.ConnectionId, Group(Guid.Parse(practice)));
+        var practice = IdentityMiddleware.PracticeOf(Context.User) ?? throw new HubException("No practice.");
+        await Groups.AddToGroupAsync(Context.ConnectionId, Group(practice));
         await base.OnConnectedAsync();
     }
 }

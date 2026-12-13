@@ -91,6 +91,17 @@ public class ClinicianApiTests(ApiFixture api)
         await api.Client().PostAsync(Child(ApiFixture.Lea, "/prescriptions"), new ChangeRegimeRequest(PatchingRegime.AllDay, null)).StatusAsync(HttpStatusCode.Unauthorized);
 
         var changed = await orthoptist.PostAsync(Child(ApiFixture.Lea, "/prescriptions"), new ChangeRegimeRequest(PatchingRegime.AllDay, null)).ReadAsync<ChildDetailDto>(); // SME Q17
+
+        // Two clinicians, or a double click, at the same moment: one change is saved and the child has one plan.
+        var doctor = api.Ophthalmologist();
+        var race = await Task.WhenAll(
+            doctor.PostAsync(Child(ApiFixture.Lea, "/prescriptions"), new ChangeRegimeRequest(PatchingRegime.SchoolHours, null)),
+            doctor.PostAsync(Child(ApiFixture.Lea, "/prescriptions"), new ChangeRegimeRequest(PatchingRegime.SchoolHours, null)),
+            orthoptist.PostAsync(Child(ApiFixture.Lea, "/prescriptions"), new ChangeRegimeRequest(PatchingRegime.DayAndNight, null)));
+        Assert.Contains(race, r => r.IsSuccessStatusCode);
+        Assert.All(race.Where(r => !r.IsSuccessStatusCode), r => Assert.Contains((int)r.StatusCode, new[] { 409, 422 }));
+        await using var db = api.OwnerContext();
+        Assert.Equal(1, await db.Prescriptions.IgnoreQueryFilters().CountAsync(p => p.ChildId == ApiFixture.Lea && p.EndDate == null, Ct));
         Assert.Equal(PatchingRegime.AllDay, changed.Summary.Regime);
         Assert.Equal("Marion Delmas", changed.Instruction!.ClinicianName);
     }
@@ -176,6 +187,16 @@ public class ClinicianApiTests(ApiFixture api)
 
         await api.Client("someone.else@lynxi.example", "Parent").PostAsync("/api/invites/redeem", new RedeemInviteRequest(created.Invite.Code, "Someone Else", "Father")).RefusedAsync(RuleViolation.InviteNotValid);
         await doctor.PostAsync(Child(zoe.Summary.Id, "/invite"), new { }).StatusAsync(HttpStatusCode.Conflict); // one guardian account per child in this version
+
+        // A second code replaces the first, and a code past its 14 days is refused.
+        var second = await doctor.PostAsync("/api/children", request with { FirstName = "Hugo" }).ReadAsync<ChildCreatedDto>();
+        var fresh = await doctor.PostAsync(Child(second.Child.Summary.Id, "/invite"), new { }).ReadAsync<InviteDto>();
+        var late = api.Client("late.parent@lynxi.example", "Parent");
+        await late.PostAsync("/api/invites/redeem", new RedeemInviteRequest(second.Invite.Code, "Late Parent", "Father")).RefusedAsync(RuleViolation.InviteNotValid);
+        api.Clock.Now = TestClock.Start.AddDays(15);
+        await late.PostAsync("/api/invites/redeem", new RedeemInviteRequest(fresh.Code, "Late Parent", "Father")).RefusedAsync(RuleViolation.InviteNotValid);
+        api.Clock.Now = TestClock.Start.AddDays(13);
+        await late.PostAsync("/api/invites/redeem", new RedeemInviteRequest(fresh.Code, "Late Parent", "Father")).ReadAsync<RedeemInviteResponse>();
     }
 
     [Fact(DisplayName = "A1: the bell holds one alert per child needing attention; a new silence raises one more, once; marking it read sticks")]
@@ -198,6 +219,7 @@ public class ClinicianApiTests(ApiFixture api)
         Assert.DoesNotContain(await api.Client(ApiFixture.OtherDoctor, "Ophthalmologist").GetAsync<List<AlertDto>>("/api/alerts"), a => a.ChildFirstName == "Léa");
         Assert.Equal(0, await evaluator.RunAsync(Ct)); // once per run of silent days
 
+        await api.Orthoptist().PostAsync($"/api/alerts/{mine[0].Id}/read", new { }).StatusAsync(HttpStatusCode.NotFound); // not in her bell
         await vasseur.PostAsync($"/api/alerts/{mine[0].Id}/read", new { }).StatusAsync(HttpStatusCode.NoContent);
         Assert.NotNull((await vasseur.GetAsync<List<AlertDto>>("/api/alerts")).Single(a => a.Id == mine[0].Id).ReadAt);
     }

@@ -25,7 +25,11 @@ public sealed class AlertEvaluator(IServiceScopeFactory scopes, TimeProvider tim
             practices = await scope.ServiceProvider.GetRequiredService<LynxiDbContext>().PracticesAsync(ct);
 
         var raised = 0;
-        foreach (var practice in practices) raised += await RunAsync(practice, ct);
+        foreach (var practice in practices)
+        {
+            try { raised += await RunAsync(practice, ct); }
+            catch (Exception e) when (e is not OperationCanceledException) { logger.LogError(e, "Alert evaluation failed for practice {Practice}; the others continue.", practice.Id); }
+        }
         if (raised > 0) logger.LogInformation("Raised {Count} clinician alert(s).", raised);
         return raised;
     }

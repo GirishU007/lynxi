@@ -60,7 +60,8 @@ public static class Alerts
 {
     /// <summary>
     /// The first day of the unbroken run of days, ending today, on which the child carried this flag. Null when the flag is not raised today.
-    /// The clinician is alerted once per run: a new alert is due only when none was raised since this day. Looks back at most 28 days.
+    /// The clinician is alerted once per run: a new alert is due only when none was raised since this day. Looks back at most 28 days,
+    /// so a flag that never clears alerts again about every four weeks. Decision: that repeat is wanted as a reminder.
     /// </summary>
     public static DateOnly? EpisodeStart(TreatmentSnapshot p, DateOnly today, FlagCode code)
     {

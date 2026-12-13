@@ -157,7 +157,7 @@ public class RowLevelSecurityTests(DatabaseFixture fixture)
     [Fact(DisplayName = "rule 3: the practice admin reads the plan but cannot write it; a prescriber can")]
     public async Task OnlyPrescribersWriteThePlan()
     {
-        const string insert = "INSERT INTO prescriptions (id, practice_id, child_id, course_id, clinician_id, regime, patch_type, start_date) SELECT gen_random_uuid(), practice_id, child_id, course_id, clinician_id, 'AllDay', patch_type, '2026-12-01' FROM prescriptions WHERE child_id = {0} LIMIT 1";
+        const string insert = "INSERT INTO prescriptions (id, practice_id, child_id, course_id, clinician_id, regime, patch_type, start_date, end_date) SELECT gen_random_uuid(), practice_id, child_id, course_id, clinician_id, 'AllDay', patch_type, '2026-10-01', '2026-11-01' FROM prescriptions WHERE child_id = {0} LIMIT 1";
         Assert.Equal(2, await As(Admin(PracticeA), db => db.Prescriptions.CountAsync(Ct)));
         var ex = await Assert.ThrowsAsync<PostgresException>(() => As(Admin(PracticeA), db => db.Database.ExecuteSqlRawAsync(insert, [ChildNoah], Ct)));
         Assert.Equal(PostgresErrorCodes.InsufficientPrivilege, ex.SqlState);

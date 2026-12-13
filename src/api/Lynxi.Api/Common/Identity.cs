@@ -54,6 +54,12 @@ public sealed class IdentityMiddleware(RequestDelegate next)
 {
     public const string PracticeClaim = "lynxi_practice";
 
+    /// <summary>Marks the identity this middleware adds, so a claim of the same name inside a token is never believed.</summary>
+    public const string LynxiIdentity = "lynxi";
+
+    public static Guid? PracticeOf(ClaimsPrincipal? principal) =>
+        principal?.Identities.FirstOrDefault(i => i.AuthenticationType == LynxiIdentity)?.FindFirst(PracticeClaim) is { } claim ? Guid.Parse(claim.Value) : null;
+
     public async Task InvokeAsync(HttpContext context, CurrentUser user, TenantContext tenant, LynxiDbContext db)
     {
         if (context.User.Identity is { IsAuthenticated: true, Name: { Length: > 0 } login })
@@ -63,7 +69,7 @@ public sealed class IdentityMiddleware(RequestDelegate next)
             {
                 user.Set(login, row);
                 // The hub reads the practice from the principal: a long-lived connection does not keep this request's services.
-                context.User.AddIdentity(new ClaimsIdentity([new Claim(PracticeClaim, row.PracticeId.ToString())]));
+                context.User.AddIdentity(new ClaimsIdentity([new Claim(PracticeClaim, row.PracticeId.ToString())], LynxiIdentity));
                 if (user.Kind == UserKind.Clinician) tenant.ActAsStaff(row.PracticeId, login, user.IsPrescriber);
                 else tenant.ActAsParent(row.PracticeId, row.Id, login);
             }

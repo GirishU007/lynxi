@@ -873,6 +873,11 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_prescriptions");
 
+                    b.HasIndex("CourseId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_prescriptions_course_id")
+                        .HasFilter("end_date IS NULL");
+
                     b.HasIndex("PracticeId", "ChildId")
                         .HasDatabaseName("ix_prescriptions_practice_id_child_id");
 
@@ -986,6 +991,10 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("PracticeId", "ChildId")
                         .HasDatabaseName("ix_sticker_awards_practice_id_child_id");
+
+                    b.HasIndex("ChildId", "Day", "IsBonus")
+                        .IsUnique()
+                        .HasDatabaseName("ix_sticker_awards_child_id_day_is_bonus");
 
                     b.ToTable("sticker_awards", (string)null);
                 });

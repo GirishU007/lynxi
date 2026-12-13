@@ -57,9 +57,10 @@ public static class ReadEndpoints
             .ToListAsync(ct));
     }
 
-    private static async Task<Results<NoContent, NotFound>> MarkRead(Guid id, LynxiDbContext db, PracticeClock clock, CancellationToken ct)
+    /// <summary>Only the people who see an alert in their bell can mark it read.</summary>
+    private static async Task<Results<NoContent, NotFound>> MarkRead(Guid id, LynxiDbContext db, CurrentUser user, PracticeClock clock, CancellationToken ct)
     {
-        if (await db.ClinicianAlerts.FirstOrDefaultAsync(a => a.Id == id, ct) is not { } alert) return TypedResults.NotFound();
+        if (await db.ClinicianAlerts.FirstOrDefaultAsync(a => a.Id == id && (!user.IsPrescriber || a.ClinicianId == user.Id), ct) is not { } alert) return TypedResults.NotFound();
         alert.ReadAt ??= clock.Now;
         await db.SaveChangesAsync(ct);
         return TypedResults.NoContent();

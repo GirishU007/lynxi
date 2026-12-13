@@ -62,6 +62,8 @@ public class LynxiDbContext(DbContextOptions<LynxiDbContext> options, TenantCont
         b.Entity<StickerAward>().HasIndex(x => new { x.ChildId, x.Day });
         b.Entity<Invite>().HasIndex(x => x.CodeHash).IsUnique();
         b.Entity<Device>().HasIndex(x => x.Token).IsUnique();
+        b.Entity<Prescription>().HasIndex(x => x.CourseId).HasFilter("end_date IS NULL").IsUnique(); // one open plan per child, whatever two clinicians click at once
+        b.Entity<StickerAward>().HasIndex(x => new { x.ChildId, x.Day, x.IsBonus }).IsUnique(); // the gift opens once a day
         b.Entity<FamilyInstruction>().HasIndex(x => new { x.ChildId, x.SentAt });
         b.Entity<ClinicianAlert>().HasIndex(x => new { x.ClinicianId, x.RaisedAt });
         b.Entity<AuditEntry>().HasIndex(x => new { x.PracticeId, x.OccurredAt });

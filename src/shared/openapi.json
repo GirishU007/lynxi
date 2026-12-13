@@ -711,7 +711,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ParentTodayDto"
+                  "$ref": "#/components/schemas/SyncSessionsResponse"
                 }
               }
             }
@@ -725,16 +725,6 @@
               "application/problem+json": {
                 "schema": {
                   "$ref": "#/components/schemas/HttpValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Unprocessable Entity",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -2394,6 +2384,22 @@
           }
         }
       },
+      "RefusedSession": {
+        "required": [
+          "id",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/RuleViolation"
+          }
+        }
+      },
       "RegisterDeviceRequest": {
         "required": [
           "token",
@@ -2472,6 +2478,25 @@
             "type": "boolean"
           }
         }
+      },
+      "RuleViolation": {
+        "enum": [
+          "NotInPatchingPhase",
+          "SameRegime",
+          "UnknownRegime",
+          "UnknownFilter",
+          "InvalidSessionMinutes",
+          "SessionTooLong",
+          "SessionNotToday",
+          "SessionOutOfRange",
+          "SessionOverlaps",
+          "AcuityRequired",
+          "ControlAlreadyRecorded",
+          "NotInConsolidationPhase",
+          "FinalControlMissing",
+          "GiftNotAvailable",
+          "InviteNotValid"
+        ]
       },
       "SessionDto": {
         "required": [
@@ -2566,6 +2591,24 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TimerSessionInput"
+            }
+          }
+        }
+      },
+      "SyncSessionsResponse": {
+        "required": [
+          "today",
+          "refused"
+        ],
+        "type": "object",
+        "properties": {
+          "today": {
+            "$ref": "#/components/schemas/ParentTodayDto"
+          },
+          "refused": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RefusedSession"
             }
           }
         }

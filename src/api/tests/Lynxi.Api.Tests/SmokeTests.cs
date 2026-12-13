@@ -50,5 +50,13 @@ public class SmokeTests
         var me = await response.Content.ReadFromJsonAsync<MeResponse>(ApiFixture.Json, Ct);
         Assert.Equal(login, me!.Login);
         Assert.Contains(role, me.Roles);
+        Assert.NotEqual(Common.UserKind.Unknown, me.Kind); // the seeded practice knows this sign-in
+
+        // The real token reaches real data: the eight demo children for staff, their own child for a parent.
+        using var data = new HttpRequestMessage(HttpMethod.Get, Api + (role == "Parent" ? "/api/me/child" : "/api/children"));
+        data.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+        var body = await (await http.SendAsync(data, Ct)).Content.ReadFromJsonAsync<JsonElement>(Ct);
+        if (role == "Parent") Assert.Equal("Léa", body.GetProperty("firstName").GetString());
+        else Assert.Equal(8, body.GetArrayLength());
     }
 }

@@ -20,24 +20,29 @@ public static class DirectoryFunctions
     public const string Create = $$"""
         CREATE FUNCTION app_resolve_login(p_login text)
         RETURNS TABLE (is_clinician boolean, id uuid, practice_id uuid, role text, name text, practice_name text, time_zone text)
-        LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+        LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_temp AS $$
           SELECT true, c.id, c.practice_id, c.role::text, c.name::text, p.name::text, p.time_zone::text FROM clinicians c JOIN practices p ON p.id = c.practice_id WHERE c.login = p_login
           UNION ALL
           SELECT false, g.id, g.practice_id, 'Parent', g.name::text, p.name::text, p.time_zone::text FROM guardians g JOIN practices p ON p.id = g.practice_id WHERE g.login = p_login
         $$;
 
         CREATE FUNCTION app_practices() RETURNS TABLE (id uuid, time_zone text)
-        LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$ SELECT p.id, p.time_zone::text FROM practices p $$;
+        LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_temp AS $$ SELECT p.id, p.time_zone::text FROM practices p $$;
+
+        -- A phone that changes hands: forgets whoever registered this push token before, so the next sign-in can register it.
+        CREATE FUNCTION app_release_device(p_token text) RETURNS void
+        LANGUAGE sql SECURITY DEFINER SET search_path = public, pg_temp AS $$ DELETE FROM devices WHERE token = p_token $$;
 
         -- Links a signed-in person to a child with a one-time code. Returns the child's id, or null when the code is unknown, used or expired,
         -- or when the sign-in name already belongs to a clinician or to a guardian of another practice.
         CREATE FUNCTION app_redeem_invite(p_code_hash text, p_login text, p_name text, p_relation text, p_now timestamptz) RETURNS uuid
-        LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+        LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp AS $$
         DECLARE inv invites%ROWTYPE; g_id uuid; g_practice uuid;
         BEGIN
           SELECT * INTO inv FROM invites WHERE code_hash = p_code_hash AND used_at IS NULL AND expires_at > p_now FOR UPDATE;
           IF NOT FOUND THEN RETURN NULL; END IF;
           IF EXISTS (SELECT 1 FROM clinicians WHERE login = p_login) THEN RETURN NULL; END IF;
+          IF EXISTS (SELECT 1 FROM care_links WHERE child_id = inv.child_id) THEN RETURN NULL; END IF; -- one guardian account per child in this version
           SELECT id, practice_id INTO g_id, g_practice FROM guardians WHERE login = p_login;
           IF g_id IS NULL THEN
             g_id := gen_random_uuid();
@@ -52,11 +57,11 @@ public static class DirectoryFunctions
           RETURN inv.child_id;
         END $$;
 
-        REVOKE ALL ON FUNCTION app_resolve_login(text), app_practices(), app_redeem_invite(text, text, text, text, timestamptz) FROM PUBLIC;
-        GRANT EXECUTE ON FUNCTION app_resolve_login(text), app_practices(), app_redeem_invite(text, text, text, text, timestamptz) TO {{Rls.AppRole}};
+        REVOKE ALL ON FUNCTION app_resolve_login(text), app_practices(), app_release_device(text), app_redeem_invite(text, text, text, text, timestamptz) FROM PUBLIC;
+        GRANT EXECUTE ON FUNCTION app_resolve_login(text), app_practices(), app_release_device(text), app_redeem_invite(text, text, text, text, timestamptz) TO {{Rls.AppRole}};
         """;
 
-    public const string Drop = "DROP FUNCTION app_redeem_invite(text, text, text, text, timestamptz); DROP FUNCTION app_practices(); DROP FUNCTION app_resolve_login(text);";
+    public const string Drop = "DROP FUNCTION app_release_device(text); DROP FUNCTION app_redeem_invite(text, text, text, text, timestamptz); DROP FUNCTION app_practices(); DROP FUNCTION app_resolve_login(text);";
 
     /// <summary>Finds the clinician or guardian with this sign-in name, in any practice. Null when nobody has it.</summary>
     public static async Task<ResolvedLogin?> ResolveLoginAsync(this LynxiDbContext db, string login, CancellationToken ct)
@@ -83,6 +88,13 @@ public static class DirectoryFunctions
         await using var command = await CommandAsync(db, "SELECT app_redeem_invite(@hash, @login, @name, @relation, @now)", ct,
             ("hash", codeHash), ("login", login), ("name", name), ("relation", relation), ("now", now.ToUniversalTime()));
         return await command.ExecuteScalarAsync(ct) as Guid?;
+    }
+
+    /// <summary>Removes a push token whoever registered it, so a shared or handed-on phone follows the person now signed in.</summary>
+    public static async Task ReleaseDeviceAsync(this LynxiDbContext db, string token, CancellationToken ct)
+    {
+        await using var command = await CommandAsync(db, "SELECT app_release_device(@token)", ct, ("token", token));
+        await command.ExecuteNonQueryAsync(ct);
     }
 
     private static async Task<NpgsqlCommand> CommandAsync(LynxiDbContext db, string sql, CancellationToken ct, params (string Name, object Value)[] parameters)

@@ -567,6 +567,32 @@ export interface RedeemInviteResponse {
   childId: string;
 }
 
+export type RuleViolation = typeof RuleViolation[keyof typeof RuleViolation];
+
+
+export const RuleViolation = {
+  NotInPatchingPhase: 'NotInPatchingPhase',
+  SameRegime: 'SameRegime',
+  UnknownRegime: 'UnknownRegime',
+  UnknownFilter: 'UnknownFilter',
+  InvalidSessionMinutes: 'InvalidSessionMinutes',
+  SessionTooLong: 'SessionTooLong',
+  SessionNotToday: 'SessionNotToday',
+  SessionOutOfRange: 'SessionOutOfRange',
+  SessionOverlaps: 'SessionOverlaps',
+  AcuityRequired: 'AcuityRequired',
+  ControlAlreadyRecorded: 'ControlAlreadyRecorded',
+  NotInConsolidationPhase: 'NotInConsolidationPhase',
+  FinalControlMissing: 'FinalControlMissing',
+  GiftNotAvailable: 'GiftNotAvailable',
+  InviteNotValid: 'InviteNotValid',
+} as const;
+
+export interface RefusedSession {
+  id: string;
+  reason: RuleViolation;
+}
+
 export interface RegisterDeviceRequest {
   token: string;
   platform: string;
@@ -602,6 +628,11 @@ export interface TimerSessionInput {
 
 export interface SyncSessionsRequest {
   sessions: TimerSessionInput[];
+}
+
+export interface SyncSessionsResponse {
+  today: ParentTodayDto;
+  refused: RefusedSession[];
 }
 
 export type ListChildrenParams = {
@@ -1334,7 +1365,7 @@ export const registerDevice = async (registerDeviceRequest: RegisterDeviceReques
 
 
 export type syncSessionsResponse200 = {
-  data: ParentTodayDto
+  data: SyncSessionsResponse
   status: 200
 }
 
@@ -1348,15 +1379,10 @@ export type syncSessionsResponse404 = {
   status: 404
 }
 
-export type syncSessionsResponse422 = {
-  data: ProblemDetails
-  status: 422
-}
-
 export type syncSessionsResponseSuccess = (syncSessionsResponse200) & {
   headers: Headers;
 };
-export type syncSessionsResponseError = (syncSessionsResponse400 | syncSessionsResponse404 | syncSessionsResponse422) & {
+export type syncSessionsResponseError = (syncSessionsResponse400 | syncSessionsResponse404) & {
   headers: Headers;
 };
 

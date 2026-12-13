@@ -13,6 +13,7 @@ You need Docker Desktop (running), the .NET 10 SDK and PowerShell. From the repo
 
 ```powershell
 # 1. Start PostgreSQL, Redis, Keycloak and the API. The first start takes a few minutes: Keycloak builds itself.
+#    A one-shot step creates the tables and, in an empty database, the fictional demo practice with its eight children.
 docker compose -f infra/docker-compose.yml up -d --build
 
 # 2. Create the demo sign-ins (three staff, eight fictional families). Choose your own password.
@@ -32,7 +33,16 @@ dotnet test src/api --nologo
 
 Ports 8180 and 15432 are used because 8080 and 5432 are often taken; change them with `LYNXI_KC_PORT` and `LYNXI_PG_PORT`. With no `infra/.env` file the stack uses local-only passwords and listens on this machine only. Before running it anywhere else, copy `infra/env.example` to `infra/.env` and set real values. Stop with `docker compose -f infra/docker-compose.yml down` (add `-v` to wipe the data).
 
-Demo sign-ins are `claire.vasseur@lynxi.example` (ophthalmologist), `marion.delmas@lynxi.example` (orthoptist), `admin@lynxi.example` and one per family, for example `camille.martin@lynxi.example`. There is no screen to sign in to yet: the web dashboard is Phase 3 and the parent app Phase 4.
+Demo sign-ins are `claire.vasseur@lynxi.example` (ophthalmologist), `marion.delmas@lynxi.example` (orthoptist), `admin@lynxi.example` and one per family, for example `camille.martin@lynxi.example`. There is no screen to sign in to yet: the web dashboard is Phase 3 and the parent app Phase 4. Until then the API can be explored from `http://localhost:5080/openapi/v1.json`.
+
+```powershell
+# Put the demo data back to its starting point, dated today (wipes every table, made-up data only).
+docker compose -f infra/docker-compose.yml run --rm migrate --seed=always
+
+# After changing an endpoint or a response: rewrite the contract, then regenerate the TypeScript client.
+$env:LYNXI_UPDATE_OPENAPI = "1"; dotnet test src/api --nologo; Remove-Item Env:LYNXI_UPDATE_OPENAPI
+cd src/shared/api-client; npm ci; npm run generate; cd ../../..
+```
 
 ---
 

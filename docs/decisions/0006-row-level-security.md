@@ -30,3 +30,10 @@ Option 1.
 - Hangfire's own tables hold job arguments; jobs take ids only, never names or clinical values.
 - Every new table needs a policy or an allow-list entry; a test lists tables with neither and fails.
 - Free text is the remaining way acuity could reach a family: a clinician can type a result into the message that goes with a regime change. No policy can stop that. The form says the family will read the message, and the limit is written in the demo script.
+
+## Addendum, Phase 2 (13 Dec 2026)
+
+- The request filter exists: every `/api` request runs in one transaction, opened after the sign-in name is matched to a row.
+- Three questions must be answered before the API knows its practice, when the policies show it nothing: who a sign-in name is, whether an invitation code is good, and which practices the hourly job should visit. Each is a `SECURITY DEFINER` function with a fixed search path, executable by the application role only, returning only named columns. They rely on their owner bypassing row-level security. In Docker Compose and in tests the owner is a superuser. A hosted database whose owner is not a superuser needs `BYPASSRLS` on the owner; to check in Phase 6.
+- The hourly job acts as staff of one practice at a time, not as a role that sees everything.
+- Hangfire's tables live in their own schema, installed by the migrate step. They hold job names and practice ids.

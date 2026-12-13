@@ -93,18 +93,18 @@ The prototype's `app/src/core/domain.js` is the executable specification for `Ly
 
 ### 1.3 Background work
 
-| Job | Trigger | Does |
+Flags, status and adherence are computed on every read and never stored, so most of what the first draft listed as jobs needs none: an unseen change or an overdue control shows the moment the page is read.
+
+| Work | Where | Does |
 | --- | --- | --- |
-| Evaluate flags | After each session sync and nightly | Recomputes status; on a change to "needs attention", queues a clinician alert |
-| Clinician alert (SME Q16) | Queued by the job above | Push or SMS to the lead clinician; content carries no health detail |
-| Daily reminder | Per guardian, at their chosen time | Push to the parent |
-| Unseen change | Nightly | Flags regime changes not confirmed after 3 days |
-| Overdue control | Nightly | Flags controls 7 days past due |
-| Midnight split | On sync | Splits a session that crosses midnight into per-day sessions |
+| Clinician alert (SME Q16) | Hangfire, hourly, inside the API process | For each practice, records one alert for the lead clinician per run of days on which a child carries a high flag, and tells open dashboards |
+| Midnight split | In the session sync request | Cuts a timer run at the practice's midnight, capped at 24 hours |
+| New instruction | After the clinician's change is saved | Push to the family's phones; the text carries no health detail |
+| End-of-time alarm, daily reminder | On the phone | Local notifications (Decision, 13 Dec 2026), so they fire offline |
 
 ### 1.4 Multi-tenancy
 
-One database, shared schema, **row-level security by practice**. Every clinical table carries `practice_id`. The API sets `app.practice_id` and `app.user_id` on the connection from the validated token; PostgreSQL policies restrict every query to that practice, and guardians to children they hold a care link for. EF Core global query filters repeat the rule as a second line of defence. A schema per practice was rejected for now: it complicates migrations and brings no benefit at pilot scale.
+One database, shared schema, **row-level security by practice**. Every clinical table carries `practice_id`. The API sets `app.practice_id`, `app.role`, `app.guardian_id` and `app.user_id` for each transaction after matching the token's sign-in name to its own clinician or guardian row; PostgreSQL policies restrict every query to that practice, and guardians to children they hold a care link for. EF Core global query filters repeat the rule as a second line of defence. A schema per practice was rejected for now: it complicates migrations and brings no benefit at pilot scale.
 
 ### 1.5 Identity
 
@@ -313,41 +313,52 @@ erDiagram
 
 ## 3. API and integration contracts
 
-DTO records are in `backend-contracts/Dtos.cs`. Each row lists the prototype function (`app/src/mocks/api.js`) it replaces.
+Built in Phase 2. The contract is `src/shared/openapi.json`, written from the running API by its tests; the TypeScript client in `src/shared/api-client` is generated from that file. Request and response records live beside their endpoints in `src/api/Lynxi.Api/Features/`. `reference/backend-contracts/Dtos.cs` was the starting point and is no longer the source.
 
 ### 3.1 REST endpoints
 
-| Method and path | Role | Request → response | Replaces |
-| --- | --- | --- | --- |
-| `GET /api/children` | Clinician | query: status, clinicianId, q → `ChildSummaryDto[]` | `patients()` |
-| `GET /api/children/{id}` | Clinician | → `ChildDetailDto` | `patient()` |
-| `GET /api/me/child` | Guardian | → `ParentTodayDto` | `parentPatient()` |
-| `POST /api/children/{id}/sessions` | Guardian | `SyncSessionsRequest` → `ParentTodayDto` | `logTimerSession()` |
-| `DELETE /api/children/{id}/sessions/{sessionId}` | Guardian | → 204; today's sessions only | `deleteSession()` |
-| `POST /api/children/{id}/day-reports` | Guardian | `ReportHardDayRequest` → `HardDayResponse` (skin tips or bonus) | `reportDay()` |
-| `POST /api/children/{id}/gift` | Guardian | → `GiftResponse` | `openGift()` |
-| `POST /api/children/{id}/prescriptions` | Orthoptist, ophthalmologist | `ChangeRegimeRequest` → `ChildDetailDto` | `changeRegime()` |
-| `POST /api/children/{id}/prescriptions/current/acknowledge` | Guardian | → 204 | `acknowledgeUpdate()` |
-| `POST /api/children/{id}/visits` | Clinician | `RecordVisitRequest` → `ChildDetailDto` | `recordControl()` |
-| `POST /api/children/{id}/consolidation` | Clinician | `StartConsolidationRequest` → `ChildDetailDto` | `startConsolidation()` |
-| `POST /api/children/{id}/complete` | Clinician | → `ChildDetailDto` | `completeTreatment()` |
-| `POST /api/children/{id}/notes` | Clinician | `AddNoteRequest` → 201 | `addNote()` |
-| `POST /api/invites` | Clinician | `InviteFamilyRequest` → `InviteDto` | not in prototype |
+"Prescriber" means orthoptist or ophthalmologist (SME Q17). "Staff" adds the practice admin, who reads and cannot change a plan.
 
-Rule violations return `422` with a `ProblemDetails` body whose `code` matches a `RuleViolation` value (for example `SameRegime`, `NotInPatchingPhase`, `AcuityRequired`, `FinalControlMissing`), so both clients can show the same plain message.
+| Method and path | Who | Answers | Replaces in the prototype |
+| --- | --- | --- | --- |
+| `GET /api/me` | Anyone signed in | Who the API takes them for; `Unknown` until an invitation is redeemed | not in prototype |
+| `GET /api/children` | Staff | The list; filters `status`, `clinicianId`, `q` combine | `patients()` |
+| `GET /api/children/{id}` | Staff | The child's page | `patient()` |
+| `GET /api/clinicians` | Staff | The practice's clinicians | `clinicians()` |
+| `GET /api/alerts`, `POST /api/alerts/{id}/read` | Staff | The bell | bell on the list |
+| `POST /api/children` | Prescriber | First visit: child, baseline, regime; returns the page and a one-time invitation code | not in prototype |
+| `POST /api/children/{id}/prescriptions` | Prescriber | Change the regime | `changeRegime()` |
+| `POST /api/children/{id}/visits` | Prescriber | Record a control or the final control | `recordControl()` |
+| `POST /api/children/{id}/consolidation` | Prescriber | Start consolidation | `startConsolidation()` |
+| `POST /api/children/{id}/complete` | Prescriber | Close the course | `completeTreatment()` |
+| `POST /api/children/{id}/notes` | Prescriber | Add a note | `addNote()` |
+| `POST /api/children/{id}/invite` | Prescriber | A fresh code while no family is linked | not in prototype |
+| `POST /api/invites/redeem` | Signed in with the Parent role | Link this sign-in to the child | not in prototype |
+| `GET /api/me/child` | Parent | Everything the parent app shows; no acuity, test, note, flag or status | `parentPatient()` |
+| `POST /api/children/{id}/sessions` | Parent | Save timer runs; safe to send twice; each refused run is listed with its reason and the rest are saved | `logTimerSession()` |
+| `DELETE /api/children/{id}/sessions/{sessionId}` | Parent | Remove a session of today | `deleteSession()` |
+| `POST /api/children/{id}/day-reports` | Parent | Hard day; skin tips as codes, or the bonus | `reportDay()` |
+| `POST /api/children/{id}/gift` | Parent | Open today's gift | `openGift()` |
+| `POST /api/children/{id}/instructions/current/acknowledge` | Parent | "I have read this" | `acknowledgeUpdate()` |
+| `PUT /api/children/{id}/treat`, `PUT /api/children/{id}/reminder` | Parent | Treat and reminder time | `setTreat()`, `setReminder()` |
+| `POST /api/me/devices` | Parent | Register the phone for push | not in prototype |
+
+A refused rule answers `422` with a `code` from `RuleViolation` (for example `SameRegime`, `AcuityRequired`, `FinalControlMissing`, `GiftNotAvailable`). A malformed request answers `400`. The API returns codes and numbers; each app words the sentence in French or English (ADR 0007). A child outside the caller's practice or family answers `404`, the same as a child that does not exist.
+
+Every `/api` request runs in one database transaction, which is what carries the practice and role to the row-level security policies. The response is written only after the commit.
 
 ### 3.2 SignalR
 
-`/hubs/dashboard`, clinicians only, one group per practice.
+`/hubs/dashboard`, staff only, one group per practice. Events carry ids, never clinical data; the dashboard fetches what changed through the endpoints above.
 
 | Event | Payload | When |
 | --- | --- | --- |
-| `ChildUpdated` | `ChildSummaryDto` | A session syncs, a report arrives, a family confirms a change |
-| `AlertRaised` | `ClinicianAlertDto` | A child becomes "needs attention" |
+| `ChildUpdated` | child id | A session syncs, a report arrives, a family confirms, a clinician changes something |
+| `AlertRaised` | alert id, child id, lead clinician id | The hourly job finds a child who newly needs attention |
 
 ### 3.3 Contract sharing
 
-The API emits its OpenAPI document at build time. A script regenerates `packages/api-client` (Orval producing typed fetch functions, or NSwag; pick one at build start) and CI fails if the generated client is out of date. `backend-contracts/` is the hand-written seed for `Lynxi.Contracts`; once the API exists, the generated client is the only TypeScript source of DTO types.
+`dotnet test` compares the API's OpenAPI document with `src/shared/openapi.json` and fails when they differ; running the tests with `LYNXI_UPDATE_OPENAPI=1` rewrites the file. `npm run generate` in `src/shared/api-client` (Orval 8) then regenerates the typed fetch functions, and CI fails when the generated code is out of date. A test walks the contract and fails if any parent endpoint's answer can reach an acuity, test or note field.
 
 ### 3.4 Integration boundaries
 

@@ -4,8 +4,9 @@
 //
 // Two one-shot modes, run as the database owner by the "migrate" container and never by the serving API:
 //   --migrate=true           apply migrations and install the job tables
-//   --seed=true | empty      write the fictional demo practice (always, or only into an empty database)
+//   --seed=always | empty    write the fictional demo practice (wiping every table first, or only into an empty database)
 using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
 using FluentValidation;
 using Hangfire;
 using Hangfire.PostgreSql;
@@ -25,7 +26,11 @@ var config = builder.Configuration;
 if (config.GetValue("migrate", false) || config["seed"] is not null)
 {
     if (config.GetValue("migrate", false)) await InfrastructureServices.MigrateAsync(config);
-    if (config["seed"] is { } seed) await InfrastructureServices.SeedDemoAsync(config, onlyIfEmpty: seed == "empty", TimeProvider.System);
+    if (config["seed"] is { } seed)
+    {
+        if (seed is not ("always" or "empty")) throw new InvalidOperationException("--seed takes 'always' (wipe and rewrite the demo practice) or 'empty' (only into an empty database).");
+        await InfrastructureServices.SeedDemoAsync(config, onlyIfEmpty: seed == "empty", TimeProvider.System);
+    }
     return;
 }
 
@@ -34,10 +39,10 @@ builder.Services.AddOpenApi();
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new JsonStringEnumConverter())); // enums travel as their names (ADR 0007)
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddScoped<CurrentUser>().AddScoped<PracticeClock>().AddScoped<AfterCommit>().AddScoped<Dashboard>();
-builder.Services.AddScoped<ChildFiles>().AddScoped<Readers>().AddScoped<Notifier>().AddScoped<TransactionFilter>();
+builder.Services.AddScoped<ChildFiles>().AddScoped<Readers>().AddScoped<Notifier>();
 builder.Services.AddTransient<AlertEvaluator>();
 
-if (config.GetValue("Push:Expo:Enabled", false)) builder.Services.AddHttpClient<IPushSender, ExpoPushSender>();
+if (config.GetValue("Push:Expo:Enabled", false)) builder.Services.AddHttpClient<IPushSender, ExpoPushSender>(c => c.Timeout = TimeSpan.FromSeconds(5)); // a slow push must not hold the clinician's save
 else builder.Services.AddSingleton<IPushSender, LogOnlyPushSender>();
 
 // Live updates. With Redis configured, several API instances share one set of dashboard groups.
@@ -82,11 +87,20 @@ builder.Services
     });
 builder.Services.AddAuthorization(o => o.AddLynxiPolicies());
 
+// An invitation code is short enough to read aloud, so guessing is slowed: five tries a minute per sign-in name.
+builder.Services.AddRateLimiter(o =>
+{
+    o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    o.AddPolicy(FamilyEndpoints.RedeemLimit, context => RateLimitPartition.GetFixedWindowLimiter(
+        context.User.Identity?.Name ?? "anonymous", _ => new FixedWindowRateLimiterOptions { PermitLimit = 5, Window = TimeSpan.FromMinutes(1) }));
+});
+
 var app = builder.Build();
 
 app.UseAuthentication();
 app.UseMiddleware<IdentityMiddleware>();
 app.UseAuthorization();
+app.UseRateLimiter();
 if (app.Environment.IsDevelopment()) app.MapOpenApi(); // the generated client is built from it; it is not served on a hosted demo
 
 app.MapGet("/health", async (LynxiDbContext db, CancellationToken ct) =>

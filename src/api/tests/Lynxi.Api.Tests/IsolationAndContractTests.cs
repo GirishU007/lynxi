@@ -50,6 +50,21 @@ public class IsolationAndContractTests(ApiFixture api)
         await api.Ophthalmologist().GetAsync("/api/me/child", Ct).StatusAsync(HttpStatusCode.Forbidden);
     }
 
+    [Fact(DisplayName = "the live-update hub admits staff only, and a practice claim inside a token is not believed")]
+    public async Task HubIsForStaff()
+    {
+        await api.ResetAsync();
+        var negotiate = Common.DashboardHub.Path + "/negotiate?negotiateVersion=1";
+        await api.Client().PostAsync(negotiate, new { }).StatusAsync(HttpStatusCode.Unauthorized);
+        await api.Parent().PostAsync(negotiate, new { }).StatusAsync(HttpStatusCode.Forbidden);
+        await api.Client("nobody@lynxi.example", "Ophthalmologist").PostAsync(negotiate, new { }).StatusAsync(HttpStatusCode.Forbidden);
+        await api.Ophthalmologist().PostAsync(negotiate, new { }).StatusAsync(HttpStatusCode.OK);
+
+        var forged = new System.Security.Claims.ClaimsPrincipal(new System.Security.Claims.ClaimsIdentity(
+            [new System.Security.Claims.Claim(Common.IdentityMiddleware.PracticeClaim, Lynxi.Infrastructure.Demo.DemoSeeder.PracticeId.ToString())], "Bearer"));
+        Assert.Null(Common.IdentityMiddleware.PracticeOf(forged));
+    }
+
     [Fact(DisplayName = "a token whose role does not match the person's row is treated as unknown")]
     public async Task RoleMustMatch()
     {

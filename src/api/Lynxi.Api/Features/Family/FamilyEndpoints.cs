@@ -10,6 +10,7 @@ using Lynxi.Infrastructure.Demo;
 using Lynxi.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 namespace Lynxi.Api.Features.Family;
 
@@ -17,6 +18,11 @@ namespace Lynxi.Api.Features.Family;
 public record TimerSessionInput(Guid Id, DateTimeOffset StartedAt, DateTimeOffset StoppedAt, string? Activity);
 
 public record SyncSessionsRequest(IReadOnlyList<TimerSessionInput> Sessions);
+
+/// <summary>A run that was not saved and why. The phone drops it from its queue: sending it again would be refused again.</summary>
+public record RefusedSession(Guid Id, RuleViolation Reason);
+
+public record SyncSessionsResponse(ParentTodayDto Today, IReadOnlyList<RefusedSession> Refused);
 
 public record ReportHardDayRequest(HardDayReason Reason, string? Note);
 
@@ -88,14 +94,16 @@ public static class FamilyEndpoints
     /// <summary>How far a phone's clock may run ahead of the server's before a session is refused.</summary>
     public static readonly TimeSpan ClockTolerance = TimeSpan.FromMinutes(5);
 
+    public const string RedeemLimit = "redeem";
+
     public static void Map(RouteGroupBuilder api)
     {
-        api.MapPost("/invites/redeem", Redeem).RequireAuthorization(p => p.RequireAuthenticatedUser().RequireClaim("roles", "Parent")).Validate<RedeemInviteRequest>().CanRefuse().WithName("RedeemInvite");
+        api.MapPost("/invites/redeem", Redeem).RequireAuthorization(p => p.RequireAuthenticatedUser().RequireClaim("roles", "Parent")).Validate<RedeemInviteRequest>().CanRefuse().RequireRateLimiting(RedeemLimit).WithName("RedeemInvite");
 
         var parent = api.MapGroup("").RequireAuthorization(Policies.Parent);
         parent.MapGet("/me/child", MyChild).WithName("GetMyChild");
         parent.MapPost("/me/devices", RegisterDevice).Validate<RegisterDeviceRequest>().WithName("RegisterDevice");
-        parent.MapPost("/children/{id:guid}/sessions", SyncSessions).Validate<SyncSessionsRequest>().CanRefuse().WithName("SyncSessions");
+        parent.MapPost("/children/{id:guid}/sessions", SyncSessions).Validate<SyncSessionsRequest>().WithName("SyncSessions");
         parent.MapDelete("/children/{id:guid}/sessions/{sessionId:guid}", DeleteSession).CanRefuse().WithName("DeleteSession");
         parent.MapPost("/children/{id:guid}/day-reports", ReportHardDay).Validate<ReportHardDayRequest>().WithName("ReportHardDay");
         parent.MapPost("/children/{id:guid}/gift", OpenGift).CanRefuse().WithName("OpenGift");
@@ -120,38 +128,56 @@ public static class FamilyEndpoints
 
     private static async Task<NoContent> RegisterDevice(RegisterDeviceRequest request, LynxiDbContext db, CurrentUser user, PracticeClock clock, CancellationToken ct)
     {
-        await db.Devices.Where(d => d.Token == request.Token).ExecuteDeleteAsync(ct); // only this guardian's own row is visible
+        await db.ReleaseDeviceAsync(request.Token, ct); // the phone follows whoever is signed in on it now
         db.Devices.Add(new Device { Id = Guid.NewGuid(), PracticeId = user.PracticeId, GuardianId = user.Id, Token = request.Token, Platform = request.Platform, Language = request.Language, RegisteredAt = clock.Now });
         await db.SaveChangesAsync(ct);
         return TypedResults.NoContent();
     }
 
     /// <summary>
-    /// M2: saves timer runs. Each is cut at the practice's midnight and capped at 24 hours (ADR 0005). Refused when a run ends in the future,
-    /// starts before the first visit, or falls on a day with nothing prescribed (consolidation or after).
+    /// M2: saves timer runs. Each is cut at the practice's midnight and capped at 24 hours (ADR 0005). A run is refused, alone, when it ends in the
+    /// future, starts before the first visit, falls on a day with nothing prescribed, overlaps time already recorded, or takes a day past 24 hours.
+    /// The other runs of the same request are saved, so one bad run never blocks the phone's queue. Sending a run twice changes nothing.
     /// </summary>
-    private static async Task<Results<Ok<ParentTodayDto>, NotFound>> SyncSessions(Guid id, SyncSessionsRequest request, LynxiDbContext db, ChildFiles files, CurrentUser user, PracticeClock clock, Readers readers, Dashboard dashboard, CancellationToken ct)
+    private static async Task<Results<Ok<SyncSessionsResponse>, NotFound>> SyncSessions(Guid id, SyncSessionsRequest request, LynxiDbContext db, ChildFiles files, CurrentUser user, PracticeClock clock, Readers readers, Dashboard dashboard, CancellationToken ct)
     {
         if (await files.FindAsync(id, ct) is not { } file) return TypedResults.NotFound();
         var now = clock.Now;
+        var known = file.Sessions.Select(s => s.Id).ToHashSet();
+        var taken = file.Sessions.Select(s => (s.Day, From: s.StartedAt, To: s.StartedAt.AddMinutes(s.Minutes))).ToList();
         var rows = new List<PatchSession>();
-        foreach (var input in request.Sessions)
+        var refused = new List<RefusedSession>();
+
+        foreach (var input in request.Sessions.DistinctBy(s => s.Id))
         {
-            if (input.StoppedAt > now + ClockTolerance) throw new RuleException(RuleViolation.SessionOutOfRange);
-            foreach (var part in TimerSessions.Split(input.Id, input.StartedAt, input.StoppedAt, user.Zone))
+            var parts = TimerSessions.Split(input.Id, input.StartedAt, input.StoppedAt, user.Zone);
+            if (parts.All(p => known.Contains(p.Id))) continue; // already saved
+            RuleViolation? Check()
             {
-                if (part.Day < file.Course.FirstVisitDate) throw new RuleException(RuleViolation.SessionOutOfRange);
-                if (Adherence.PrescribedMinutes(file.Snapshot, part.Day) == 0) throw new RuleException(RuleViolation.NotInPatchingPhase);
+                if (input.StoppedAt > now + ClockTolerance || parts.Any(p => p.Day < file.Course.FirstVisitDate)) return RuleViolation.SessionOutOfRange;
+                if (parts.Any(p => Adherence.PrescribedMinutes(file.Snapshot, p.Day) == 0)) return RuleViolation.NotInPatchingPhase;
+                // Whole-minute rounding can make back-to-back runs touch by a minute; more than that is the same time counted twice.
+                if (parts.Any(p => taken.Any(t => p.StartedAt < t.To.AddMinutes(-1) && t.From < p.StartedAt.AddMinutes(p.Minutes - 1)))) return RuleViolation.SessionOverlaps;
+                if (parts.Any(p => taken.Where(t => t.Day == p.Day).Sum(t => (int)(t.To - t.From).TotalMinutes) + p.Minutes > DomainRules.MaxSessionMinutes)) return RuleViolation.SessionTooLong;
+                return null;
+            }
+
+            if (Check() is { } reason)
+            {
+                refused.Add(new RefusedSession(input.Id, reason));
+                continue;
+            }
+            foreach (var part in parts.Where(p => !known.Contains(p.Id)))
+            {
+                taken.Add((part.Day, part.StartedAt, part.StartedAt.AddMinutes(part.Minutes)));
                 rows.Add(new PatchSession { Id = part.Id, PracticeId = user.PracticeId, ChildId = id, Day = part.Day, StartedAt = part.StartedAt.ToUniversalTime(), Minutes = part.Minutes, Activity = string.IsNullOrWhiteSpace(input.Activity) ? null : input.Activity.Trim(), SyncedAt = now });
             }
         }
 
-        var ids = rows.Select(r => r.Id).ToList();
-        var known = await db.PatchSessions.Where(s => ids.Contains(s.Id)).Select(s => s.Id).ToListAsync(ct);
-        db.PatchSessions.AddRange(rows.DistinctBy(r => r.Id).Where(r => !known.Contains(r.Id)));
+        db.PatchSessions.AddRange(rows);
         await db.SaveChangesAsync(ct);
-        dashboard.ChildUpdated(id);
-        return TypedResults.Ok((await readers.ParentTodayAsync(id, ct))!);
+        if (rows.Count > 0) dashboard.ChildUpdated(id);
+        return TypedResults.Ok(new SyncSessionsResponse((await readers.ParentTodayAsync(id, ct))!, refused));
     }
 
     /// <summary>M2: removes a session saved today by mistake. Earlier days cannot be changed.</summary>
@@ -186,7 +212,8 @@ public static class FamilyEndpoints
         var bonus = file.DayReports.Any(r => r.Day == today && r.BonusArmed);
         var won = Enumerable.Range(0, bonus ? 2 : 1).Select(i => DemoSeed.Stickers[(days.Count + i) % DemoSeed.Stickers.Count]).ToList();
         db.StickerAwards.AddRange(won.Select((sticker, i) => new StickerAward { Id = Guid.NewGuid(), PracticeId = user.PracticeId, ChildId = id, Day = today, Sticker = sticker, IsBonus = i > 0 }));
-        await db.SaveChangesAsync(ct);
+        try { await db.SaveChangesAsync(ct); }
+        catch (DbUpdateException e) when (e.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation }) { throw new RuleException(RuleViolation.GiftNotAvailable); } // two taps at once: the second finds it open
         var treat = await db.RewardSettings.Where(r => r.ChildId == id).Select(r => r.Treat).FirstOrDefaultAsync(ct) ?? "";
         return TypedResults.Ok(new GiftResponse(won, treat));
     }

@@ -43,7 +43,7 @@ public class DemoStoryTests(ApiFixture api)
 
         // The timer runs for the last hour and the session syncs.
         var session = new TimerSessionInput(Guid.NewGuid(), TestClock.Start.AddHours(-1), TestClock.Start, "Puzzle");
-        var after = await parent.PostAsync($"/api/children/{ApiFixture.Lea}/sessions", new SyncSessionsRequest([session])).ReadAsync<ParentTodayDto>();
+        var after = (await parent.PostAsync($"/api/children/{ApiFixture.Lea}/sessions", new SyncSessionsRequest([session])).ReadAsync<SyncSessionsResponse>()).Today;
         Assert.Equal((360, true), (after.LoggedMinutesToday, after.GoalMetToday));
 
         // The clinician's list shows today's session, and the open dashboard was told.

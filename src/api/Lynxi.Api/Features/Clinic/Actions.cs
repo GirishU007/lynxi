@@ -226,6 +226,7 @@ public static class Actions
     {
         if (!await db.Children.AnyAsync(c => c.Id == id, ct)) return TypedResults.NotFound();
         if (await db.CareLinks.AnyAsync(l => l.ChildId == id, ct)) return TypedResults.Conflict();
+        foreach (var earlier in await db.Invites.Where(i => i.ChildId == id && i.UsedAt == null).ToListAsync(ct)) earlier.UsedAt = clock.Now; // a lost code stops working
         var invite = Invite(user.PracticeId, id, clock.Now);
         db.Invites.Add(invite.Row);
         readers.Audit(id, "InviteCreated");

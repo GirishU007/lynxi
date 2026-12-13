@@ -19,3 +19,9 @@ Option 1. The API uses minimal APIs and the OpenAPI support built into ASP.NET C
 - The exact English messages in `domain.js` become translation strings; the ported tests assert on codes and numbers.
 - Parent endpoints have their own DTOs with no acuity field, checked by a test over the OpenAPI document.
 - Orval's current version and its React Native behaviour are to verify at the start of Phase 2; option 3 is the fallback.
+
+## Addendum, Phase 2 (13 Dec 2026)
+
+- The document is not written at build time. Starting the API during a build needs a database address, and a failed build is a poor way to learn that. A test fetches the document from the running API and compares it with the committed `src/shared/openapi.json` instead; the effect is the same (CI fails when the contract and the client drift).
+- Orval 8.53.0 generates plain typed fetch functions. Query hooks are left to each app, so the shared package has no React dependency. Behaviour inside React Native is NOT VERIFIED until Phase 4.
+- Live-update events carry ids only, so nothing clinical travels outside the endpoints that row-level security guards.

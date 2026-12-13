@@ -63,6 +63,7 @@ public enum RuleViolation
     SessionTooLong,
     SessionNotToday,
     SessionOutOfRange,
+    SessionOverlaps,
     AcuityRequired,
     ControlAlreadyRecorded,
     NotInConsolidationPhase,
