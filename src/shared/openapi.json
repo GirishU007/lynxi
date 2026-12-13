@@ -1,0 +1,2691 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Lynxi.Api | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Lynxi.Api"
+        ],
+        "operationId": "Health",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/me": {
+      "get": {
+        "tags": [
+          "Me"
+        ],
+        "operationId": "Me",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/children": {
+      "get": {
+        "tags": [
+          "ReadEndpoints"
+        ],
+        "operationId": "ListChildren",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ChildStatus"
+            }
+          },
+          {
+            "name": "clinicianId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ChildSummaryDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Actions"
+        ],
+        "operationId": "CreateChild",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateChildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChildCreatedDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/children/{id}": {
+      "get": {
+        "tags": [
+          "ReadEndpoints"
+        ],
+        "operationId": "GetChild",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChildDetailDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/clinicians": {
+      "get": {
+        "tags": [
+          "ReadEndpoints"
+        ],
+        "operationId": "ListClinicians",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ClinicianDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/alerts": {
+      "get": {
+        "tags": [
+          "ReadEndpoints"
+        ],
+        "operationId": "ListAlerts",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlertDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/alerts/{id}/read": {
+      "post": {
+        "tags": [
+          "ReadEndpoints"
+        ],
+        "operationId": "MarkAlertRead",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/invites/redeem": {
+      "post": {
+        "tags": [
+          "FamilyEndpoints"
+        ],
+        "operationId": "RedeemInvite",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedeemInviteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedeemInviteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/children/{id}/prescriptions": {
+      "post": {
+        "tags": [
+          "Actions"
+        ],
+        "operationId": "ChangeRegime",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeRegimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChildDetailDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/children/{id}/visits": {
+      "post": {
+        "tags": [
+          "Actions"
+        ],
+        "operationId": "RecordVisit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordVisitRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChildDetailDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/children/{id}/consolidation": {
+      "post": {
+        "tags": [
+          "Actions"
+        ],
+        "operationId": "StartConsolidation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartConsolidationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChildDetailDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/children/{id}/complete": {
+      "post": {
+        "tags": [
+          "Actions"
+        ],
+        "operationId": "CompleteTreatment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChildDetailDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/children/{id}/notes": {
+      "post": {
+        "tags": [
+          "Actions"
+        ],
+        "operationId": "AddNote",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddNoteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChildDetailDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/children/{id}/invite": {
+      "post": {
+        "tags": [
+          "Actions"
+        ],
+        "operationId": "NewInvite",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InviteDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/api/me/child": {
+      "get": {
+        "tags": [
+          "FamilyEndpoints"
+        ],
+        "operationId": "GetMyChild",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParentTodayDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/me/devices": {
+      "post": {
+        "tags": [
+          "FamilyEndpoints"
+        ],
+        "operationId": "RegisterDevice",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDeviceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/children/{id}/sessions": {
+      "post": {
+        "tags": [
+          "FamilyEndpoints"
+        ],
+        "operationId": "SyncSessions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncSessionsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParentTodayDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/children/{id}/sessions/{sessionId}": {
+      "delete": {
+        "tags": [
+          "FamilyEndpoints"
+        ],
+        "operationId": "DeleteSession",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/children/{id}/day-reports": {
+      "post": {
+        "tags": [
+          "FamilyEndpoints"
+        ],
+        "operationId": "ReportHardDay",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportHardDayRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardDayResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/children/{id}/gift": {
+      "post": {
+        "tags": [
+          "FamilyEndpoints"
+        ],
+        "operationId": "OpenGift",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GiftResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/children/{id}/instructions/current/acknowledge": {
+      "post": {
+        "tags": [
+          "FamilyEndpoints"
+        ],
+        "operationId": "AcknowledgeInstruction",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/children/{id}/treat": {
+      "put": {
+        "tags": [
+          "FamilyEndpoints"
+        ],
+        "operationId": "SetTreat",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetTreatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/children/{id}/reminder": {
+      "put": {
+        "tags": [
+          "FamilyEndpoints"
+        ],
+        "operationId": "SetReminder",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetReminderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AcuityDto": {
+        "required": [
+          "date",
+          "eye",
+          "tenths",
+          "test"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "eye": {
+            "$ref": "#/components/schemas/Eye"
+          },
+          "tenths": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "test": {
+            "$ref": "#/components/schemas/AcuityTest"
+          }
+        }
+      },
+      "AcuityTest": {
+        "enum": [
+          "Symbols",
+          "Letters",
+          "PreferentialLooking",
+          null
+        ]
+      },
+      "AddNoteRequest": {
+        "required": [
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "AlertDto": {
+        "required": [
+          "id",
+          "childId",
+          "childFirstName",
+          "childLastName",
+          "flag",
+          "raisedAt",
+          "readAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "childId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "childFirstName": {
+            "type": "string"
+          },
+          "childLastName": {
+            "type": "string"
+          },
+          "flag": {
+            "$ref": "#/components/schemas/FlagCode"
+          },
+          "raisedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "readAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "AmblyopiaCause": {
+        "enum": [
+          "Strabismic",
+          "Anisometropic",
+          "Mixed"
+        ]
+      },
+      "ChangeRegimeRequest": {
+        "required": [
+          "regime",
+          "messageToFamily"
+        ],
+        "type": "object",
+        "properties": {
+          "regime": {
+            "$ref": "#/components/schemas/PatchingRegime"
+          },
+          "messageToFamily": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ChildCreatedDto": {
+        "required": [
+          "child",
+          "invite"
+        ],
+        "type": "object",
+        "properties": {
+          "child": {
+            "$ref": "#/components/schemas/ChildDetailDto"
+          },
+          "invite": {
+            "$ref": "#/components/schemas/InviteDto"
+          }
+        }
+      },
+      "ChildDetailDto": {
+        "required": [
+          "summary",
+          "today",
+          "dateOfBirth",
+          "amblyopicEye",
+          "wearsGlasses",
+          "guardianName",
+          "guardianRelation",
+          "firstVisitDate",
+          "langScore",
+          "tnoResult",
+          "currentPrescription",
+          "earlierPrescriptions",
+          "instruction",
+          "consolidation",
+          "completedDate",
+          "controls",
+          "visits",
+          "acuity",
+          "last28Days",
+          "dayReports",
+          "notes",
+          "history"
+        ],
+        "type": "object",
+        "properties": {
+          "summary": {
+            "$ref": "#/components/schemas/ChildSummaryDto"
+          },
+          "today": {
+            "type": "string",
+            "format": "date"
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "format": "date"
+          },
+          "amblyopicEye": {
+            "$ref": "#/components/schemas/Eye"
+          },
+          "wearsGlasses": {
+            "type": "boolean"
+          },
+          "guardianName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "guardianRelation": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "firstVisitDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "langScore": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "tnoResult": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "currentPrescription": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PrescriptionDto"
+              }
+            ]
+          },
+          "earlierPrescriptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PrescriptionDto"
+            }
+          },
+          "instruction": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/InstructionDto"
+              }
+            ]
+          },
+          "consolidation": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ConsolidationDto"
+              }
+            ]
+          },
+          "completedDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "controls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ControlDto"
+            }
+          },
+          "visits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VisitDto"
+            }
+          },
+          "acuity": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AcuityDto"
+            }
+          },
+          "last28Days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DailyMinutesDto"
+            }
+          },
+          "dayReports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DayReportDto"
+            }
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NoteDto"
+            }
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileEventDto"
+            }
+          }
+        }
+      },
+      "ChildStatus": {
+        "enum": [
+          "Attention",
+          "Watch",
+          "OnTrack",
+          "New",
+          "Consolidation",
+          "Completed"
+        ]
+      },
+      "ChildSummaryDto": {
+        "required": [
+          "id",
+          "firstName",
+          "lastName",
+          "ageYears",
+          "cause",
+          "status",
+          "flags",
+          "phase",
+          "regime",
+          "filter",
+          "windowAdherencePercent",
+          "adherence28Percent",
+          "lastSessionDay",
+          "nextControl",
+          "leadClinicianId",
+          "leadClinicianName"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "ageYears": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "cause": {
+            "$ref": "#/components/schemas/AmblyopiaCause"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ChildStatus"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FlagDto"
+            }
+          },
+          "phase": {
+            "$ref": "#/components/schemas/TreatmentPhase"
+          },
+          "regime": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PatchingRegime"
+              }
+            ]
+          },
+          "filter": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ConsolidationFilter"
+              }
+            ]
+          },
+          "windowAdherencePercent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "adherence28Percent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "lastSessionDay": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "nextControl": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ControlDto"
+              }
+            ]
+          },
+          "leadClinicianId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "leadClinicianName": {
+            "type": "string"
+          }
+        }
+      },
+      "ClinicianDto": {
+        "required": [
+          "id",
+          "name",
+          "role"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/ClinicianRole"
+          }
+        }
+      },
+      "ClinicianRole": {
+        "enum": [
+          "Ophthalmologist",
+          "Orthoptist",
+          "PracticeAdmin",
+          null
+        ]
+      },
+      "ConsolidationDto": {
+        "required": [
+          "filter",
+          "startDate"
+        ],
+        "type": "object",
+        "properties": {
+          "filter": {
+            "$ref": "#/components/schemas/ConsolidationFilter"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "ConsolidationFilter": {
+        "enum": [
+          "Ryser",
+          "PressOn",
+          null
+        ]
+      },
+      "ControlDto": {
+        "required": [
+          "kind",
+          "dueDate",
+          "state",
+          "visitDate",
+          "acuityTenths",
+          "notMeasurable"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/VisitKind"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ControlState"
+          },
+          "visitDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "acuityTenths": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "notMeasurable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ControlState": {
+        "enum": [
+          "Done",
+          "Due",
+          "Overdue",
+          "Upcoming"
+        ]
+      },
+      "CreateChildRequest": {
+        "required": [
+          "firstName",
+          "lastName",
+          "dateOfBirth",
+          "amblyopicEye",
+          "cause",
+          "wearsGlasses",
+          "leadClinicianId",
+          "regime",
+          "patchType",
+          "prescriptionNote",
+          "acuityTenths",
+          "notMeasurable",
+          "test",
+          "fellowEyeTenths",
+          "langScore",
+          "tnoResult"
+        ],
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "format": "date"
+          },
+          "amblyopicEye": {
+            "$ref": "#/components/schemas/Eye"
+          },
+          "cause": {
+            "$ref": "#/components/schemas/AmblyopiaCause"
+          },
+          "wearsGlasses": {
+            "type": "boolean"
+          },
+          "leadClinicianId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "regime": {
+            "$ref": "#/components/schemas/PatchingRegime"
+          },
+          "patchType": {
+            "$ref": "#/components/schemas/PatchType"
+          },
+          "prescriptionNote": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "acuityTenths": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "notMeasurable": {
+            "type": "boolean"
+          },
+          "test": {
+            "$ref": "#/components/schemas/AcuityTest"
+          },
+          "fellowEyeTenths": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "langScore": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "tnoResult": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "DailyMinutesDto": {
+        "required": [
+          "day",
+          "loggedMinutes",
+          "prescribedMinutes"
+        ],
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "loggedMinutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "prescribedMinutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "DayReportDto": {
+        "required": [
+          "day",
+          "reason",
+          "note",
+          "bonusArmed"
+        ],
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/HardDayReason"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "bonusArmed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Eye": {
+        "enum": [
+          "Left",
+          "Right"
+        ]
+      },
+      "FileEventDto": {
+        "required": [
+          "at",
+          "actor",
+          "action",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string"
+          }
+        }
+      },
+      "FlagCode": {
+        "enum": [
+          "NoLogs",
+          "LowAdherence",
+          "OverTime",
+          "Skin",
+          "Unacknowledged",
+          "ControlOverdue"
+        ]
+      },
+      "FlagDto": {
+        "required": [
+          "code",
+          "severity",
+          "days",
+          "percent",
+          "minutes",
+          "day",
+          "control"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/FlagCode"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/FlagSeverity"
+          },
+          "days": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "percent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "minutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "day": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "control": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/VisitKind"
+              }
+            ]
+          }
+        }
+      },
+      "FlagSeverity": {
+        "enum": [
+          "High",
+          "Medium"
+        ]
+      },
+      "GiftResponse": {
+        "required": [
+          "newStickers",
+          "treat"
+        ],
+        "type": "object",
+        "properties": {
+          "newStickers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "treat": {
+            "type": "string"
+          }
+        }
+      },
+      "HardDayReason": {
+        "enum": [
+          "Refused",
+          "Skin",
+          "Ill",
+          "Forgot",
+          "Other"
+        ]
+      },
+      "HardDayResponse": {
+        "required": [
+          "skinTips",
+          "bonusArmed"
+        ],
+        "type": "object",
+        "properties": {
+          "skinTips": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkinTip"
+            }
+          },
+          "bonusArmed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "HttpValidationProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "InstructionDto": {
+        "required": [
+          "kind",
+          "sentDay",
+          "acknowledged",
+          "readAt",
+          "regime",
+          "filter",
+          "clinicianName",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/InstructionKind"
+          },
+          "sentDay": {
+            "type": "string",
+            "format": "date"
+          },
+          "acknowledged": {
+            "type": "boolean"
+          },
+          "readAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "regime": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PatchingRegime"
+              }
+            ]
+          },
+          "filter": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ConsolidationFilter"
+              }
+            ]
+          },
+          "clinicianName": {
+            "type": "string"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "InstructionKind": {
+        "enum": [
+          "RegimeChange",
+          "ConsolidationStart"
+        ]
+      },
+      "InviteDto": {
+        "required": [
+          "code",
+          "expiresAt"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "MeResponse": {
+        "required": [
+          "login",
+          "roles",
+          "kind",
+          "id",
+          "name",
+          "practiceName",
+          "clinicianRole",
+          "isPrescriber",
+          "today"
+        ],
+        "type": "object",
+        "properties": {
+          "login": {
+            "type": "string"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kind": {
+            "$ref": "#/components/schemas/UserKind"
+          },
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "practiceName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "clinicianRole": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ClinicianRole"
+              }
+            ]
+          },
+          "isPrescriber": {
+            "type": "boolean"
+          },
+          "today": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          }
+        }
+      },
+      "NoteDto": {
+        "required": [
+          "writtenAt",
+          "author",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "writtenAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "author": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "ParentControlDto": {
+        "required": [
+          "kind",
+          "dueDate",
+          "state",
+          "visitDate"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/VisitKind"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ControlState"
+          },
+          "visitDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          }
+        }
+      },
+      "ParentTodayDto": {
+        "required": [
+          "childId",
+          "firstName",
+          "today",
+          "phase",
+          "eyeToCover",
+          "prescription",
+          "consolidation",
+          "dailyMinutes",
+          "loggedMinutesToday",
+          "goalMetToday",
+          "sessionsToday",
+          "windowAdherencePercent",
+          "adherence28Percent",
+          "streakDays",
+          "last28Days",
+          "controls",
+          "instruction",
+          "rewards",
+          "reminder",
+          "leadClinicianName",
+          "practiceName"
+        ],
+        "type": "object",
+        "properties": {
+          "childId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "today": {
+            "type": "string",
+            "format": "date"
+          },
+          "phase": {
+            "$ref": "#/components/schemas/TreatmentPhase"
+          },
+          "eyeToCover": {
+            "$ref": "#/components/schemas/Eye"
+          },
+          "prescription": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PrescriptionDto"
+              }
+            ]
+          },
+          "consolidation": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ConsolidationDto"
+              }
+            ]
+          },
+          "dailyMinutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "loggedMinutesToday": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "goalMetToday": {
+            "type": "boolean"
+          },
+          "sessionsToday": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionDto"
+            }
+          },
+          "windowAdherencePercent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "adherence28Percent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "streakDays": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "last28Days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DailyMinutesDto"
+            }
+          },
+          "controls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ParentControlDto"
+            }
+          },
+          "instruction": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/InstructionDto"
+              }
+            ]
+          },
+          "rewards": {
+            "$ref": "#/components/schemas/RewardsDto"
+          },
+          "reminder": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ReminderDto"
+              }
+            ]
+          },
+          "leadClinicianName": {
+            "type": "string"
+          },
+          "practiceName": {
+            "type": "string"
+          }
+        }
+      },
+      "PatchingRegime": {
+        "enum": [
+          "SixHours",
+          "SchoolHours",
+          "AllDay",
+          "DayAndNight",
+          null
+        ]
+      },
+      "PatchType": {
+        "enum": [
+          "Adhesive",
+          "ClothOnGlasses",
+          "Silicone"
+        ]
+      },
+      "PrescriptionDto": {
+        "required": [
+          "regime",
+          "dailyMinutes",
+          "patchType",
+          "startDate",
+          "endDate",
+          "clinicianComment"
+        ],
+        "type": "object",
+        "properties": {
+          "regime": {
+            "$ref": "#/components/schemas/PatchingRegime"
+          },
+          "dailyMinutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "patchType": {
+            "$ref": "#/components/schemas/PatchType"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "endDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "clinicianComment": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "RecordVisitRequest": {
+        "required": [
+          "kind",
+          "acuityTenths",
+          "notMeasurable",
+          "test"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/VisitKind"
+          },
+          "acuityTenths": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "notMeasurable": {
+            "type": "boolean"
+          },
+          "test": {
+            "$ref": "#/components/schemas/AcuityTest"
+          }
+        }
+      },
+      "RedeemInviteRequest": {
+        "required": [
+          "code",
+          "name",
+          "relation"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          }
+        }
+      },
+      "RedeemInviteResponse": {
+        "required": [
+          "childId"
+        ],
+        "type": "object",
+        "properties": {
+          "childId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "RegisterDeviceRequest": {
+        "required": [
+          "token",
+          "platform",
+          "language"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          }
+        }
+      },
+      "ReminderDto": {
+        "required": [
+          "enabled",
+          "atTime"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "atTime": {
+            "type": "string",
+            "format": "time"
+          }
+        }
+      },
+      "ReportHardDayRequest": {
+        "required": [
+          "reason",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/HardDayReason"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "RewardsDto": {
+        "required": [
+          "treat",
+          "stickers",
+          "openedToday",
+          "bonusArmedToday"
+        ],
+        "type": "object",
+        "properties": {
+          "treat": {
+            "type": "string"
+          },
+          "stickers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "openedToday": {
+            "type": "boolean"
+          },
+          "bonusArmedToday": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SessionDto": {
+        "required": [
+          "id",
+          "day",
+          "startedAt",
+          "minutes",
+          "activity"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "minutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "activity": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "SetReminderRequest": {
+        "required": [
+          "enabled",
+          "atTime"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "atTime": {
+            "type": "string",
+            "format": "time"
+          }
+        }
+      },
+      "SetTreatRequest": {
+        "required": [
+          "treat"
+        ],
+        "type": "object",
+        "properties": {
+          "treat": {
+            "type": "string"
+          }
+        }
+      },
+      "SkinTip": {
+        "enum": [
+          "PatchSize",
+          "RepairCream",
+          "SiliconePatch"
+        ]
+      },
+      "StartConsolidationRequest": {
+        "required": [
+          "filter"
+        ],
+        "type": "object",
+        "properties": {
+          "filter": {
+            "$ref": "#/components/schemas/ConsolidationFilter"
+          }
+        }
+      },
+      "SyncSessionsRequest": {
+        "required": [
+          "sessions"
+        ],
+        "type": "object",
+        "properties": {
+          "sessions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimerSessionInput"
+            }
+          }
+        }
+      },
+      "TimerSessionInput": {
+        "required": [
+          "id",
+          "startedAt",
+          "stoppedAt",
+          "activity"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "stoppedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "activity": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "TreatmentPhase": {
+        "enum": [
+          "Patching",
+          "Consolidation",
+          "Completed"
+        ]
+      },
+      "UserKind": {
+        "enum": [
+          "Unknown",
+          "Clinician",
+          "Guardian"
+        ]
+      },
+      "VisitDto": {
+        "required": [
+          "kind",
+          "date",
+          "clinicianName",
+          "acuityTenths",
+          "notMeasurable",
+          "test"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/VisitKind"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "clinicianName": {
+            "type": "string"
+          },
+          "acuityTenths": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "notMeasurable": {
+            "type": "boolean"
+          },
+          "test": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AcuityTest"
+              }
+            ]
+          }
+        }
+      },
+      "VisitKind": {
+        "enum": [
+          "First",
+          "Day10",
+          "Month1",
+          "Month2",
+          "Month3",
+          "Final",
+          null
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Lynxi.Api"
+    },
+    {
+      "name": "Me"
+    },
+    {
+      "name": "ReadEndpoints"
+    },
+    {
+      "name": "Actions"
+    },
+    {
+      "name": "FamilyEndpoints"
+    }
+  ]
+}

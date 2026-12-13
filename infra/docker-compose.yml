@@ -59,7 +59,7 @@ services:
     build: &api-build
       context: ..
       dockerfile: src/api/Dockerfile
-    command: ["--migrate=true"]
+    command: ["--migrate=true", "--seed=empty"] # the fictional demo practice is written once, into an empty database
     environment:
       ConnectionStrings__App: unused
       ConnectionStrings__Owner: Host=postgres;Database=lynxi;Username=lynxi_owner;Password=${POSTGRES_PASSWORD:-lynxi-local-only}
@@ -75,6 +75,8 @@ services:
       Auth__Authority: http://localhost:${LYNXI_KC_PORT:-8180}/realms/lynxi
       Auth__MetadataAddress: http://keycloak:8080/realms/lynxi/.well-known/openid-configuration
       Auth__Audience: lynxi-api
+      ConnectionStrings__Redis: redis:6379
+      Jobs__Enabled: "true"
     ports: ["127.0.0.1:5080:8080"]
     depends_on:
       migrate: { condition: service_completed_successfully }

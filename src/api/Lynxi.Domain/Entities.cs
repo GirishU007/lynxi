@@ -249,6 +249,20 @@ public class Invite : IPracticeOwned
     public DateTimeOffset? UsedAt { get; set; }
 }
 
+/// <summary>A phone that receives push notifications for one guardian. The token comes from Expo; it identifies an app install, not a person.</summary>
+public class Device : IPracticeOwned
+{
+    public Guid Id { get; set; }
+    public Guid PracticeId { get; set; }
+    public Guid GuardianId { get; set; }
+    public required string Token { get; set; }
+    /// <summary>"ios" or "android".</summary>
+    public required string Platform { get; set; }
+    /// <summary>"fr" or "en": the language of the notification text.</summary>
+    public required string Language { get; set; }
+    public DateTimeOffset RegisteredAt { get; set; }
+}
+
 /// <summary>Append-only record of every regime change, control, consolidation start and completion. The application role can insert and read, never change.</summary>
 public class AuditEntry : IPracticeOwned
 {

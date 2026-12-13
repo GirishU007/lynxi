@@ -7,6 +7,7 @@
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Lynxi.Api.Features;
 using Xunit;
 
 namespace Lynxi.Api.Tests;
@@ -46,7 +47,7 @@ public class SmokeTests
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
         var response = await http.SendAsync(request, Ct);
         Assert.True(response.IsSuccessStatusCode, $"The API refused the token: {(int)response.StatusCode} {response.Headers.WwwAuthenticate}");
-        var me = await response.Content.ReadFromJsonAsync<MeResponse>(Ct);
+        var me = await response.Content.ReadFromJsonAsync<MeResponse>(ApiFixture.Json, Ct);
         Assert.Equal(login, me!.Login);
         Assert.Contains(role, me.Roles);
     }

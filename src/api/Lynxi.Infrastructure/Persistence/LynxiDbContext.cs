@@ -35,6 +35,7 @@ public class LynxiDbContext(DbContextOptions<LynxiDbContext> options, TenantCont
     public DbSet<Reminder> Reminders => Set<Reminder>();
     public DbSet<Consent> Consents => Set<Consent>();
     public DbSet<Invite> Invites => Set<Invite>();
+    public DbSet<Device> Devices => Set<Device>();
     public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
@@ -60,6 +61,9 @@ public class LynxiDbContext(DbContextOptions<LynxiDbContext> options, TenantCont
         b.Entity<DayReport>().HasIndex(x => new { x.ChildId, x.Day });
         b.Entity<StickerAward>().HasIndex(x => new { x.ChildId, x.Day });
         b.Entity<Invite>().HasIndex(x => x.CodeHash).IsUnique();
+        b.Entity<Device>().HasIndex(x => x.Token).IsUnique();
+        b.Entity<FamilyInstruction>().HasIndex(x => new { x.ChildId, x.SentAt });
+        b.Entity<ClinicianAlert>().HasIndex(x => new { x.ClinicianId, x.RaisedAt });
         b.Entity<AuditEntry>().HasIndex(x => new { x.PracticeId, x.OccurredAt });
 
         b.Entity<PatchSession>().ToTable(t => t.HasCheckConstraint("ck_patch_sessions_minutes", "minutes BETWEEN 1 AND 1440"));

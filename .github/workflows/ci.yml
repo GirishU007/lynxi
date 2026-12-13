@@ -28,6 +28,21 @@ jobs:
           dotnet list src/api package --vulnerable --include-transitive | tee audit.txt
           ! grep -q "has the following vulnerable packages" audit.txt
 
+  client:
+    # The TypeScript client must match the committed contract, and the contract must match the API (checked by the api job's tests).
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/shared/api-client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run check
+      - run: npm audit --audit-level=high
+
   image:
     runs-on: ubuntu-latest
     steps:

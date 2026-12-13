@@ -383,6 +383,9 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_clinician_alerts");
 
+                    b.HasIndex("ClinicianId", "RaisedAt")
+                        .HasDatabaseName("ix_clinician_alerts_clinician_id_raised_at");
+
                     b.HasIndex("PracticeId", "ChildId")
                         .HasDatabaseName("ix_clinician_alerts_practice_id_child_id");
 
@@ -535,6 +538,56 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.ToTable("day_reports", (string)null);
                 });
 
+            modelBuilder.Entity("Lynxi.Domain.Entities.Device", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("GuardianId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("guardian_id");
+
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("language");
+
+                    b.Property<string>("Platform")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("platform");
+
+                    b.Property<Guid>("PracticeId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("practice_id");
+
+                    b.Property<DateTimeOffset>("RegisteredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("registered_at");
+
+                    b.Property<string>("Token")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("token");
+
+                    b.HasKey("Id")
+                        .HasName("pk_devices");
+
+                    b.HasIndex("Token")
+                        .IsUnique()
+                        .HasDatabaseName("ix_devices_token");
+
+                    b.HasIndex("PracticeId", "GuardianId")
+                        .HasDatabaseName("ix_devices_practice_id_guardian_id");
+
+                    b.ToTable("devices", (string)null);
+                });
+
             modelBuilder.Entity("Lynxi.Domain.Entities.FamilyInstruction", b =>
                 {
                     b.Property<Guid>("Id")
@@ -593,6 +646,9 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_family_instructions");
+
+                    b.HasIndex("ChildId", "SentAt")
+                        .HasDatabaseName("ix_family_instructions_child_id_sent_at");
 
                     b.HasIndex("PracticeId", "ChildId")
                         .HasDatabaseName("ix_family_instructions_practice_id_child_id");
@@ -1285,6 +1341,24 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_day_reports_children_practice_id_child_id");
+                });
+
+            modelBuilder.Entity("Lynxi.Domain.Entities.Device", b =>
+                {
+                    b.HasOne("Lynxi.Domain.Entities.Practice", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_devices_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Guardian", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "GuardianId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_devices_guardians_practice_id_guardian_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.FamilyInstruction", b =>

@@ -49,6 +49,9 @@ public enum ControlState { Done, Due, Overdue, Upcoming }
 /// <summary>What a clinician's instruction to the family is about.</summary>
 public enum InstructionKind { RegimeChange, ConsolidationStart }
 
+/// <summary>SME (Q4): the three skin-care tips, in Chrysanthi's order. The apps hold the wording; the repair cream is named without a brand until N5 is signed off.</summary>
+public enum SkinTip { PatchSize, RepairCream, SiliconePatch }
+
 /// <summary>Machine-readable reason returned with HTTP 422 when a domain rule refuses a request.</summary>
 public enum RuleViolation
 {
@@ -59,9 +62,11 @@ public enum RuleViolation
     InvalidSessionMinutes,
     SessionTooLong,
     SessionNotToday,
+    SessionOutOfRange,
     AcuityRequired,
     ControlAlreadyRecorded,
     NotInConsolidationPhase,
     FinalControlMissing,
     GiftNotAvailable,
+    InviteNotValid,
 }

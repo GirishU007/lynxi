@@ -1,5 +1,8 @@
 // src/api/Lynxi.Infrastructure/InfrastructureServices.cs
+using Hangfire.PostgreSql;
+using Lynxi.Infrastructure.Demo;
 using Lynxi.Infrastructure.Persistence;
+using Npgsql;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,12 +28,38 @@ public static class InfrastructureServices
         return services;
     }
 
-    /// <summary>Applies pending migrations as the owner role ("ConnectionStrings:Owner"). The API itself never connects as the owner afterwards.</summary>
+    /// <summary>The schema that holds Hangfire's job tables. They carry job names and practice ids, no patient data.</summary>
+    public const string JobSchema = "hangfire";
+
+    /// <summary>
+    /// Applies pending migrations as the owner role ("ConnectionStrings:Owner"), installs the job tables and lets the application role use them.
+    /// The API itself never connects as the owner.
+    /// </summary>
     public static async Task MigrateAsync(IConfiguration configuration, CancellationToken cancellationToken = default)
     {
-        var owner = configuration.GetConnectionString("Owner") ?? throw new InvalidOperationException("ConnectionStrings:Owner is not set.");
-        var options = new DbContextOptionsBuilder<LynxiDbContext>().UseNpgsql(owner).UseSnakeCaseNamingConvention().Options;
-        await using var db = new LynxiDbContext(options, new TenantContext());
+        await using var db = OwnerContext(configuration);
         await db.Database.MigrateAsync(cancellationToken);
+
+        await db.Database.OpenConnectionAsync(cancellationToken);
+        PostgreSqlObjectsInstaller.Install((NpgsqlConnection)db.Database.GetDbConnection(), JobSchema);
+        await db.Database.ExecuteSqlRawAsync(
+            $"GRANT USAGE ON SCHEMA {JobSchema} TO {Rls.AppRole}; GRANT ALL ON ALL TABLES IN SCHEMA {JobSchema} TO {Rls.AppRole}; GRANT ALL ON ALL SEQUENCES IN SCHEMA {JobSchema} TO {Rls.AppRole};",
+            cancellationToken);
+    }
+
+    /// <summary>Writes the fictional demo practice as the owner role. With onlyIfEmpty, does nothing when a practice already exists.</summary>
+    public static async Task SeedDemoAsync(IConfiguration configuration, bool onlyIfEmpty, TimeProvider time, CancellationToken cancellationToken = default)
+    {
+        await using var db = OwnerContext(configuration);
+        if (onlyIfEmpty && !await DemoSeeder.IsEmptyAsync(db, cancellationToken)) return;
+        var now = time.GetUtcNow();
+        var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(now, TimeZoneInfo.FindSystemTimeZoneById(DemoSeeder.TimeZone)).DateTime);
+        await DemoSeeder.ResetAsync(db, today, now, cancellationToken);
+    }
+
+    private static LynxiDbContext OwnerContext(IConfiguration configuration)
+    {
+        var owner = configuration.GetConnectionString("Owner") ?? throw new InvalidOperationException("ConnectionStrings:Owner is not set.");
+        return new LynxiDbContext(new DbContextOptionsBuilder<LynxiDbContext>().UseNpgsql(owner).UseSnakeCaseNamingConvention().Options, new TenantContext());
     }
 }
