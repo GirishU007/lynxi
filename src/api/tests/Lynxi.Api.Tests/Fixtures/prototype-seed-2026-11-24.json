@@ -1,0 +1,5645 @@
+{
+ "today": "2026-11-24",
+ "practice": {
+  "id": "pr-arceaux",
+  "name": "Cabinet d'ophtalmologie des Arceaux",
+  "city": "Montpellier"
+ },
+ "clinicians": [
+  {
+   "id": "c-vasseur",
+   "name": "Dr Claire Vasseur",
+   "role": "Ophthalmologist"
+  },
+  {
+   "id": "c-delmas",
+   "name": "Marion Delmas",
+   "role": "Orthoptist"
+  }
+ ],
+ "currentClinicianId": "c-vasseur",
+ "parentPatientId": "p-lea",
+ "patients": [
+  {
+   "id": "p-lea",
+   "firstName": "Léa",
+   "lastName": "Martin",
+   "dob": "2021-07-08",
+   "guardian": {
+    "name": "Camille Martin",
+    "relation": "Mother"
+   },
+   "amblyopicEye": "left",
+   "cause": "Anisometropic",
+   "glasses": true,
+   "clinicianId": "c-vasseur",
+   "firstVisitDate": "2026-10-21",
+   "baseline": {
+    "lang": 2,
+    "tno": "240 arcsec"
+   },
+   "prescription": {
+    "regime": "six-hours",
+    "startDate": "2026-10-21",
+    "patchType": "Adhesive patch",
+    "note": ""
+   },
+   "prescriptionHistory": [],
+   "consolidation": null,
+   "completedDate": null,
+   "pendingUpdate": null,
+   "visits": [
+    {
+     "date": "2026-10-21",
+     "control": "first",
+     "by": "Dr Claire Vasseur"
+    },
+    {
+     "date": "2026-10-31",
+     "control": "d10",
+     "by": "Dr Claire Vasseur"
+    },
+    {
+     "date": "2026-11-20",
+     "control": "m1",
+     "by": "Dr Claire Vasseur"
+    }
+   ],
+   "sessions": [
+    {
+     "id": "p-lea-six-hours-s1",
+     "date": "2026-10-21",
+     "startMin": 420,
+     "minutes": 170,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-lea-six-hours-s2",
+     "date": "2026-10-21",
+     "startMin": 920,
+     "minutes": 195,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-lea-six-hours-s3",
+     "date": "2026-10-22",
+     "startMin": 470,
+     "minutes": 160,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-lea-six-hours-s4",
+     "date": "2026-10-22",
+     "startMin": 870,
+     "minutes": 200,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-lea-six-hours-s5",
+     "date": "2026-10-23",
+     "startMin": 450,
+     "minutes": 175,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-lea-six-hours-s6",
+     "date": "2026-10-23",
+     "startMin": 880,
+     "minutes": 195,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-lea-six-hours-s7",
+     "date": "2026-10-24",
+     "startMin": 440,
+     "minutes": 150,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-lea-six-hours-s8",
+     "date": "2026-10-24",
+     "startMin": 890,
+     "minutes": 220,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-lea-six-hours-s9",
+     "date": "2026-10-25",
+     "startMin": 460,
+     "minutes": 210,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-lea-six-hours-s10",
+     "date": "2026-10-25",
+     "startMin": 840,
+     "minutes": 165,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-lea-six-hours-s11",
+     "date": "2026-10-26",
+     "startMin": 470,
+     "minutes": 160,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-lea-six-hours-s12",
+     "date": "2026-10-26",
+     "startMin": 870,
+     "minutes": 200,
+     "activity": "At school"
+    },
+    {
+     "id": "p-lea-six-hours-s13",
+     "date": "2026-10-27",
+     "startMin": 430,
+     "minutes": 205,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-lea-six-hours-s14",
+     "date": "2026-10-27",
+     "startMin": 890,
+     "minutes": 170,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-lea-six-hours-s15",
+     "date": "2026-10-28",
+     "startMin": 450,
+     "minutes": 190,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-lea-six-hours-s16",
+     "date": "2026-10-28",
+     "startMin": 910,
+     "minutes": 175,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-lea-six-hours-s17",
+     "date": "2026-10-30",
+     "startMin": 440,
+     "minutes": 190,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-lea-six-hours-s18",
+     "date": "2026-10-30",
+     "startMin": 850,
+     "minutes": 175,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-lea-six-hours-s19",
+     "date": "2026-10-31",
+     "startMin": 440,
+     "minutes": 125,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-lea-six-hours-s20",
+     "date": "2026-10-31",
+     "startMin": 890,
+     "minutes": 145,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-lea-six-hours-s21",
+     "date": "2026-11-01",
+     "startMin": 440,
+     "minutes": 190,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-lea-six-hours-s22",
+     "date": "2026-11-01",
+     "startMin": 850,
+     "minutes": 175,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-lea-six-hours-s23",
+     "date": "2026-11-02",
+     "startMin": 440,
+     "minutes": 165,
+     "activity": "At school"
+    },
+    {
+     "id": "p-lea-six-hours-s24",
+     "date": "2026-11-02",
+     "startMin": 870,
+     "minutes": 195,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-lea-six-hours-s25",
+     "date": "2026-11-03",
+     "startMin": 470,
+     "minutes": 200,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-lea-six-hours-s26",
+     "date": "2026-11-03",
+     "startMin": 900,
+     "minutes": 170,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-lea-six-hours-s27",
+     "date": "2026-11-04",
+     "startMin": 450,
+     "minutes": 210,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-lea-six-hours-s28",
+     "date": "2026-11-04",
+     "startMin": 900,
+     "minutes": 155,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-lea-six-hours-s29",
+     "date": "2026-11-05",
+     "startMin": 430,
+     "minutes": 180,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-lea-six-hours-s30",
+     "date": "2026-11-05",
+     "startMin": 870,
+     "minutes": 190,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-lea-six-hours-s31",
+     "date": "2026-11-06",
+     "startMin": 460,
+     "minutes": 185,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-lea-six-hours-s32",
+     "date": "2026-11-06",
+     "startMin": 900,
+     "minutes": 185,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-lea-six-hours-s33",
+     "date": "2026-11-07",
+     "startMin": 460,
+     "minutes": 165,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-lea-six-hours-s34",
+     "date": "2026-11-07",
+     "startMin": 880,
+     "minutes": 135,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-lea-six-hours-s35",
+     "date": "2026-11-08",
+     "startMin": 430,
+     "minutes": 90,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-lea-six-hours-s36",
+     "date": "2026-11-08",
+     "startMin": 920,
+     "minutes": 125,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-lea-six-hours-s37",
+     "date": "2026-11-09",
+     "startMin": 470,
+     "minutes": 180,
+     "activity": "At school"
+    },
+    {
+     "id": "p-lea-six-hours-s38",
+     "date": "2026-11-09",
+     "startMin": 880,
+     "minutes": 195,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-lea-six-hours-s39",
+     "date": "2026-11-10",
+     "startMin": 430,
+     "minutes": 175,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-lea-six-hours-s40",
+     "date": "2026-11-10",
+     "startMin": 890,
+     "minutes": 190,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-lea-six-hours-s41",
+     "date": "2026-11-11",
+     "startMin": 440,
+     "minutes": 190,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-lea-six-hours-s42",
+     "date": "2026-11-11",
+     "startMin": 880,
+     "minutes": 180,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-lea-six-hours-s43",
+     "date": "2026-11-12",
+     "startMin": 470,
+     "minutes": 205,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-lea-six-hours-s44",
+     "date": "2026-11-12",
+     "startMin": 850,
+     "minutes": 165,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-lea-six-hours-s45",
+     "date": "2026-11-13",
+     "startMin": 460,
+     "minutes": 170,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-lea-six-hours-s46",
+     "date": "2026-11-13",
+     "startMin": 920,
+     "minutes": 200,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-lea-six-hours-s47",
+     "date": "2026-11-14",
+     "startMin": 430,
+     "minutes": 210,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-lea-six-hours-s48",
+     "date": "2026-11-14",
+     "startMin": 920,
+     "minutes": 165,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-lea-six-hours-s49",
+     "date": "2026-11-15",
+     "startMin": 430,
+     "minutes": 220,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-lea-six-hours-s50",
+     "date": "2026-11-15",
+     "startMin": 850,
+     "minutes": 145,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-lea-six-hours-s51",
+     "date": "2026-11-16",
+     "startMin": 470,
+     "minutes": 155,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-lea-six-hours-s52",
+     "date": "2026-11-16",
+     "startMin": 840,
+     "minutes": 215,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-lea-six-hours-s53",
+     "date": "2026-11-17",
+     "startMin": 420,
+     "minutes": 175,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-lea-six-hours-s54",
+     "date": "2026-11-17",
+     "startMin": 890,
+     "minutes": 185,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-lea-six-hours-s55",
+     "date": "2026-11-18",
+     "startMin": 430,
+     "minutes": 170,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-lea-six-hours-s56",
+     "date": "2026-11-18",
+     "startMin": 900,
+     "minutes": 195,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-lea-six-hours-s57",
+     "date": "2026-11-19",
+     "startMin": 480,
+     "minutes": 195,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-lea-six-hours-s58",
+     "date": "2026-11-19",
+     "startMin": 860,
+     "minutes": 170,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-lea-six-hours-s59",
+     "date": "2026-11-20",
+     "startMin": 430,
+     "minutes": 205,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-lea-six-hours-s60",
+     "date": "2026-11-20",
+     "startMin": 840,
+     "minutes": 160,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-lea-six-hours-s61",
+     "date": "2026-11-21",
+     "startMin": 450,
+     "minutes": 190,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-lea-six-hours-s62",
+     "date": "2026-11-21",
+     "startMin": 910,
+     "minutes": 175,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-lea-six-hours-s63",
+     "date": "2026-11-22",
+     "startMin": 440,
+     "minutes": 190,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-lea-six-hours-s64",
+     "date": "2026-11-22",
+     "startMin": 910,
+     "minutes": 175,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-lea-six-hours-s65",
+     "date": "2026-11-23",
+     "startMin": 450,
+     "minutes": 155,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-lea-six-hours-s66",
+     "date": "2026-11-23",
+     "startMin": 850,
+     "minutes": 210,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-lea-today1",
+     "date": "2026-11-24",
+     "startMin": 460,
+     "minutes": 180,
+     "activity": "At school"
+    },
+    {
+     "id": "p-lea-today2",
+     "date": "2026-11-24",
+     "startMin": 810,
+     "minutes": 120,
+     "activity": "Drawing"
+    }
+   ],
+   "dayReports": [
+    {
+     "date": "2026-11-07",
+     "reason": "ill",
+     "note": "Fever, stayed in bed."
+    }
+   ],
+   "acuity": [
+    {
+     "date": "2026-10-21",
+     "eye": "left",
+     "value": "4/10",
+     "test": "Symbols"
+    },
+    {
+     "date": "2026-10-21",
+     "eye": "right",
+     "value": "10/10",
+     "test": "Symbols"
+    },
+    {
+     "date": "2026-10-31",
+     "eye": "left",
+     "value": "5/10",
+     "test": "Symbols"
+    },
+    {
+     "date": "2026-11-20",
+     "eye": "left",
+     "value": "6/10",
+     "test": "Symbols"
+    }
+   ],
+   "notes": [
+    {
+     "date": "2026-11-20",
+     "author": "Dr Claire Vasseur",
+     "text": "Good progress at 1 month, family well organised. Keep 6 h a day."
+    }
+   ],
+   "rewards": {
+    "treat": "Choose the bedtime story",
+    "stickers": [
+     "🦊",
+     "🚀",
+     "🌈",
+     "🦄",
+     "🐙",
+     "🏴‍☠️",
+     "🦖",
+     "🍓",
+     "⚽"
+    ],
+    "openedToday": false,
+    "bonusToday": false
+   },
+   "reminders": {
+    "enabled": true,
+    "time": "07:30"
+   }
+  },
+  {
+   "id": "p-noah",
+   "firstName": "Noah",
+   "lastName": "Bernard",
+   "dob": "2022-09-26",
+   "guardian": {
+    "name": "Thomas Bernard",
+    "relation": "Father"
+   },
+   "amblyopicEye": "right",
+   "cause": "Strabismic",
+   "glasses": true,
+   "clinicianId": "c-delmas",
+   "firstVisitDate": "2026-10-07",
+   "baseline": {
+    "lang": 0,
+    "tno": "Not achieved"
+   },
+   "prescription": {
+    "regime": "school-hours",
+    "startDate": "2026-10-07",
+    "patchType": "Adhesive patch",
+    "note": ""
+   },
+   "prescriptionHistory": [],
+   "consolidation": null,
+   "completedDate": null,
+   "pendingUpdate": null,
+   "visits": [
+    {
+     "date": "2026-10-07",
+     "control": "first",
+     "by": "Marion Delmas"
+    },
+    {
+     "date": "2026-10-17",
+     "control": "d10",
+     "by": "Marion Delmas"
+    },
+    {
+     "date": "2026-11-06",
+     "control": "m1",
+     "by": "Marion Delmas"
+    }
+   ],
+   "sessions": [
+    {
+     "id": "p-noah-school-hours-s1",
+     "date": "2026-10-07",
+     "startMin": 450,
+     "minutes": 205,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-noah-school-hours-s2",
+     "date": "2026-10-07",
+     "startMin": 910,
+     "minutes": 190,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-noah-school-hours-s3",
+     "date": "2026-10-08",
+     "startMin": 430,
+     "minutes": 220,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-noah-school-hours-s4",
+     "date": "2026-10-08",
+     "startMin": 850,
+     "minutes": 160,
+     "activity": "At school"
+    },
+    {
+     "id": "p-noah-school-hours-s5",
+     "date": "2026-10-09",
+     "startMin": 460,
+     "minutes": 170,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-noah-school-hours-s6",
+     "date": "2026-10-09",
+     "startMin": 840,
+     "minutes": 215,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-noah-school-hours-s7",
+     "date": "2026-10-10",
+     "startMin": 460,
+     "minutes": 255,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-noah-school-hours-s8",
+     "date": "2026-10-10",
+     "startMin": 910,
+     "minutes": 185,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-noah-school-hours-s9",
+     "date": "2026-10-12",
+     "startMin": 450,
+     "minutes": 230,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-noah-school-hours-s10",
+     "date": "2026-10-12",
+     "startMin": 850,
+     "minutes": 210,
+     "activity": "At school"
+    },
+    {
+     "id": "p-noah-school-hours-s11",
+     "date": "2026-10-13",
+     "startMin": 480,
+     "minutes": 195,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-noah-school-hours-s12",
+     "date": "2026-10-13",
+     "startMin": 890,
+     "minutes": 175,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-noah-school-hours-s13",
+     "date": "2026-10-14",
+     "startMin": 430,
+     "minutes": 195,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-noah-school-hours-s14",
+     "date": "2026-10-14",
+     "startMin": 850,
+     "minutes": 260,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-noah-school-hours-s15",
+     "date": "2026-10-15",
+     "startMin": 450,
+     "minutes": 185,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-noah-school-hours-s16",
+     "date": "2026-10-15",
+     "startMin": 850,
+     "minutes": 265,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-noah-school-hours-s17",
+     "date": "2026-10-16",
+     "startMin": 420,
+     "minutes": 170,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-noah-school-hours-s18",
+     "date": "2026-10-16",
+     "startMin": 850,
+     "minutes": 195,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-noah-school-hours-s19",
+     "date": "2026-10-17",
+     "startMin": 420,
+     "minutes": 240,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-noah-school-hours-s20",
+     "date": "2026-10-17",
+     "startMin": 890,
+     "minutes": 160,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-noah-school-hours-s21",
+     "date": "2026-10-18",
+     "startMin": 450,
+     "minutes": 210,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-noah-school-hours-s22",
+     "date": "2026-10-18",
+     "startMin": 900,
+     "minutes": 190,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-noah-school-hours-s23",
+     "date": "2026-10-20",
+     "startMin": 440,
+     "minutes": 185,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-noah-school-hours-s24",
+     "date": "2026-10-20",
+     "startMin": 930,
+     "minutes": 215,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-noah-school-hours-s25",
+     "date": "2026-10-21",
+     "startMin": 430,
+     "minutes": 175,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-noah-school-hours-s26",
+     "date": "2026-10-21",
+     "startMin": 920,
+     "minutes": 235,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-noah-school-hours-s27",
+     "date": "2026-10-22",
+     "startMin": 450,
+     "minutes": 235,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-noah-school-hours-s28",
+     "date": "2026-10-22",
+     "startMin": 850,
+     "minutes": 175,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-noah-school-hours-s29",
+     "date": "2026-10-24",
+     "startMin": 460,
+     "minutes": 180,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-noah-school-hours-s30",
+     "date": "2026-10-24",
+     "startMin": 880,
+     "minutes": 185,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-noah-school-hours-s31",
+     "date": "2026-10-25",
+     "startMin": 420,
+     "minutes": 180,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-noah-school-hours-s32",
+     "date": "2026-10-25",
+     "startMin": 920,
+     "minutes": 200,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-noah-school-hours-s33",
+     "date": "2026-10-26",
+     "startMin": 420,
+     "minutes": 230,
+     "activity": "At school"
+    },
+    {
+     "id": "p-noah-school-hours-s34",
+     "date": "2026-10-26",
+     "startMin": 880,
+     "minutes": 190,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-noah-school-hours-s35",
+     "date": "2026-10-27",
+     "startMin": 460,
+     "minutes": 195,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-noah-school-hours-s36",
+     "date": "2026-10-27",
+     "startMin": 910,
+     "minutes": 205,
+     "activity": "At school"
+    },
+    {
+     "id": "p-noah-school-hours-s37",
+     "date": "2026-10-28",
+     "startMin": 460,
+     "minutes": 225,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-noah-school-hours-s38",
+     "date": "2026-10-28",
+     "startMin": 880,
+     "minutes": 215,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-noah-school-hours-s39",
+     "date": "2026-10-29",
+     "startMin": 470,
+     "minutes": 240,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-noah-school-hours-s40",
+     "date": "2026-10-29",
+     "startMin": 890,
+     "minutes": 175,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-noah-school-hours-s41",
+     "date": "2026-10-30",
+     "startMin": 450,
+     "minutes": 190,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-noah-school-hours-s42",
+     "date": "2026-10-30",
+     "startMin": 850,
+     "minutes": 215,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-noah-school-hours-s43",
+     "date": "2026-11-01",
+     "startMin": 460,
+     "minutes": 240,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-noah-school-hours-s44",
+     "date": "2026-11-01",
+     "startMin": 920,
+     "minutes": 185,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-noah-school-hours-s45",
+     "date": "2026-11-04",
+     "startMin": 460,
+     "minutes": 120,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-noah-school-hours-s46",
+     "date": "2026-11-04",
+     "startMin": 930,
+     "minutes": 130,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-noah-school-hours-s47",
+     "date": "2026-11-05",
+     "startMin": 420,
+     "minutes": 175,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-noah-school-hours-s48",
+     "date": "2026-11-05",
+     "startMin": 920,
+     "minutes": 145,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-noah-school-hours-s49",
+     "date": "2026-11-06",
+     "startMin": 470,
+     "minutes": 130,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-noah-school-hours-s50",
+     "date": "2026-11-06",
+     "startMin": 910,
+     "minutes": 110,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-noah-school-hours-s51",
+     "date": "2026-11-08",
+     "startMin": 480,
+     "minutes": 195,
+     "activity": "At school"
+    },
+    {
+     "id": "p-noah-school-hours-s52",
+     "date": "2026-11-08",
+     "startMin": 920,
+     "minutes": 135,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-noah-school-hours-s53",
+     "date": "2026-11-09",
+     "startMin": 450,
+     "minutes": 140,
+     "activity": "At school"
+    },
+    {
+     "id": "p-noah-school-hours-s54",
+     "date": "2026-11-09",
+     "startMin": 870,
+     "minutes": 110,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-noah-school-hours-s55",
+     "date": "2026-11-10",
+     "startMin": 430,
+     "minutes": 135,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-noah-school-hours-s56",
+     "date": "2026-11-10",
+     "startMin": 920,
+     "minutes": 175,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-noah-school-hours-s57",
+     "date": "2026-11-11",
+     "startMin": 460,
+     "minutes": 110,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-noah-school-hours-s58",
+     "date": "2026-11-11",
+     "startMin": 850,
+     "minutes": 145,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-noah-school-hours-s59",
+     "date": "2026-11-12",
+     "startMin": 420,
+     "minutes": 120,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-noah-school-hours-s60",
+     "date": "2026-11-12",
+     "startMin": 900,
+     "minutes": 140,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-noah-school-hours-s61",
+     "date": "2026-11-14",
+     "startMin": 440,
+     "minutes": 90,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-noah-school-hours-s62",
+     "date": "2026-11-14",
+     "startMin": 900,
+     "minutes": 110,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-noah-school-hours-s63",
+     "date": "2026-11-15",
+     "startMin": 440,
+     "minutes": 95,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-noah-school-hours-s64",
+     "date": "2026-11-15",
+     "startMin": 920,
+     "minutes": 115,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-noah-school-hours-s65",
+     "date": "2026-11-16",
+     "startMin": 420,
+     "minutes": 85,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-noah-school-hours-s66",
+     "date": "2026-11-16",
+     "startMin": 920,
+     "minutes": 55,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-noah-school-hours-s67",
+     "date": "2026-11-18",
+     "startMin": 440,
+     "minutes": 105,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-noah-school-hours-s68",
+     "date": "2026-11-18",
+     "startMin": 920,
+     "minutes": 125,
+     "activity": "At school"
+    },
+    {
+     "id": "p-noah-school-hours-s69",
+     "date": "2026-11-20",
+     "startMin": 430,
+     "minutes": 110,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-noah-school-hours-s70",
+     "date": "2026-11-20",
+     "startMin": 850,
+     "minutes": 90,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-noah-school-hours-s71",
+     "date": "2026-11-21",
+     "startMin": 460,
+     "minutes": 65,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-noah-school-hours-s72",
+     "date": "2026-11-21",
+     "startMin": 900,
+     "minutes": 95,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-noah-school-hours-s73",
+     "date": "2026-11-23",
+     "startMin": 430,
+     "minutes": 120,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-noah-school-hours-s74",
+     "date": "2026-11-23",
+     "startMin": 920,
+     "minutes": 90,
+     "activity": "Outdoor play"
+    }
+   ],
+   "dayReports": [
+    {
+     "date": "2026-11-18",
+     "reason": "refused",
+     "note": "Takes the patch off at nursery after an hour."
+    },
+    {
+     "date": "2026-11-22",
+     "reason": "refused",
+     "note": "Cried, we stopped."
+    }
+   ],
+   "acuity": [
+    {
+     "date": "2026-10-07",
+     "eye": "right",
+     "value": "2/10",
+     "test": "Symbols"
+    },
+    {
+     "date": "2026-10-07",
+     "eye": "left",
+     "value": "9/10",
+     "test": "Symbols"
+    },
+    {
+     "date": "2026-10-17",
+     "eye": "right",
+     "value": "2/10",
+     "test": "Symbols"
+    },
+    {
+     "date": "2026-11-06",
+     "eye": "right",
+     "value": "3/10",
+     "test": "Symbols"
+    }
+   ],
+   "notes": [],
+   "rewards": {
+    "treat": "Ten minutes of football in the garden",
+    "stickers": [
+     "🦄",
+     "🐙",
+     "🏴‍☠️",
+     "🦖"
+    ],
+    "openedToday": false,
+    "bonusToday": false
+   },
+   "reminders": {
+    "enabled": true,
+    "time": "07:30"
+   }
+  },
+  {
+   "id": "p-ines",
+   "firstName": "Inès",
+   "lastName": "Roux",
+   "dob": "2020-11-05",
+   "guardian": {
+    "name": "Sofia Roux",
+    "relation": "Mother"
+   },
+   "amblyopicEye": "left",
+   "cause": "Mixed",
+   "glasses": true,
+   "clinicianId": "c-delmas",
+   "firstVisitDate": "2026-11-04",
+   "baseline": {
+    "lang": 1,
+    "tno": "Not achieved"
+   },
+   "prescription": {
+    "regime": "six-hours",
+    "startDate": "2026-11-04",
+    "patchType": "Adhesive patch",
+    "note": ""
+   },
+   "prescriptionHistory": [],
+   "consolidation": null,
+   "completedDate": null,
+   "pendingUpdate": null,
+   "visits": [
+    {
+     "date": "2026-11-04",
+     "control": "first",
+     "by": "Marion Delmas"
+    },
+    {
+     "date": "2026-11-14",
+     "control": "d10",
+     "by": "Marion Delmas"
+    }
+   ],
+   "sessions": [
+    {
+     "id": "p-ines-six-hours-s1",
+     "date": "2026-11-04",
+     "startMin": 420,
+     "minutes": 160,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-ines-six-hours-s2",
+     "date": "2026-11-04",
+     "startMin": 870,
+     "minutes": 210,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-ines-six-hours-s3",
+     "date": "2026-11-05",
+     "startMin": 460,
+     "minutes": 200,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-ines-six-hours-s4",
+     "date": "2026-11-05",
+     "startMin": 910,
+     "minutes": 165,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-ines-six-hours-s5",
+     "date": "2026-11-06",
+     "startMin": 470,
+     "minutes": 175,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-ines-six-hours-s6",
+     "date": "2026-11-06",
+     "startMin": 880,
+     "minutes": 195,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-ines-six-hours-s7",
+     "date": "2026-11-07",
+     "startMin": 440,
+     "minutes": 210,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-ines-six-hours-s8",
+     "date": "2026-11-07",
+     "startMin": 850,
+     "minutes": 155,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-ines-six-hours-s9",
+     "date": "2026-11-08",
+     "startMin": 470,
+     "minutes": 155,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-ines-six-hours-s10",
+     "date": "2026-11-08",
+     "startMin": 910,
+     "minutes": 220,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-ines-six-hours-s11",
+     "date": "2026-11-09",
+     "startMin": 430,
+     "minutes": 190,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-ines-six-hours-s12",
+     "date": "2026-11-09",
+     "startMin": 870,
+     "minutes": 175,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-ines-six-hours-s13",
+     "date": "2026-11-10",
+     "startMin": 430,
+     "minutes": 175,
+     "activity": "At school"
+    },
+    {
+     "id": "p-ines-six-hours-s14",
+     "date": "2026-11-10",
+     "startMin": 920,
+     "minutes": 190,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-ines-six-hours-s15",
+     "date": "2026-11-11",
+     "startMin": 470,
+     "minutes": 215,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-ines-six-hours-s16",
+     "date": "2026-11-11",
+     "startMin": 870,
+     "minutes": 150,
+     "activity": "At school"
+    },
+    {
+     "id": "p-ines-six-hours-s17",
+     "date": "2026-11-12",
+     "startMin": 440,
+     "minutes": 120,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-ines-six-hours-s18",
+     "date": "2026-11-12",
+     "startMin": 890,
+     "minutes": 135,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-ines-six-hours-s19",
+     "date": "2026-11-13",
+     "startMin": 430,
+     "minutes": 190,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-ines-six-hours-s20",
+     "date": "2026-11-13",
+     "startMin": 920,
+     "minutes": 175,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-ines-six-hours-s21",
+     "date": "2026-11-14",
+     "startMin": 480,
+     "minutes": 175,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-ines-six-hours-s22",
+     "date": "2026-11-14",
+     "startMin": 920,
+     "minutes": 200,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-ines-six-hours-s23",
+     "date": "2026-11-15",
+     "startMin": 420,
+     "minutes": 185,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-ines-six-hours-s24",
+     "date": "2026-11-15",
+     "startMin": 850,
+     "minutes": 180,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-ines-six-hours-s25",
+     "date": "2026-11-16",
+     "startMin": 470,
+     "minutes": 170,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-ines-six-hours-s26",
+     "date": "2026-11-16",
+     "startMin": 890,
+     "minutes": 195,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-ines-six-hours-s27",
+     "date": "2026-11-17",
+     "startMin": 440,
+     "minutes": 150,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-ines-six-hours-s28",
+     "date": "2026-11-17",
+     "startMin": 870,
+     "minutes": 210,
+     "activity": "At school"
+    },
+    {
+     "id": "p-ines-six-hours-s29",
+     "date": "2026-11-18",
+     "startMin": 470,
+     "minutes": 180,
+     "activity": "At school"
+    },
+    {
+     "id": "p-ines-six-hours-s30",
+     "date": "2026-11-18",
+     "startMin": 910,
+     "minutes": 190,
+     "activity": "At school"
+    },
+    {
+     "id": "p-ines-six-hours-s31",
+     "date": "2026-11-19",
+     "startMin": 440,
+     "minutes": 155,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-ines-six-hours-s32",
+     "date": "2026-11-19",
+     "startMin": 930,
+     "minutes": 220,
+     "activity": "At school"
+    },
+    {
+     "id": "p-ines-six-hours-s33",
+     "date": "2026-11-20",
+     "startMin": 480,
+     "minutes": 215,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-ines-six-hours-s34",
+     "date": "2026-11-20",
+     "startMin": 870,
+     "minutes": 150,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-ines-six-hours-s35",
+     "date": "2026-11-21",
+     "startMin": 430,
+     "minutes": 185,
+     "activity": "At school"
+    },
+    {
+     "id": "p-ines-six-hours-s36",
+     "date": "2026-11-21",
+     "startMin": 900,
+     "minutes": 185,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-ines-six-hours-s37",
+     "date": "2026-11-22",
+     "startMin": 420,
+     "minutes": 100,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-ines-six-hours-s38",
+     "date": "2026-11-22",
+     "startMin": 860,
+     "minutes": 115,
+     "activity": "At school"
+    },
+    {
+     "id": "p-ines-six-hours-s39",
+     "date": "2026-11-23",
+     "startMin": 450,
+     "minutes": 135,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-ines-six-hours-s40",
+     "date": "2026-11-23",
+     "startMin": 900,
+     "minutes": 90,
+     "activity": "Drawing"
+    }
+   ],
+   "dayReports": [
+    {
+     "date": "2026-11-22",
+     "reason": "skin",
+     "note": "Red skin around the eye after removing the patch."
+    }
+   ],
+   "acuity": [
+    {
+     "date": "2026-11-04",
+     "eye": "left",
+     "value": "3/10",
+     "test": "Letters"
+    },
+    {
+     "date": "2026-11-14",
+     "eye": "left",
+     "value": "4/10",
+     "test": "Letters"
+    }
+   ],
+   "notes": [
+    {
+     "date": "2026-11-14",
+     "author": "Marion Delmas",
+     "text": "Gain of one line at 10 days. Continue 6 h a day."
+    }
+   ],
+   "rewards": {
+    "treat": "Extra bedtime song",
+    "stickers": [
+     "🦊",
+     "🚀",
+     "🌈",
+     "🦄",
+     "🐙",
+     "🏴‍☠️",
+     "🦖",
+     "🍓",
+     "⚽",
+     "🎈",
+     "🐢",
+     "🌟",
+     "🦋",
+     "🚲"
+    ],
+    "openedToday": false,
+    "bonusToday": false
+   },
+   "reminders": {
+    "enabled": true,
+    "time": "17:00"
+   }
+  },
+  {
+   "id": "p-gabriel",
+   "firstName": "Gabriel",
+   "lastName": "Petit",
+   "dob": "2023-05-09",
+   "guardian": {
+    "name": "Julie Petit",
+    "relation": "Mother"
+   },
+   "amblyopicEye": "right",
+   "cause": "Strabismic",
+   "glasses": false,
+   "clinicianId": "c-vasseur",
+   "firstVisitDate": "2026-10-17",
+   "baseline": {
+    "lang": null,
+    "tno": "Not testable at this age"
+   },
+   "prescription": {
+    "regime": "all-day",
+    "startDate": "2026-10-17",
+    "patchType": "Adhesive patch",
+    "note": ""
+   },
+   "prescriptionHistory": [],
+   "consolidation": null,
+   "completedDate": null,
+   "pendingUpdate": null,
+   "visits": [
+    {
+     "date": "2026-10-17",
+     "control": "first",
+     "by": "Dr Claire Vasseur"
+    },
+    {
+     "date": "2026-10-27",
+     "control": "d10",
+     "by": "Dr Claire Vasseur"
+    }
+   ],
+   "sessions": [
+    {
+     "id": "p-gabriel-all-day-s1",
+     "date": "2026-10-17",
+     "startMin": 430,
+     "minutes": 435,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-gabriel-all-day-s2",
+     "date": "2026-10-17",
+     "startMin": 870,
+     "minutes": 315,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-gabriel-all-day-s3",
+     "date": "2026-10-18",
+     "startMin": 440,
+     "minutes": 300,
+     "activity": "At school"
+    },
+    {
+     "id": "p-gabriel-all-day-s4",
+     "date": "2026-10-18",
+     "startMin": 900,
+     "minutes": 210,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-gabriel-all-day-s5",
+     "date": "2026-10-19",
+     "startMin": 480,
+     "minutes": 440,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-gabriel-all-day-s6",
+     "date": "2026-10-19",
+     "startMin": 840,
+     "minutes": 300,
+     "activity": "At school"
+    },
+    {
+     "id": "p-gabriel-all-day-s7",
+     "date": "2026-10-20",
+     "startMin": 470,
+     "minutes": 325,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-gabriel-all-day-s8",
+     "date": "2026-10-20",
+     "startMin": 890,
+     "minutes": 420,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-gabriel-all-day-s9",
+     "date": "2026-10-21",
+     "startMin": 440,
+     "minutes": 360,
+     "activity": "At school"
+    },
+    {
+     "id": "p-gabriel-all-day-s10",
+     "date": "2026-10-21",
+     "startMin": 860,
+     "minutes": 375,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-gabriel-all-day-s11",
+     "date": "2026-10-22",
+     "startMin": 470,
+     "minutes": 425,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-gabriel-all-day-s12",
+     "date": "2026-10-22",
+     "startMin": 860,
+     "minutes": 315,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-gabriel-all-day-s13",
+     "date": "2026-10-23",
+     "startMin": 430,
+     "minutes": 420,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-gabriel-all-day-s14",
+     "date": "2026-10-23",
+     "startMin": 920,
+     "minutes": 320,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-gabriel-all-day-s15",
+     "date": "2026-10-26",
+     "startMin": 450,
+     "minutes": 375,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-gabriel-all-day-s16",
+     "date": "2026-10-26",
+     "startMin": 930,
+     "minutes": 375,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-gabriel-all-day-s17",
+     "date": "2026-10-27",
+     "startMin": 470,
+     "minutes": 400,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-gabriel-all-day-s18",
+     "date": "2026-10-27",
+     "startMin": 910,
+     "minutes": 345,
+     "activity": "At school"
+    },
+    {
+     "id": "p-gabriel-all-day-s19",
+     "date": "2026-10-28",
+     "startMin": 480,
+     "minutes": 315,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-gabriel-all-day-s20",
+     "date": "2026-10-28",
+     "startMin": 880,
+     "minutes": 405,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-gabriel-all-day-s21",
+     "date": "2026-10-29",
+     "startMin": 430,
+     "minutes": 345,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-gabriel-all-day-s22",
+     "date": "2026-10-29",
+     "startMin": 870,
+     "minutes": 390,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-gabriel-all-day-s23",
+     "date": "2026-10-30",
+     "startMin": 450,
+     "minutes": 395,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-gabriel-all-day-s24",
+     "date": "2026-10-30",
+     "startMin": 840,
+     "minutes": 330,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-gabriel-all-day-s25",
+     "date": "2026-10-31",
+     "startMin": 440,
+     "minutes": 305,
+     "activity": "At school"
+    },
+    {
+     "id": "p-gabriel-all-day-s26",
+     "date": "2026-10-31",
+     "startMin": 900,
+     "minutes": 440,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-gabriel-all-day-s27",
+     "date": "2026-11-01",
+     "startMin": 470,
+     "minutes": 425,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-gabriel-all-day-s28",
+     "date": "2026-11-01",
+     "startMin": 870,
+     "minutes": 310,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-gabriel-all-day-s29",
+     "date": "2026-11-02",
+     "startMin": 460,
+     "minutes": 365,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-gabriel-all-day-s30",
+     "date": "2026-11-02",
+     "startMin": 900,
+     "minutes": 385,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-gabriel-all-day-s31",
+     "date": "2026-11-04",
+     "startMin": 460,
+     "minutes": 195,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-gabriel-all-day-s32",
+     "date": "2026-11-04",
+     "startMin": 880,
+     "minutes": 265,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-gabriel-all-day-s33",
+     "date": "2026-11-05",
+     "startMin": 470,
+     "minutes": 385,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-gabriel-all-day-s34",
+     "date": "2026-11-05",
+     "startMin": 880,
+     "minutes": 365,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-gabriel-all-day-s35",
+     "date": "2026-11-06",
+     "startMin": 430,
+     "minutes": 340,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-gabriel-all-day-s36",
+     "date": "2026-11-06",
+     "startMin": 880,
+     "minutes": 405,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-gabriel-all-day-s37",
+     "date": "2026-11-07",
+     "startMin": 450,
+     "minutes": 395,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-gabriel-all-day-s38",
+     "date": "2026-11-07",
+     "startMin": 910,
+     "minutes": 330,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-gabriel-all-day-s39",
+     "date": "2026-11-08",
+     "startMin": 430,
+     "minutes": 325,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-gabriel-all-day-s40",
+     "date": "2026-11-08",
+     "startMin": 910,
+     "minutes": 400,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-gabriel-all-day-s41",
+     "date": "2026-11-09",
+     "startMin": 470,
+     "minutes": 375,
+     "activity": "At school"
+    },
+    {
+     "id": "p-gabriel-all-day-s42",
+     "date": "2026-11-09",
+     "startMin": 860,
+     "minutes": 355,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-gabriel-all-day-s43",
+     "date": "2026-11-10",
+     "startMin": 440,
+     "minutes": 340,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-gabriel-all-day-s44",
+     "date": "2026-11-10",
+     "startMin": 860,
+     "minutes": 385,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-gabriel-all-day-s45",
+     "date": "2026-11-11",
+     "startMin": 440,
+     "minutes": 430,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-gabriel-all-day-s46",
+     "date": "2026-11-11",
+     "startMin": 870,
+     "minutes": 290,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-gabriel-all-day-s47",
+     "date": "2026-11-13",
+     "startMin": 440,
+     "minutes": 320,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-gabriel-all-day-s48",
+     "date": "2026-11-13",
+     "startMin": 870,
+     "minutes": 425,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-gabriel-all-day-s49",
+     "date": "2026-11-14",
+     "startMin": 450,
+     "minutes": 375,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-gabriel-all-day-s50",
+     "date": "2026-11-14",
+     "startMin": 890,
+     "minutes": 355,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-gabriel-all-day-s51",
+     "date": "2026-11-15",
+     "startMin": 420,
+     "minutes": 385,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-gabriel-all-day-s52",
+     "date": "2026-11-15",
+     "startMin": 860,
+     "minutes": 345,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-gabriel-all-day-s53",
+     "date": "2026-11-16",
+     "startMin": 440,
+     "minutes": 385,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-gabriel-all-day-s54",
+     "date": "2026-11-16",
+     "startMin": 850,
+     "minutes": 345,
+     "activity": "At school"
+    },
+    {
+     "id": "p-gabriel-all-day-s55",
+     "date": "2026-11-17",
+     "startMin": 420,
+     "minutes": 340,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-gabriel-all-day-s56",
+     "date": "2026-11-17",
+     "startMin": 890,
+     "minutes": 385,
+     "activity": "At school"
+    },
+    {
+     "id": "p-gabriel-all-day-s57",
+     "date": "2026-11-18",
+     "startMin": 440,
+     "minutes": 415,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-gabriel-all-day-s58",
+     "date": "2026-11-18",
+     "startMin": 900,
+     "minutes": 320,
+     "activity": "Picture book"
+    }
+   ],
+   "dayReports": [],
+   "acuity": [
+    {
+     "date": "2026-10-17",
+     "eye": "right",
+     "value": "Not measurable",
+     "test": "Preferential looking"
+    },
+    {
+     "date": "2026-10-27",
+     "eye": "right",
+     "value": "Not measurable",
+     "test": "Preferential looking"
+    }
+   ],
+   "notes": [],
+   "rewards": {
+    "treat": "A turn on the scooter",
+    "stickers": [
+     "🏴‍☠️",
+     "🦖",
+     "🍓",
+     "⚽"
+    ],
+    "openedToday": false,
+    "bonusToday": false
+   },
+   "reminders": {
+    "enabled": false,
+    "time": "08:00"
+   }
+  },
+  {
+   "id": "p-jade",
+   "firstName": "Jade",
+   "lastName": "Moreau",
+   "dob": "2019-08-28",
+   "guardian": {
+    "name": "Nicolas Moreau",
+    "relation": "Father"
+   },
+   "amblyopicEye": "left",
+   "cause": "Anisometropic",
+   "glasses": true,
+   "clinicianId": "c-vasseur",
+   "firstVisitDate": "2026-07-27",
+   "baseline": {
+    "lang": 2,
+    "tno": "480 arcsec"
+   },
+   "prescription": {
+    "regime": "six-hours",
+    "startDate": "2026-07-27",
+    "patchType": "Cloth patch on glasses",
+    "note": ""
+   },
+   "prescriptionHistory": [],
+   "consolidation": {
+    "filter": "ryser",
+    "startDate": "2026-10-26",
+    "by": "Dr Claire Vasseur"
+   },
+   "completedDate": null,
+   "pendingUpdate": null,
+   "visits": [
+    {
+     "date": "2026-07-27",
+     "control": "first",
+     "by": "Dr Claire Vasseur"
+    },
+    {
+     "date": "2026-08-06",
+     "control": "d10",
+     "by": "Dr Claire Vasseur"
+    },
+    {
+     "date": "2026-08-26",
+     "control": "m1",
+     "by": "Dr Claire Vasseur"
+    },
+    {
+     "date": "2026-09-26",
+     "control": "m2",
+     "by": "Dr Claire Vasseur"
+    },
+    {
+     "date": "2026-10-26",
+     "control": "m3",
+     "by": "Dr Claire Vasseur"
+    }
+   ],
+   "sessions": [
+    {
+     "id": "p-jade-six-hours-s1",
+     "date": "2026-07-27",
+     "startMin": 460,
+     "minutes": 150,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s2",
+     "date": "2026-07-27",
+     "startMin": 860,
+     "minutes": 210,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s3",
+     "date": "2026-07-28",
+     "startMin": 470,
+     "minutes": 190,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s4",
+     "date": "2026-07-28",
+     "startMin": 870,
+     "minutes": 175,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s5",
+     "date": "2026-07-29",
+     "startMin": 430,
+     "minutes": 135,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s6",
+     "date": "2026-07-29",
+     "startMin": 900,
+     "minutes": 105,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s7",
+     "date": "2026-07-30",
+     "startMin": 430,
+     "minutes": 155,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s8",
+     "date": "2026-07-30",
+     "startMin": 910,
+     "minutes": 220,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s9",
+     "date": "2026-07-31",
+     "startMin": 430,
+     "minutes": 185,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s10",
+     "date": "2026-07-31",
+     "startMin": 890,
+     "minutes": 185,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s11",
+     "date": "2026-08-01",
+     "startMin": 460,
+     "minutes": 195,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s12",
+     "date": "2026-08-01",
+     "startMin": 840,
+     "minutes": 165,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s13",
+     "date": "2026-08-02",
+     "startMin": 430,
+     "minutes": 155,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s14",
+     "date": "2026-08-02",
+     "startMin": 910,
+     "minutes": 210,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s15",
+     "date": "2026-08-03",
+     "startMin": 450,
+     "minutes": 200,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s16",
+     "date": "2026-08-03",
+     "startMin": 840,
+     "minutes": 165,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s17",
+     "date": "2026-08-04",
+     "startMin": 460,
+     "minutes": 165,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s18",
+     "date": "2026-08-04",
+     "startMin": 880,
+     "minutes": 200,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s19",
+     "date": "2026-08-05",
+     "startMin": 470,
+     "minutes": 160,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s20",
+     "date": "2026-08-05",
+     "startMin": 860,
+     "minutes": 210,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s21",
+     "date": "2026-08-06",
+     "startMin": 450,
+     "minutes": 220,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s22",
+     "date": "2026-08-06",
+     "startMin": 920,
+     "minutes": 145,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s23",
+     "date": "2026-08-07",
+     "startMin": 440,
+     "minutes": 205,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s24",
+     "date": "2026-08-07",
+     "startMin": 850,
+     "minutes": 160,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s25",
+     "date": "2026-08-08",
+     "startMin": 460,
+     "minutes": 180,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s26",
+     "date": "2026-08-08",
+     "startMin": 880,
+     "minutes": 185,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s27",
+     "date": "2026-08-09",
+     "startMin": 430,
+     "minutes": 205,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s28",
+     "date": "2026-08-09",
+     "startMin": 880,
+     "minutes": 160,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s29",
+     "date": "2026-08-10",
+     "startMin": 430,
+     "minutes": 175,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s30",
+     "date": "2026-08-10",
+     "startMin": 880,
+     "minutes": 185,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s31",
+     "date": "2026-08-11",
+     "startMin": 470,
+     "minutes": 135,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s32",
+     "date": "2026-08-11",
+     "startMin": 890,
+     "minutes": 90,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s33",
+     "date": "2026-08-12",
+     "startMin": 470,
+     "minutes": 205,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s34",
+     "date": "2026-08-12",
+     "startMin": 850,
+     "minutes": 160,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s35",
+     "date": "2026-08-13",
+     "startMin": 430,
+     "minutes": 155,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s36",
+     "date": "2026-08-13",
+     "startMin": 860,
+     "minutes": 215,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s37",
+     "date": "2026-08-14",
+     "startMin": 470,
+     "minutes": 215,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s38",
+     "date": "2026-08-14",
+     "startMin": 890,
+     "minutes": 160,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s39",
+     "date": "2026-08-15",
+     "startMin": 420,
+     "minutes": 195,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s40",
+     "date": "2026-08-15",
+     "startMin": 910,
+     "minutes": 175,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s41",
+     "date": "2026-08-16",
+     "startMin": 450,
+     "minutes": 195,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s42",
+     "date": "2026-08-16",
+     "startMin": 880,
+     "minutes": 180,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s43",
+     "date": "2026-08-17",
+     "startMin": 430,
+     "minutes": 190,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s44",
+     "date": "2026-08-17",
+     "startMin": 910,
+     "minutes": 180,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s45",
+     "date": "2026-08-18",
+     "startMin": 470,
+     "minutes": 170,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s46",
+     "date": "2026-08-18",
+     "startMin": 930,
+     "minutes": 200,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s47",
+     "date": "2026-08-19",
+     "startMin": 450,
+     "minutes": 165,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s48",
+     "date": "2026-08-19",
+     "startMin": 930,
+     "minutes": 210,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s49",
+     "date": "2026-08-20",
+     "startMin": 430,
+     "minutes": 155,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s50",
+     "date": "2026-08-20",
+     "startMin": 840,
+     "minutes": 220,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s51",
+     "date": "2026-08-21",
+     "startMin": 450,
+     "minutes": 200,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s52",
+     "date": "2026-08-21",
+     "startMin": 870,
+     "minutes": 165,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s53",
+     "date": "2026-08-22",
+     "startMin": 430,
+     "minutes": 150,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s54",
+     "date": "2026-08-22",
+     "startMin": 850,
+     "minutes": 210,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s55",
+     "date": "2026-08-23",
+     "startMin": 480,
+     "minutes": 195,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s56",
+     "date": "2026-08-23",
+     "startMin": 910,
+     "minutes": 175,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s57",
+     "date": "2026-08-24",
+     "startMin": 440,
+     "minutes": 105,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s58",
+     "date": "2026-08-24",
+     "startMin": 900,
+     "minutes": 115,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s59",
+     "date": "2026-08-25",
+     "startMin": 480,
+     "minutes": 195,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s60",
+     "date": "2026-08-25",
+     "startMin": 850,
+     "minutes": 180,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s61",
+     "date": "2026-08-26",
+     "startMin": 450,
+     "minutes": 210,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s62",
+     "date": "2026-08-26",
+     "startMin": 880,
+     "minutes": 160,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s63",
+     "date": "2026-08-27",
+     "startMin": 430,
+     "minutes": 150,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s64",
+     "date": "2026-08-27",
+     "startMin": 930,
+     "minutes": 225,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s65",
+     "date": "2026-08-28",
+     "startMin": 420,
+     "minutes": 195,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s66",
+     "date": "2026-08-28",
+     "startMin": 920,
+     "minutes": 170,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s67",
+     "date": "2026-08-29",
+     "startMin": 470,
+     "minutes": 155,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s68",
+     "date": "2026-08-29",
+     "startMin": 920,
+     "minutes": 215,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s69",
+     "date": "2026-08-30",
+     "startMin": 430,
+     "minutes": 190,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s70",
+     "date": "2026-08-30",
+     "startMin": 860,
+     "minutes": 180,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s71",
+     "date": "2026-08-31",
+     "startMin": 460,
+     "minutes": 160,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s72",
+     "date": "2026-08-31",
+     "startMin": 870,
+     "minutes": 210,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s73",
+     "date": "2026-09-01",
+     "startMin": 480,
+     "minutes": 205,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s74",
+     "date": "2026-09-01",
+     "startMin": 920,
+     "minutes": 160,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s75",
+     "date": "2026-09-02",
+     "startMin": 440,
+     "minutes": 150,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s76",
+     "date": "2026-09-02",
+     "startMin": 860,
+     "minutes": 225,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s77",
+     "date": "2026-09-03",
+     "startMin": 440,
+     "minutes": 205,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s78",
+     "date": "2026-09-03",
+     "startMin": 840,
+     "minutes": 155,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s79",
+     "date": "2026-09-04",
+     "startMin": 450,
+     "minutes": 170,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s80",
+     "date": "2026-09-04",
+     "startMin": 840,
+     "minutes": 200,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s81",
+     "date": "2026-09-05",
+     "startMin": 430,
+     "minutes": 215,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s82",
+     "date": "2026-09-05",
+     "startMin": 860,
+     "minutes": 155,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s83",
+     "date": "2026-09-06",
+     "startMin": 480,
+     "minutes": 165,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s84",
+     "date": "2026-09-06",
+     "startMin": 880,
+     "minutes": 195,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s85",
+     "date": "2026-09-07",
+     "startMin": 470,
+     "minutes": 150,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s86",
+     "date": "2026-09-07",
+     "startMin": 900,
+     "minutes": 220,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s87",
+     "date": "2026-09-08",
+     "startMin": 470,
+     "minutes": 165,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s88",
+     "date": "2026-09-08",
+     "startMin": 870,
+     "minutes": 135,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s89",
+     "date": "2026-09-09",
+     "startMin": 450,
+     "minutes": 155,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s90",
+     "date": "2026-09-09",
+     "startMin": 930,
+     "minutes": 210,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s91",
+     "date": "2026-09-10",
+     "startMin": 450,
+     "minutes": 155,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s92",
+     "date": "2026-09-10",
+     "startMin": 860,
+     "minutes": 215,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s93",
+     "date": "2026-09-12",
+     "startMin": 420,
+     "minutes": 195,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s94",
+     "date": "2026-09-12",
+     "startMin": 920,
+     "minutes": 175,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s95",
+     "date": "2026-09-13",
+     "startMin": 430,
+     "minutes": 210,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s96",
+     "date": "2026-09-13",
+     "startMin": 900,
+     "minutes": 150,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s97",
+     "date": "2026-09-14",
+     "startMin": 440,
+     "minutes": 180,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s98",
+     "date": "2026-09-14",
+     "startMin": 900,
+     "minutes": 180,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s99",
+     "date": "2026-09-16",
+     "startMin": 440,
+     "minutes": 185,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s100",
+     "date": "2026-09-16",
+     "startMin": 890,
+     "minutes": 175,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s101",
+     "date": "2026-09-17",
+     "startMin": 460,
+     "minutes": 180,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s102",
+     "date": "2026-09-17",
+     "startMin": 890,
+     "minutes": 190,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s103",
+     "date": "2026-09-18",
+     "startMin": 470,
+     "minutes": 200,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s104",
+     "date": "2026-09-18",
+     "startMin": 890,
+     "minutes": 170,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s105",
+     "date": "2026-09-19",
+     "startMin": 440,
+     "minutes": 195,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s106",
+     "date": "2026-09-19",
+     "startMin": 910,
+     "minutes": 175,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s107",
+     "date": "2026-09-20",
+     "startMin": 430,
+     "minutes": 220,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s108",
+     "date": "2026-09-20",
+     "startMin": 850,
+     "minutes": 145,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s109",
+     "date": "2026-09-21",
+     "startMin": 430,
+     "minutes": 205,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s110",
+     "date": "2026-09-21",
+     "startMin": 880,
+     "minutes": 160,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s111",
+     "date": "2026-09-22",
+     "startMin": 430,
+     "minutes": 185,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s112",
+     "date": "2026-09-22",
+     "startMin": 920,
+     "minutes": 180,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s113",
+     "date": "2026-09-23",
+     "startMin": 430,
+     "minutes": 170,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s114",
+     "date": "2026-09-23",
+     "startMin": 900,
+     "minutes": 205,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s115",
+     "date": "2026-09-24",
+     "startMin": 460,
+     "minutes": 205,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s116",
+     "date": "2026-09-24",
+     "startMin": 890,
+     "minutes": 160,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s117",
+     "date": "2026-09-25",
+     "startMin": 430,
+     "minutes": 200,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s118",
+     "date": "2026-09-25",
+     "startMin": 840,
+     "minutes": 170,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s119",
+     "date": "2026-09-26",
+     "startMin": 420,
+     "minutes": 215,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s120",
+     "date": "2026-09-26",
+     "startMin": 900,
+     "minutes": 160,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s121",
+     "date": "2026-09-27",
+     "startMin": 470,
+     "minutes": 160,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s122",
+     "date": "2026-09-27",
+     "startMin": 870,
+     "minutes": 210,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s123",
+     "date": "2026-09-28",
+     "startMin": 470,
+     "minutes": 215,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s124",
+     "date": "2026-09-28",
+     "startMin": 880,
+     "minutes": 150,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s125",
+     "date": "2026-09-29",
+     "startMin": 470,
+     "minutes": 160,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s126",
+     "date": "2026-09-29",
+     "startMin": 860,
+     "minutes": 210,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s127",
+     "date": "2026-09-30",
+     "startMin": 470,
+     "minutes": 150,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s128",
+     "date": "2026-09-30",
+     "startMin": 910,
+     "minutes": 225,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s129",
+     "date": "2026-10-01",
+     "startMin": 450,
+     "minutes": 150,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s130",
+     "date": "2026-10-01",
+     "startMin": 900,
+     "minutes": 210,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s131",
+     "date": "2026-10-02",
+     "startMin": 430,
+     "minutes": 150,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s132",
+     "date": "2026-10-02",
+     "startMin": 840,
+     "minutes": 220,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s133",
+     "date": "2026-10-03",
+     "startMin": 470,
+     "minutes": 180,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s134",
+     "date": "2026-10-03",
+     "startMin": 880,
+     "minutes": 180,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s135",
+     "date": "2026-10-04",
+     "startMin": 460,
+     "minutes": 160,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s136",
+     "date": "2026-10-04",
+     "startMin": 880,
+     "minutes": 200,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s137",
+     "date": "2026-10-05",
+     "startMin": 450,
+     "minutes": 185,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s138",
+     "date": "2026-10-05",
+     "startMin": 870,
+     "minutes": 190,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s139",
+     "date": "2026-10-06",
+     "startMin": 460,
+     "minutes": 155,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s140",
+     "date": "2026-10-06",
+     "startMin": 890,
+     "minutes": 210,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s141",
+     "date": "2026-10-07",
+     "startMin": 430,
+     "minutes": 155,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s142",
+     "date": "2026-10-07",
+     "startMin": 880,
+     "minutes": 210,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s143",
+     "date": "2026-10-08",
+     "startMin": 460,
+     "minutes": 175,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s144",
+     "date": "2026-10-08",
+     "startMin": 890,
+     "minutes": 195,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s145",
+     "date": "2026-10-09",
+     "startMin": 430,
+     "minutes": 195,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s146",
+     "date": "2026-10-09",
+     "startMin": 920,
+     "minutes": 180,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s147",
+     "date": "2026-10-10",
+     "startMin": 440,
+     "minutes": 165,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-jade-six-hours-s148",
+     "date": "2026-10-10",
+     "startMin": 930,
+     "minutes": 205,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s149",
+     "date": "2026-10-11",
+     "startMin": 430,
+     "minutes": 200,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s150",
+     "date": "2026-10-11",
+     "startMin": 890,
+     "minutes": 160,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s151",
+     "date": "2026-10-12",
+     "startMin": 440,
+     "minutes": 195,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s152",
+     "date": "2026-10-12",
+     "startMin": 910,
+     "minutes": 165,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-jade-six-hours-s153",
+     "date": "2026-10-13",
+     "startMin": 430,
+     "minutes": 105,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s154",
+     "date": "2026-10-13",
+     "startMin": 860,
+     "minutes": 135,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s155",
+     "date": "2026-10-14",
+     "startMin": 440,
+     "minutes": 130,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s156",
+     "date": "2026-10-14",
+     "startMin": 870,
+     "minutes": 165,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s157",
+     "date": "2026-10-15",
+     "startMin": 430,
+     "minutes": 185,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s158",
+     "date": "2026-10-15",
+     "startMin": 890,
+     "minutes": 175,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s159",
+     "date": "2026-10-16",
+     "startMin": 430,
+     "minutes": 215,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s160",
+     "date": "2026-10-16",
+     "startMin": 880,
+     "minutes": 145,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s161",
+     "date": "2026-10-17",
+     "startMin": 450,
+     "minutes": 170,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s162",
+     "date": "2026-10-17",
+     "startMin": 910,
+     "minutes": 195,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s163",
+     "date": "2026-10-18",
+     "startMin": 460,
+     "minutes": 180,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s164",
+     "date": "2026-10-18",
+     "startMin": 870,
+     "minutes": 195,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s165",
+     "date": "2026-10-19",
+     "startMin": 480,
+     "minutes": 175,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s166",
+     "date": "2026-10-19",
+     "startMin": 920,
+     "minutes": 195,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s167",
+     "date": "2026-10-20",
+     "startMin": 430,
+     "minutes": 165,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s168",
+     "date": "2026-10-20",
+     "startMin": 920,
+     "minutes": 195,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s169",
+     "date": "2026-10-21",
+     "startMin": 430,
+     "minutes": 160,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-jade-six-hours-s170",
+     "date": "2026-10-21",
+     "startMin": 900,
+     "minutes": 200,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s171",
+     "date": "2026-10-22",
+     "startMin": 460,
+     "minutes": 155,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s172",
+     "date": "2026-10-22",
+     "startMin": 920,
+     "minutes": 210,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-jade-six-hours-s173",
+     "date": "2026-10-23",
+     "startMin": 460,
+     "minutes": 170,
+     "activity": "At school"
+    },
+    {
+     "id": "p-jade-six-hours-s174",
+     "date": "2026-10-23",
+     "startMin": 890,
+     "minutes": 195,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s175",
+     "date": "2026-10-24",
+     "startMin": 420,
+     "minutes": 210,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-jade-six-hours-s176",
+     "date": "2026-10-24",
+     "startMin": 860,
+     "minutes": 155,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-jade-six-hours-s177",
+     "date": "2026-10-25",
+     "startMin": 440,
+     "minutes": 210,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-jade-six-hours-s178",
+     "date": "2026-10-25",
+     "startMin": 850,
+     "minutes": 160,
+     "activity": "At school"
+    }
+   ],
+   "dayReports": [],
+   "acuity": [
+    {
+     "date": "2026-07-27",
+     "eye": "left",
+     "value": "5/10",
+     "test": "Letters"
+    },
+    {
+     "date": "2026-08-06",
+     "eye": "left",
+     "value": "6/10",
+     "test": "Letters"
+    },
+    {
+     "date": "2026-08-26",
+     "eye": "left",
+     "value": "7/10",
+     "test": "Letters"
+    },
+    {
+     "date": "2026-09-26",
+     "eye": "left",
+     "value": "8/10",
+     "test": "Letters"
+    },
+    {
+     "date": "2026-10-26",
+     "eye": "left",
+     "value": "9/10",
+     "test": "Letters"
+    }
+   ],
+   "notes": [
+    {
+     "date": "2026-10-26",
+     "author": "Dr Claire Vasseur",
+     "text": "9/10 at 3 months. Patch stopped, Ryser filter on the right lens for consolidation."
+    }
+   ],
+   "rewards": {
+    "treat": "Pick the film on Saturday",
+    "stickers": [
+     "🦊",
+     "🚀",
+     "🌈",
+     "🦄",
+     "🐙",
+     "🏴‍☠️",
+     "🦖",
+     "🍓",
+     "⚽",
+     "🎈",
+     "🐢",
+     "🌟",
+     "🦋",
+     "🚲",
+     "🐳",
+     "🍦",
+     "🎨",
+     "🦁"
+    ],
+    "openedToday": false,
+    "bonusToday": false
+   },
+   "reminders": {
+    "enabled": false,
+    "time": "18:00"
+   }
+  },
+  {
+   "id": "p-louis",
+   "firstName": "Louis",
+   "lastName": "Fournier",
+   "dob": "2021-01-29",
+   "guardian": {
+    "name": "Élodie Fournier",
+    "relation": "Mother"
+   },
+   "amblyopicEye": "right",
+   "cause": "Anisometropic",
+   "glasses": true,
+   "clinicianId": "c-delmas",
+   "firstVisitDate": "2026-09-10",
+   "baseline": {
+    "lang": 3,
+    "tno": "120 arcsec"
+   },
+   "prescription": {
+    "regime": "school-hours",
+    "startDate": "2026-09-10",
+    "patchType": "Adhesive patch",
+    "note": ""
+   },
+   "prescriptionHistory": [],
+   "consolidation": null,
+   "completedDate": null,
+   "pendingUpdate": null,
+   "visits": [
+    {
+     "date": "2026-09-10",
+     "control": "first",
+     "by": "Marion Delmas"
+    },
+    {
+     "date": "2026-09-20",
+     "control": "d10",
+     "by": "Marion Delmas"
+    },
+    {
+     "date": "2026-10-10",
+     "control": "m1",
+     "by": "Marion Delmas"
+    },
+    {
+     "date": "2026-11-10",
+     "control": "m2",
+     "by": "Marion Delmas"
+    }
+   ],
+   "sessions": [
+    {
+     "id": "p-louis-school-hours-s1",
+     "date": "2026-09-10",
+     "startMin": 430,
+     "minutes": 260,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s2",
+     "date": "2026-09-10",
+     "startMin": 900,
+     "minutes": 225,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-louis-school-hours-s3",
+     "date": "2026-09-12",
+     "startMin": 460,
+     "minutes": 215,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s4",
+     "date": "2026-09-12",
+     "startMin": 900,
+     "minutes": 275,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s5",
+     "date": "2026-09-13",
+     "startMin": 440,
+     "minutes": 235,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s6",
+     "date": "2026-09-13",
+     "startMin": 910,
+     "minutes": 265,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s7",
+     "date": "2026-09-14",
+     "startMin": 470,
+     "minutes": 275,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-louis-school-hours-s8",
+     "date": "2026-09-14",
+     "startMin": 840,
+     "minutes": 205,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s9",
+     "date": "2026-09-15",
+     "startMin": 470,
+     "minutes": 240,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s10",
+     "date": "2026-09-15",
+     "startMin": 900,
+     "minutes": 255,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s11",
+     "date": "2026-09-17",
+     "startMin": 440,
+     "minutes": 230,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s12",
+     "date": "2026-09-17",
+     "startMin": 850,
+     "minutes": 255,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s13",
+     "date": "2026-09-18",
+     "startMin": 430,
+     "minutes": 260,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s14",
+     "date": "2026-09-18",
+     "startMin": 860,
+     "minutes": 220,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s15",
+     "date": "2026-09-19",
+     "startMin": 430,
+     "minutes": 275,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-louis-school-hours-s16",
+     "date": "2026-09-19",
+     "startMin": 850,
+     "minutes": 210,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s17",
+     "date": "2026-09-20",
+     "startMin": 440,
+     "minutes": 250,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s18",
+     "date": "2026-09-20",
+     "startMin": 920,
+     "minutes": 245,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-louis-school-hours-s19",
+     "date": "2026-09-21",
+     "startMin": 420,
+     "minutes": 215,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s20",
+     "date": "2026-09-21",
+     "startMin": 930,
+     "minutes": 285,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s21",
+     "date": "2026-09-22",
+     "startMin": 470,
+     "minutes": 220,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s22",
+     "date": "2026-09-22",
+     "startMin": 890,
+     "minutes": 275,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s23",
+     "date": "2026-09-23",
+     "startMin": 470,
+     "minutes": 280,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s24",
+     "date": "2026-09-23",
+     "startMin": 850,
+     "minutes": 220,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s25",
+     "date": "2026-09-24",
+     "startMin": 470,
+     "minutes": 280,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s26",
+     "date": "2026-09-24",
+     "startMin": 920,
+     "minutes": 220,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s27",
+     "date": "2026-09-25",
+     "startMin": 430,
+     "minutes": 250,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s28",
+     "date": "2026-09-25",
+     "startMin": 870,
+     "minutes": 250,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s29",
+     "date": "2026-09-26",
+     "startMin": 460,
+     "minutes": 205,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s30",
+     "date": "2026-09-26",
+     "startMin": 900,
+     "minutes": 285,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s31",
+     "date": "2026-09-27",
+     "startMin": 430,
+     "minutes": 210,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-louis-school-hours-s32",
+     "date": "2026-09-27",
+     "startMin": 880,
+     "minutes": 290,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s33",
+     "date": "2026-09-28",
+     "startMin": 470,
+     "minutes": 285,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s34",
+     "date": "2026-09-28",
+     "startMin": 900,
+     "minutes": 200,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s35",
+     "date": "2026-09-29",
+     "startMin": 440,
+     "minutes": 255,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s36",
+     "date": "2026-09-29",
+     "startMin": 850,
+     "minutes": 235,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s37",
+     "date": "2026-09-30",
+     "startMin": 470,
+     "minutes": 260,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-louis-school-hours-s38",
+     "date": "2026-09-30",
+     "startMin": 870,
+     "minutes": 235,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s39",
+     "date": "2026-10-01",
+     "startMin": 480,
+     "minutes": 195,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s40",
+     "date": "2026-10-01",
+     "startMin": 870,
+     "minutes": 290,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s41",
+     "date": "2026-10-02",
+     "startMin": 460,
+     "minutes": 220,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s42",
+     "date": "2026-10-02",
+     "startMin": 920,
+     "minutes": 260,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s43",
+     "date": "2026-10-03",
+     "startMin": 460,
+     "minutes": 285,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s44",
+     "date": "2026-10-03",
+     "startMin": 870,
+     "minutes": 195,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s45",
+     "date": "2026-10-04",
+     "startMin": 470,
+     "minutes": 265,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s46",
+     "date": "2026-10-04",
+     "startMin": 930,
+     "minutes": 235,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s47",
+     "date": "2026-10-05",
+     "startMin": 480,
+     "minutes": 285,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-louis-school-hours-s48",
+     "date": "2026-10-05",
+     "startMin": 920,
+     "minutes": 200,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s49",
+     "date": "2026-10-07",
+     "startMin": 450,
+     "minutes": 215,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s50",
+     "date": "2026-10-07",
+     "startMin": 870,
+     "minutes": 270,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s51",
+     "date": "2026-10-08",
+     "startMin": 460,
+     "minutes": 245,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s52",
+     "date": "2026-10-08",
+     "startMin": 860,
+     "minutes": 250,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s53",
+     "date": "2026-10-09",
+     "startMin": 430,
+     "minutes": 235,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s54",
+     "date": "2026-10-09",
+     "startMin": 900,
+     "minutes": 250,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s55",
+     "date": "2026-10-10",
+     "startMin": 440,
+     "minutes": 215,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s56",
+     "date": "2026-10-10",
+     "startMin": 840,
+     "minutes": 275,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s57",
+     "date": "2026-10-11",
+     "startMin": 430,
+     "minutes": 220,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s58",
+     "date": "2026-10-11",
+     "startMin": 890,
+     "minutes": 265,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s59",
+     "date": "2026-10-12",
+     "startMin": 430,
+     "minutes": 250,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s60",
+     "date": "2026-10-12",
+     "startMin": 880,
+     "minutes": 235,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s61",
+     "date": "2026-10-13",
+     "startMin": 460,
+     "minutes": 205,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s62",
+     "date": "2026-10-13",
+     "startMin": 910,
+     "minutes": 290,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s63",
+     "date": "2026-10-14",
+     "startMin": 430,
+     "minutes": 225,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-louis-school-hours-s64",
+     "date": "2026-10-14",
+     "startMin": 860,
+     "minutes": 270,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-louis-school-hours-s65",
+     "date": "2026-10-15",
+     "startMin": 470,
+     "minutes": 230,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-louis-school-hours-s66",
+     "date": "2026-10-15",
+     "startMin": 890,
+     "minutes": 260,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s67",
+     "date": "2026-10-16",
+     "startMin": 430,
+     "minutes": 255,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s68",
+     "date": "2026-10-16",
+     "startMin": 930,
+     "minutes": 225,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s69",
+     "date": "2026-10-17",
+     "startMin": 480,
+     "minutes": 285,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s70",
+     "date": "2026-10-17",
+     "startMin": 870,
+     "minutes": 210,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s71",
+     "date": "2026-10-18",
+     "startMin": 470,
+     "minutes": 240,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s72",
+     "date": "2026-10-18",
+     "startMin": 910,
+     "minutes": 250,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s73",
+     "date": "2026-10-19",
+     "startMin": 450,
+     "minutes": 210,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s74",
+     "date": "2026-10-19",
+     "startMin": 840,
+     "minutes": 280,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s75",
+     "date": "2026-10-20",
+     "startMin": 440,
+     "minutes": 275,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s76",
+     "date": "2026-10-20",
+     "startMin": 890,
+     "minutes": 220,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s77",
+     "date": "2026-10-21",
+     "startMin": 460,
+     "minutes": 230,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s78",
+     "date": "2026-10-21",
+     "startMin": 930,
+     "minutes": 270,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-louis-school-hours-s79",
+     "date": "2026-10-22",
+     "startMin": 440,
+     "minutes": 240,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-louis-school-hours-s80",
+     "date": "2026-10-22",
+     "startMin": 850,
+     "minutes": 245,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s81",
+     "date": "2026-10-23",
+     "startMin": 450,
+     "minutes": 200,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s82",
+     "date": "2026-10-23",
+     "startMin": 920,
+     "minutes": 280,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-louis-school-hours-s83",
+     "date": "2026-10-24",
+     "startMin": 440,
+     "minutes": 260,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s84",
+     "date": "2026-10-24",
+     "startMin": 840,
+     "minutes": 235,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s85",
+     "date": "2026-10-25",
+     "startMin": 450,
+     "minutes": 195,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s86",
+     "date": "2026-10-25",
+     "startMin": 900,
+     "minutes": 285,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s87",
+     "date": "2026-10-26",
+     "startMin": 460,
+     "minutes": 210,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s88",
+     "date": "2026-10-26",
+     "startMin": 880,
+     "minutes": 280,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s89",
+     "date": "2026-10-27",
+     "startMin": 470,
+     "minutes": 250,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s90",
+     "date": "2026-10-27",
+     "startMin": 900,
+     "minutes": 250,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s91",
+     "date": "2026-10-28",
+     "startMin": 470,
+     "minutes": 285,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s92",
+     "date": "2026-10-28",
+     "startMin": 920,
+     "minutes": 195,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-louis-school-hours-s93",
+     "date": "2026-10-29",
+     "startMin": 430,
+     "minutes": 135,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-louis-school-hours-s94",
+     "date": "2026-10-29",
+     "startMin": 910,
+     "minutes": 195,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s95",
+     "date": "2026-10-30",
+     "startMin": 450,
+     "minutes": 210,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s96",
+     "date": "2026-10-30",
+     "startMin": 850,
+     "minutes": 280,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s97",
+     "date": "2026-11-01",
+     "startMin": 440,
+     "minutes": 235,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-louis-school-hours-s98",
+     "date": "2026-11-01",
+     "startMin": 860,
+     "minutes": 250,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s99",
+     "date": "2026-11-02",
+     "startMin": 440,
+     "minutes": 225,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s100",
+     "date": "2026-11-02",
+     "startMin": 880,
+     "minutes": 260,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-louis-school-hours-s101",
+     "date": "2026-11-04",
+     "startMin": 440,
+     "minutes": 200,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s102",
+     "date": "2026-11-04",
+     "startMin": 890,
+     "minutes": 295,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s103",
+     "date": "2026-11-05",
+     "startMin": 430,
+     "minutes": 255,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s104",
+     "date": "2026-11-05",
+     "startMin": 860,
+     "minutes": 240,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-louis-school-hours-s105",
+     "date": "2026-11-06",
+     "startMin": 430,
+     "minutes": 215,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s106",
+     "date": "2026-11-06",
+     "startMin": 910,
+     "minutes": 285,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-louis-school-hours-s107",
+     "date": "2026-11-07",
+     "startMin": 450,
+     "minutes": 255,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s108",
+     "date": "2026-11-07",
+     "startMin": 840,
+     "minutes": 225,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s109",
+     "date": "2026-11-08",
+     "startMin": 450,
+     "minutes": 200,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-louis-school-hours-s110",
+     "date": "2026-11-08",
+     "startMin": 850,
+     "minutes": 285,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s111",
+     "date": "2026-11-09",
+     "startMin": 440,
+     "minutes": 255,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s112",
+     "date": "2026-11-09",
+     "startMin": 850,
+     "minutes": 230,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-louis-school-hours-s113",
+     "date": "2026-11-10",
+     "startMin": 420,
+     "minutes": 255,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s114",
+     "date": "2026-11-10",
+     "startMin": 850,
+     "minutes": 235,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s115",
+     "date": "2026-11-11",
+     "startMin": 450,
+     "minutes": 205,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s116",
+     "date": "2026-11-11",
+     "startMin": 890,
+     "minutes": 280,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s117",
+     "date": "2026-11-12",
+     "startMin": 420,
+     "minutes": 255,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-louis-school-hours-s118",
+     "date": "2026-11-12",
+     "startMin": 860,
+     "minutes": 240,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s119",
+     "date": "2026-11-13",
+     "startMin": 460,
+     "minutes": 215,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s120",
+     "date": "2026-11-13",
+     "startMin": 880,
+     "minutes": 280,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s121",
+     "date": "2026-11-14",
+     "startMin": 450,
+     "minutes": 270,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-louis-school-hours-s122",
+     "date": "2026-11-14",
+     "startMin": 860,
+     "minutes": 230,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s123",
+     "date": "2026-11-15",
+     "startMin": 470,
+     "minutes": 240,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-louis-school-hours-s124",
+     "date": "2026-11-15",
+     "startMin": 850,
+     "minutes": 255,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-louis-school-hours-s125",
+     "date": "2026-11-16",
+     "startMin": 430,
+     "minutes": 285,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s126",
+     "date": "2026-11-16",
+     "startMin": 900,
+     "minutes": 205,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s127",
+     "date": "2026-11-17",
+     "startMin": 440,
+     "minutes": 270,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s128",
+     "date": "2026-11-17",
+     "startMin": 870,
+     "minutes": 215,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s129",
+     "date": "2026-11-18",
+     "startMin": 430,
+     "minutes": 200,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s130",
+     "date": "2026-11-18",
+     "startMin": 890,
+     "minutes": 290,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s131",
+     "date": "2026-11-19",
+     "startMin": 440,
+     "minutes": 145,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-louis-school-hours-s132",
+     "date": "2026-11-19",
+     "startMin": 920,
+     "minutes": 190,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s133",
+     "date": "2026-11-20",
+     "startMin": 440,
+     "minutes": 195,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s134",
+     "date": "2026-11-20",
+     "startMin": 860,
+     "minutes": 295,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-louis-school-hours-s135",
+     "date": "2026-11-21",
+     "startMin": 420,
+     "minutes": 235,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-louis-school-hours-s136",
+     "date": "2026-11-21",
+     "startMin": 920,
+     "minutes": 250,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-louis-school-hours-s137",
+     "date": "2026-11-22",
+     "startMin": 480,
+     "minutes": 250,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s138",
+     "date": "2026-11-22",
+     "startMin": 880,
+     "minutes": 245,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-louis-school-hours-s139",
+     "date": "2026-11-23",
+     "startMin": 450,
+     "minutes": 260,
+     "activity": "At school"
+    },
+    {
+     "id": "p-louis-school-hours-s140",
+     "date": "2026-11-23",
+     "startMin": 860,
+     "minutes": 230,
+     "activity": "Drawing"
+    }
+   ],
+   "dayReports": [],
+   "acuity": [
+    {
+     "date": "2026-09-10",
+     "eye": "right",
+     "value": "5/10",
+     "test": "Symbols"
+    },
+    {
+     "date": "2026-09-20",
+     "eye": "right",
+     "value": "6/10",
+     "test": "Symbols"
+    },
+    {
+     "date": "2026-10-10",
+     "eye": "right",
+     "value": "7/10",
+     "test": "Symbols"
+    },
+    {
+     "date": "2026-11-10",
+     "eye": "right",
+     "value": "8/10",
+     "test": "Symbols"
+    }
+   ],
+   "notes": [],
+   "rewards": {
+    "treat": "Bake a cake together",
+    "stickers": [
+     "🦊",
+     "🚀",
+     "🌈",
+     "🦄",
+     "🐙",
+     "🏴‍☠️",
+     "🦖",
+     "🍓",
+     "⚽",
+     "🎈",
+     "🐢",
+     "🌟",
+     "🦋",
+     "🚲",
+     "🐳",
+     "🍦"
+    ],
+    "openedToday": false,
+    "bonusToday": false
+   },
+   "reminders": {
+    "enabled": true,
+    "time": "08:00"
+   }
+  },
+  {
+   "id": "p-chloe",
+   "firstName": "Chloé",
+   "lastName": "Girard",
+   "dob": "2022-03-20",
+   "guardian": {
+    "name": "Amandine Girard",
+    "relation": "Mother"
+   },
+   "amblyopicEye": "left",
+   "cause": "Strabismic",
+   "glasses": true,
+   "clinicianId": "c-vasseur",
+   "firstVisitDate": "2026-11-20",
+   "baseline": {
+    "lang": 0,
+    "tno": "Not achieved"
+   },
+   "prescription": {
+    "regime": "day-and-night",
+    "startDate": "2026-11-20",
+    "patchType": "Adhesive patch",
+    "note": "Change the patch morning and evening."
+   },
+   "prescriptionHistory": [],
+   "consolidation": null,
+   "completedDate": null,
+   "pendingUpdate": null,
+   "visits": [
+    {
+     "date": "2026-11-20",
+     "control": "first",
+     "by": "Dr Claire Vasseur"
+    }
+   ],
+   "sessions": [
+    {
+     "id": "p-chloe-day-and-night-s1",
+     "date": "2026-11-20",
+     "startMin": 450,
+     "minutes": 665,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-chloe-day-and-night-s2",
+     "date": "2026-11-20",
+     "startMin": 900,
+     "minutes": 555,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-chloe-day-and-night-s3",
+     "date": "2026-11-21",
+     "startMin": 460,
+     "minutes": 750,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-chloe-day-and-night-s4",
+     "date": "2026-11-21",
+     "startMin": 840,
+     "minutes": 650,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-chloe-day-and-night-s5",
+     "date": "2026-11-22",
+     "startMin": 430,
+     "minutes": 690,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-chloe-day-and-night-s6",
+     "date": "2026-11-22",
+     "startMin": 890,
+     "minutes": 715,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-chloe-day-and-night-s7",
+     "date": "2026-11-23",
+     "startMin": 460,
+     "minutes": 680,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-chloe-day-and-night-s8",
+     "date": "2026-11-23",
+     "startMin": 930,
+     "minutes": 625,
+     "activity": "Picture book"
+    }
+   ],
+   "dayReports": [],
+   "acuity": [
+    {
+     "date": "2026-11-20",
+     "eye": "left",
+     "value": "1/10",
+     "test": "Symbols"
+    }
+   ],
+   "notes": [],
+   "rewards": {
+    "treat": "Sticker on the fridge chart",
+    "stickers": [
+     "🦊",
+     "🚀"
+    ],
+    "openedToday": false,
+    "bonusToday": false
+   },
+   "reminders": {
+    "enabled": true,
+    "time": "09:00"
+   }
+  },
+  {
+   "id": "p-adam",
+   "firstName": "Adam",
+   "lastName": "Lefèvre",
+   "dob": "2020-05-29",
+   "guardian": {
+    "name": "Karim Lefèvre",
+    "relation": "Father"
+   },
+   "amblyopicEye": "right",
+   "cause": "Mixed",
+   "glasses": true,
+   "clinicianId": "c-vasseur",
+   "firstVisitDate": "2026-09-20",
+   "baseline": {
+    "lang": 1,
+    "tno": "Not achieved"
+   },
+   "prescription": {
+    "regime": "all-day",
+    "startDate": "2026-11-20",
+    "patchType": "Adhesive patch",
+    "note": ""
+   },
+   "prescriptionHistory": [
+    {
+     "regime": "six-hours",
+     "startDate": "2026-09-20",
+     "endDate": "2026-11-20"
+    }
+   ],
+   "consolidation": null,
+   "completedDate": null,
+   "pendingUpdate": {
+    "sentDate": "2026-11-20",
+    "acknowledged": false,
+    "regime": "all-day",
+    "by": "Dr Claire Vasseur",
+    "message": "Vision has stopped improving, so we are moving from 6 hours to all day."
+   },
+   "visits": [
+    {
+     "date": "2026-09-20",
+     "control": "first",
+     "by": "Dr Claire Vasseur"
+    },
+    {
+     "date": "2026-09-30",
+     "control": "d10",
+     "by": "Dr Claire Vasseur"
+    },
+    {
+     "date": "2026-10-20",
+     "control": "m1",
+     "by": "Dr Claire Vasseur"
+    },
+    {
+     "date": "2026-11-20",
+     "control": "m2",
+     "by": "Dr Claire Vasseur"
+    }
+   ],
+   "sessions": [
+    {
+     "id": "p-adam-six-hours-s1",
+     "date": "2026-09-20",
+     "startMin": 460,
+     "minutes": 160,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s2",
+     "date": "2026-09-20",
+     "startMin": 900,
+     "minutes": 145,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s3",
+     "date": "2026-09-21",
+     "startMin": 450,
+     "minutes": 175,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-adam-six-hours-s4",
+     "date": "2026-09-21",
+     "startMin": 900,
+     "minutes": 195,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-adam-six-hours-s5",
+     "date": "2026-09-22",
+     "startMin": 450,
+     "minutes": 175,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-six-hours-s6",
+     "date": "2026-09-22",
+     "startMin": 860,
+     "minutes": 190,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-adam-six-hours-s7",
+     "date": "2026-09-23",
+     "startMin": 470,
+     "minutes": 95,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-adam-six-hours-s8",
+     "date": "2026-09-23",
+     "startMin": 910,
+     "minutes": 125,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-adam-six-hours-s9",
+     "date": "2026-09-24",
+     "startMin": 470,
+     "minutes": 155,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-adam-six-hours-s10",
+     "date": "2026-09-24",
+     "startMin": 900,
+     "minutes": 210,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-adam-six-hours-s11",
+     "date": "2026-09-25",
+     "startMin": 450,
+     "minutes": 140,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s12",
+     "date": "2026-09-25",
+     "startMin": 840,
+     "minutes": 150,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-adam-six-hours-s13",
+     "date": "2026-09-28",
+     "startMin": 420,
+     "minutes": 90,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s14",
+     "date": "2026-09-28",
+     "startMin": 920,
+     "minutes": 135,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s15",
+     "date": "2026-09-29",
+     "startMin": 470,
+     "minutes": 165,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s16",
+     "date": "2026-09-29",
+     "startMin": 890,
+     "minutes": 195,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-adam-six-hours-s17",
+     "date": "2026-09-30",
+     "startMin": 430,
+     "minutes": 205,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s18",
+     "date": "2026-09-30",
+     "startMin": 870,
+     "minutes": 155,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-adam-six-hours-s19",
+     "date": "2026-10-01",
+     "startMin": 450,
+     "minutes": 210,
+     "activity": "At school"
+    },
+    {
+     "id": "p-adam-six-hours-s20",
+     "date": "2026-10-01",
+     "startMin": 910,
+     "minutes": 160,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s21",
+     "date": "2026-10-02",
+     "startMin": 470,
+     "minutes": 185,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-adam-six-hours-s22",
+     "date": "2026-10-02",
+     "startMin": 860,
+     "minutes": 185,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-adam-six-hours-s23",
+     "date": "2026-10-03",
+     "startMin": 470,
+     "minutes": 150,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s24",
+     "date": "2026-10-03",
+     "startMin": 870,
+     "minutes": 210,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s25",
+     "date": "2026-10-04",
+     "startMin": 460,
+     "minutes": 150,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-adam-six-hours-s26",
+     "date": "2026-10-04",
+     "startMin": 890,
+     "minutes": 145,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-adam-six-hours-s27",
+     "date": "2026-10-05",
+     "startMin": 440,
+     "minutes": 195,
+     "activity": "At school"
+    },
+    {
+     "id": "p-adam-six-hours-s28",
+     "date": "2026-10-05",
+     "startMin": 920,
+     "minutes": 175,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-adam-six-hours-s29",
+     "date": "2026-10-06",
+     "startMin": 450,
+     "minutes": 200,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s30",
+     "date": "2026-10-06",
+     "startMin": 890,
+     "minutes": 170,
+     "activity": "At school"
+    },
+    {
+     "id": "p-adam-six-hours-s31",
+     "date": "2026-10-07",
+     "startMin": 470,
+     "minutes": 125,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s32",
+     "date": "2026-10-07",
+     "startMin": 870,
+     "minutes": 150,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-adam-six-hours-s33",
+     "date": "2026-10-08",
+     "startMin": 450,
+     "minutes": 155,
+     "activity": "At school"
+    },
+    {
+     "id": "p-adam-six-hours-s34",
+     "date": "2026-10-08",
+     "startMin": 870,
+     "minutes": 205,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-six-hours-s35",
+     "date": "2026-10-09",
+     "startMin": 470,
+     "minutes": 150,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-adam-six-hours-s36",
+     "date": "2026-10-09",
+     "startMin": 870,
+     "minutes": 220,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s37",
+     "date": "2026-10-10",
+     "startMin": 450,
+     "minutes": 190,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-adam-six-hours-s38",
+     "date": "2026-10-10",
+     "startMin": 910,
+     "minutes": 180,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s39",
+     "date": "2026-10-11",
+     "startMin": 460,
+     "minutes": 190,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s40",
+     "date": "2026-10-11",
+     "startMin": 930,
+     "minutes": 180,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-six-hours-s41",
+     "date": "2026-10-12",
+     "startMin": 450,
+     "minutes": 140,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-adam-six-hours-s42",
+     "date": "2026-10-12",
+     "startMin": 910,
+     "minutes": 130,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s43",
+     "date": "2026-10-13",
+     "startMin": 470,
+     "minutes": 150,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-adam-six-hours-s44",
+     "date": "2026-10-13",
+     "startMin": 860,
+     "minutes": 215,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-adam-six-hours-s45",
+     "date": "2026-10-14",
+     "startMin": 470,
+     "minutes": 205,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-adam-six-hours-s46",
+     "date": "2026-10-14",
+     "startMin": 920,
+     "minutes": 165,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-adam-six-hours-s47",
+     "date": "2026-10-15",
+     "startMin": 470,
+     "minutes": 185,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-adam-six-hours-s48",
+     "date": "2026-10-15",
+     "startMin": 840,
+     "minutes": 185,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-six-hours-s49",
+     "date": "2026-10-17",
+     "startMin": 430,
+     "minutes": 205,
+     "activity": "At school"
+    },
+    {
+     "id": "p-adam-six-hours-s50",
+     "date": "2026-10-17",
+     "startMin": 910,
+     "minutes": 160,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s51",
+     "date": "2026-10-18",
+     "startMin": 440,
+     "minutes": 190,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-adam-six-hours-s52",
+     "date": "2026-10-18",
+     "startMin": 850,
+     "minutes": 180,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-six-hours-s53",
+     "date": "2026-10-19",
+     "startMin": 440,
+     "minutes": 170,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s54",
+     "date": "2026-10-19",
+     "startMin": 880,
+     "minutes": 200,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-adam-six-hours-s55",
+     "date": "2026-10-20",
+     "startMin": 430,
+     "minutes": 170,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s56",
+     "date": "2026-10-20",
+     "startMin": 880,
+     "minutes": 190,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-adam-six-hours-s57",
+     "date": "2026-10-21",
+     "startMin": 440,
+     "minutes": 180,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-adam-six-hours-s58",
+     "date": "2026-10-21",
+     "startMin": 900,
+     "minutes": 185,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-adam-six-hours-s59",
+     "date": "2026-10-22",
+     "startMin": 450,
+     "minutes": 105,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-adam-six-hours-s60",
+     "date": "2026-10-22",
+     "startMin": 870,
+     "minutes": 135,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-adam-six-hours-s61",
+     "date": "2026-10-23",
+     "startMin": 420,
+     "minutes": 155,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-adam-six-hours-s62",
+     "date": "2026-10-23",
+     "startMin": 910,
+     "minutes": 210,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-adam-six-hours-s63",
+     "date": "2026-10-24",
+     "startMin": 430,
+     "minutes": 140,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-adam-six-hours-s64",
+     "date": "2026-10-24",
+     "startMin": 850,
+     "minutes": 120,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-adam-six-hours-s65",
+     "date": "2026-10-25",
+     "startMin": 440,
+     "minutes": 205,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-six-hours-s66",
+     "date": "2026-10-25",
+     "startMin": 930,
+     "minutes": 155,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s67",
+     "date": "2026-10-26",
+     "startMin": 430,
+     "minutes": 170,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-six-hours-s68",
+     "date": "2026-10-26",
+     "startMin": 910,
+     "minutes": 200,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-six-hours-s69",
+     "date": "2026-10-27",
+     "startMin": 440,
+     "minutes": 95,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-adam-six-hours-s70",
+     "date": "2026-10-27",
+     "startMin": 910,
+     "minutes": 135,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-six-hours-s71",
+     "date": "2026-10-28",
+     "startMin": 460,
+     "minutes": 205,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-adam-six-hours-s72",
+     "date": "2026-10-28",
+     "startMin": 890,
+     "minutes": 160,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s73",
+     "date": "2026-10-29",
+     "startMin": 430,
+     "minutes": 170,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s74",
+     "date": "2026-10-29",
+     "startMin": 870,
+     "minutes": 135,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s75",
+     "date": "2026-10-30",
+     "startMin": 440,
+     "minutes": 195,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-adam-six-hours-s76",
+     "date": "2026-10-30",
+     "startMin": 860,
+     "minutes": 170,
+     "activity": "At school"
+    },
+    {
+     "id": "p-adam-six-hours-s77",
+     "date": "2026-11-01",
+     "startMin": 440,
+     "minutes": 185,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-six-hours-s78",
+     "date": "2026-11-01",
+     "startMin": 930,
+     "minutes": 180,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-adam-six-hours-s79",
+     "date": "2026-11-02",
+     "startMin": 460,
+     "minutes": 160,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s80",
+     "date": "2026-11-02",
+     "startMin": 860,
+     "minutes": 210,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-adam-six-hours-s81",
+     "date": "2026-11-03",
+     "startMin": 430,
+     "minutes": 205,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s82",
+     "date": "2026-11-03",
+     "startMin": 860,
+     "minutes": 165,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-adam-six-hours-s83",
+     "date": "2026-11-04",
+     "startMin": 470,
+     "minutes": 155,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-adam-six-hours-s84",
+     "date": "2026-11-04",
+     "startMin": 840,
+     "minutes": 215,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-adam-six-hours-s85",
+     "date": "2026-11-05",
+     "startMin": 470,
+     "minutes": 155,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-six-hours-s86",
+     "date": "2026-11-05",
+     "startMin": 900,
+     "minutes": 120,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-adam-six-hours-s87",
+     "date": "2026-11-06",
+     "startMin": 450,
+     "minutes": 130,
+     "activity": "At school"
+    },
+    {
+     "id": "p-adam-six-hours-s88",
+     "date": "2026-11-06",
+     "startMin": 870,
+     "minutes": 170,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s89",
+     "date": "2026-11-07",
+     "startMin": 430,
+     "minutes": 95,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-adam-six-hours-s90",
+     "date": "2026-11-07",
+     "startMin": 880,
+     "minutes": 135,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-adam-six-hours-s91",
+     "date": "2026-11-08",
+     "startMin": 430,
+     "minutes": 105,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s92",
+     "date": "2026-11-08",
+     "startMin": 900,
+     "minutes": 120,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s93",
+     "date": "2026-11-10",
+     "startMin": 440,
+     "minutes": 200,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-six-hours-s94",
+     "date": "2026-11-10",
+     "startMin": 900,
+     "minutes": 165,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s95",
+     "date": "2026-11-11",
+     "startMin": 480,
+     "minutes": 190,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s96",
+     "date": "2026-11-11",
+     "startMin": 840,
+     "minutes": 175,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-six-hours-s97",
+     "date": "2026-11-13",
+     "startMin": 430,
+     "minutes": 180,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-adam-six-hours-s98",
+     "date": "2026-11-13",
+     "startMin": 900,
+     "minutes": 190,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-adam-six-hours-s99",
+     "date": "2026-11-14",
+     "startMin": 440,
+     "minutes": 215,
+     "activity": "At school"
+    },
+    {
+     "id": "p-adam-six-hours-s100",
+     "date": "2026-11-14",
+     "startMin": 860,
+     "minutes": 145,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s101",
+     "date": "2026-11-15",
+     "startMin": 460,
+     "minutes": 185,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s102",
+     "date": "2026-11-15",
+     "startMin": 920,
+     "minutes": 185,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-six-hours-s103",
+     "date": "2026-11-16",
+     "startMin": 470,
+     "minutes": 175,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s104",
+     "date": "2026-11-16",
+     "startMin": 900,
+     "minutes": 140,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-six-hours-s105",
+     "date": "2026-11-17",
+     "startMin": 450,
+     "minutes": 170,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s106",
+     "date": "2026-11-17",
+     "startMin": 860,
+     "minutes": 195,
+     "activity": "Colouring"
+    },
+    {
+     "id": "p-adam-six-hours-s107",
+     "date": "2026-11-18",
+     "startMin": 440,
+     "minutes": 225,
+     "activity": "Picture book"
+    },
+    {
+     "id": "p-adam-six-hours-s108",
+     "date": "2026-11-18",
+     "startMin": 850,
+     "minutes": 150,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-six-hours-s109",
+     "date": "2026-11-19",
+     "startMin": 460,
+     "minutes": 155,
+     "activity": "Drawing"
+    },
+    {
+     "id": "p-adam-six-hours-s110",
+     "date": "2026-11-19",
+     "startMin": 850,
+     "minutes": 215,
+     "activity": "Building blocks"
+    },
+    {
+     "id": "p-adam-all-day-s1",
+     "date": "2026-11-20",
+     "startMin": 470,
+     "minutes": 175,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-adam-all-day-s2",
+     "date": "2026-11-20",
+     "startMin": 900,
+     "minutes": 195,
+     "activity": "Puzzle"
+    },
+    {
+     "id": "p-adam-all-day-s3",
+     "date": "2026-11-21",
+     "startMin": 470,
+     "minutes": 170,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-all-day-s4",
+     "date": "2026-11-21",
+     "startMin": 860,
+     "minutes": 220,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-all-day-s5",
+     "date": "2026-11-22",
+     "startMin": 440,
+     "minutes": 200,
+     "activity": "Cartoon"
+    },
+    {
+     "id": "p-adam-all-day-s6",
+     "date": "2026-11-22",
+     "startMin": 870,
+     "minutes": 185,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-all-day-s7",
+     "date": "2026-11-23",
+     "startMin": 420,
+     "minutes": 205,
+     "activity": "Outdoor play"
+    },
+    {
+     "id": "p-adam-all-day-s8",
+     "date": "2026-11-23",
+     "startMin": 840,
+     "minutes": 195,
+     "activity": "Outdoor play"
+    }
+   ],
+   "dayReports": [],
+   "acuity": [
+    {
+     "date": "2026-09-20",
+     "eye": "right",
+     "value": "4/10",
+     "test": "Letters"
+    },
+    {
+     "date": "2026-09-30",
+     "eye": "right",
+     "value": "4/10",
+     "test": "Letters"
+    },
+    {
+     "date": "2026-10-20",
+     "eye": "right",
+     "value": "5/10",
+     "test": "Letters"
+    },
+    {
+     "date": "2026-11-20",
+     "eye": "right",
+     "value": "5/10",
+     "test": "Letters"
+    }
+   ],
+   "notes": [
+    {
+     "date": "2026-11-20",
+     "author": "Dr Claire Vasseur",
+     "text": "Plateau at 5/10 at 2 months. Moved to all day; check the family has seen the change."
+    }
+   ],
+   "rewards": {
+    "treat": "Card game with Dad",
+    "stickers": [
+     "🦊",
+     "🚀",
+     "🌈",
+     "🦄",
+     "🐙",
+     "🏴‍☠️",
+     "🦖",
+     "🍓",
+     "⚽",
+     "🎈",
+     "🐢"
+    ],
+    "openedToday": false,
+    "bonusToday": false
+   },
+   "reminders": {
+    "enabled": true,
+    "time": "08:00"
+   }
+  }
+ ],
+ "activities": [
+  "Drawing",
+  "Puzzle",
+  "Picture book",
+  "Building blocks",
+  "Colouring",
+  "Outdoor play",
+  "At school",
+  "Cartoon"
+ ],
+ "stickers": [
+  "🦊",
+  "🚀",
+  "🌈",
+  "🦄",
+  "🐙",
+  "🏴‍☠️",
+  "🦖",
+  "🍓",
+  "⚽",
+  "🎈",
+  "🐢",
+  "🌟",
+  "🦋",
+  "🚲",
+  "🐳",
+  "🍦",
+  "🎨",
+  "🦁",
+  "🛸",
+  "🐞"
+ ]
+}
