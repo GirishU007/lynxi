@@ -230,6 +230,15 @@ Evaluated in this order; the first match wins.
 - **N15.** How long does consolidation last, and does the filter strength change?
 - **N16.** Are controls counted from the first visit, and is a week late the right point to flag?
 
+**Raised by the build plan, 13 Dec 2026** (see `docs/03-build-plan.md`)
+- **N17.** After a skin report, the prototype keeps the flag on the day of the report and the 7 days after it (8 days in all). Do you want 7 or 8?
+- **N18.** A missed control is shown as "overdue" on the pathway from 4 days late, but only raises a flag at 7 days. One number or two, and which?
+- **N19.** The drop-off model learns from made-up families. Please review the ten assumptions behind them (build plan, section 5).
+- **N20.** Which topics may the parent assistant answer, which must it always pass to you, and are the draft answers right? Each one needs your approval before it is used.
+- **N21.** Who checks the French clinical wording (regime names, skin tips, the assistant's refusals)?
+- **N22.** Is "likely to fall under 50% in the next 14 days" the warning you would want, and is 14 days early enough to act?
+- **N23.** If the phone is locked when the time is up, is a notification sound repeated a few times enough, or must it keep sounding until the parent stops the timer? (An iPhone may not allow the second; to verify.)
+
 **Still open from the first round**
 - **Q6.** Should part of a day earn something, especially on 8 to 24 hour regimes?
 - **Q7.** Rewards to avoid?
