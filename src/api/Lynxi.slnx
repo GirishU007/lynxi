@@ -1,6 +1,9 @@
 <Solution>
   <Folder Name="/tests/">
+    <Project Path="tests/Lynxi.Api.Tests/Lynxi.Api.Tests.csproj" />
     <Project Path="tests/Lynxi.Domain.Tests/Lynxi.Domain.Tests.csproj" />
   </Folder>
+  <Project Path="Lynxi.Api/Lynxi.Api.csproj" />
   <Project Path="Lynxi.Domain/Lynxi.Domain.csproj" />
+  <Project Path="Lynxi.Infrastructure/Lynxi.Infrastructure.csproj" />
 </Solution>

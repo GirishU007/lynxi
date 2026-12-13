@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Lynxi.Domain\Lynxi.Domain.csproj" />
+    <ProjectReference Include="..\Lynxi.Infrastructure\Lynxi.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
