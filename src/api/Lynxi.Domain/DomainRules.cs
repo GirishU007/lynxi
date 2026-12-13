@@ -24,13 +24,13 @@ public static class DomainRules
     /// <summary>Assumption: days before an unconfirmed regime change raises a flag.</summary>
     public const int UnacknowledgedDays = 3;
 
-    /// <summary>Assumption (N16): days past its due date before a control is flagged.</summary>
+    /// <summary>SME (N18, 13 Dec 2026): days past its due date at which a control is overdue, on the pathway and as a flag alike. The prototype used 4 on the pathway.</summary>
     public const int ControlOverdueDays = 7;
 
-    /// <summary>Assumption (N18): a control shows as due within this many days either side of its date, and as overdue after it.</summary>
+    /// <summary>Assumption: a control shows as due from this many days before its date, until it is recorded or turns overdue.</summary>
     public const int ControlDueMarginDays = 3;
 
-    /// <summary>Assumption (N17): a skin report keeps its flag while it is at most this many days old (the day of the report plus 7).</summary>
+    /// <summary>SME (N17, 13 Dec 2026): a skin report keeps its flag for this many days in all, the day of the report included. The prototype kept it for 8.</summary>
     public const int SkinFlagDays = 7;
 
     /// <summary>Decision: a single timer session cannot exceed 24 hours.</summary>

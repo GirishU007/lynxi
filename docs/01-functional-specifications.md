@@ -231,8 +231,8 @@ Evaluated in this order; the first match wins.
 - **N16.** Are controls counted from the first visit, and is a week late the right point to flag?
 
 **Raised by the build plan, 13 Dec 2026** (see `docs/03-build-plan.md`)
-- **N17.** After a skin report, the prototype keeps the flag on the day of the report and the 7 days after it (8 days in all). Do you want 7 or 8?
-- **N18.** A missed control is shown as "overdue" on the pathway from 4 days late, but only raises a flag at 7 days. One number or two, and which?
+- **N17.** After a skin report, the prototype keeps the flag on the day of the report and the 7 days after it (8 days in all). Do you want 7 or 8? **Answered 13 Dec 2026 (SME, via Girish): 7 days in all, the day of the report included.**
+- **N18.** A missed control is shown as "overdue" on the pathway from 4 days late, but only raises a flag at 7 days. One number or two, and which? **Answered 13 Dec 2026 (SME, via Girish): one number, 7 days. Until then the control shows as due.**
 - **N19.** The drop-off model learns from made-up families. Please review the ten assumptions behind them (build plan, section 5).
 - **N20.** Which topics may the parent assistant answer, which must it always pass to you, and are the draft answers right? Each one needs your approval before it is used.
 - **N21.** Who checks the French clinical wording (regime names, skin tips, the assistant's refusals)?

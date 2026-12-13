@@ -23,7 +23,7 @@
 - Git converts line endings on this machine; `.gitattributes` keeps `*.sh` as LF so the database init script runs in its Linux container.
 
 ## Open
-- Chrysanthi's answers to N17 to N23 exist; Girish has them. N17 (skin flag 7 or 8 days) and N18 (control overdue at 4 or 7 days) change two constants in `DomainRules.cs` and should come in before Phase 2 builds on them.
+- N17 and N18 answered on 13 Dec 2026: the skin flag lasts 7 days in all; a control is overdue at 7 days late, on the pathway and as a flag. Both are in `Rules.cs` with a test each. These are the first two places where the API differs from the frozen prototype on purpose. Answers to N19 to N23 are still with Girish.
 - Girish to create the private GitHub repository so CI can run.
 - The owner database role is a superuser here. A managed database for the hosted demo may not allow that (ADR 0006).
 - Jobs that work across practices (nightly flags) need a defined identity under row-level security: Phase 2.

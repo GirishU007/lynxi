@@ -76,6 +76,34 @@ public class DomainRulesTests
         Assert.Equal(20, Adherence.WindowPercent(one, Today)); // one long day cannot make up for four missed days
     }
 
+    [Fact(DisplayName = "SME N17: a skin report keeps its flag for 7 days in all, the day of the report included")]
+    public void SkinFlagLastsSevenDays()
+    {
+        TreatmentSnapshot Reported(int daysAgo) => Child(PatchingRegime.SixHours, DaysOf(5, 360)) with { DayReports = [new HardDay(Today.AddDays(-daysAgo), HardDayReason.Skin)] };
+        Assert.Equal([FlagCode.Skin], Codes(Reported(0)));
+        Assert.Equal([FlagCode.Skin], Codes(Reported(6)));
+        Assert.Empty(Codes(Reported(7))); // the prototype still flagged this eighth day
+    }
+
+    [Fact(DisplayName = "SME N18: a control turns overdue, on the pathway and as a flag, on the same day: 7 days late")]
+    public void ControlOverdueAtSevenDays()
+    {
+        var p = Child(PatchingRegime.SixHours, []) with
+        {
+            Visits = [new RecordedVisit(VisitKind.First, D(2026, 10, 1)), new RecordedVisit(VisitKind.Day10, D(2026, 10, 11))],
+        };
+        var due = Controls.Schedule(p, Today).Single(c => c.Kind == VisitKind.Month1).DueDate;
+        ControlState StateAt(int late) => Controls.Schedule(p, due.AddDays(late)).Single(c => c.Kind == VisitKind.Month1).State;
+        bool FlaggedAt(int late) => Flags.For(p, due.AddDays(late)).Any(f => f.Code == FlagCode.ControlOverdue);
+
+        Assert.Equal(ControlState.Upcoming, StateAt(-4));
+        Assert.Equal(ControlState.Due, StateAt(-3));
+        Assert.Equal(ControlState.Due, StateAt(6)); // the prototype called this overdue from 4 days late
+        Assert.False(FlaggedAt(6));
+        Assert.Equal(ControlState.Overdue, StateAt(7));
+        Assert.True(FlaggedAt(7));
+    }
+
     [Fact(DisplayName = "flags: silence, low adherence, kept on past the alarm, skin, unseen change, overdue control")]
     public void AllFlags()
     {

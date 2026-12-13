@@ -89,7 +89,7 @@ public static class Controls
 {
     /// <summary>
     /// The four planned controls with their due dates and states. A control is Done when a visit is recorded for it,
-    /// Overdue more than 3 days late, Due within 3 days either side, otherwise Upcoming.
+    /// Overdue from 7 days late (SME N18), Due from 3 days before its date until then, otherwise Upcoming.
     /// </summary>
     public static IReadOnlyList<ControlStatus> Schedule(TreatmentSnapshot p, DateOnly today) =>
         DomainRules.ControlOffsets.Select(c =>
@@ -98,7 +98,7 @@ public static class Controls
             var done = p.Visits.LastOrDefault(v => v.Kind == c.Kind);
             var late = Days.Between(due, today);
             var state = done is not null ? ControlState.Done
-                : late > DomainRules.ControlDueMarginDays ? ControlState.Overdue
+                : late >= DomainRules.ControlOverdueDays ? ControlState.Overdue
                 : late >= -DomainRules.ControlDueMarginDays ? ControlState.Due
                 : ControlState.Upcoming;
             return new ControlStatus(c.Kind, due, done, state);
@@ -165,7 +165,7 @@ public static class Flags
         for (var i = p.DayReports.Count - 1; i >= 0; i--)
         {
             var report = p.DayReports[i];
-            if (report.Reason == HardDayReason.Skin && Days.Between(report.Day, today) <= DomainRules.SkinFlagDays)
+            if (report.Reason == HardDayReason.Skin && Days.Between(report.Day, today) < DomainRules.SkinFlagDays)
             {
                 flags.Add(new Flag(FlagCode.Skin, FlagSeverity.Medium, Day: report.Day));
                 break;
