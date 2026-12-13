@@ -1,0 +1,25 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/*
+!.vscode/settings.json
+.idea/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies / build
+node_modules/
+bin/
+obj/
+dist/
+build/
+__pycache__/
+*.pyc
+
+# Claude local state
+.claude/settings.local.json

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lynxi prototype · amblyopia patching companion</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="review"></div>
+    <div id="stage"></div>
+    <div id="switcher"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <!-- Classic scripts in dependency order, so the prototype also opens by double-clicking this file. -->
+    <script src="src/core/domain.js"></script>
+    <script src="src/mocks/seed.js"></script>
+    <script src="src/mocks/api.js"></script>
+    <script src="src/ui/notes.js"></script>
+    <script src="src/ui/parent.js"></script>
+    <script src="src/ui/clinician.js"></script>
+    <script src="src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Read", "Grep", "Glob",
+      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git add:*)", "Bash(git commit:*)",
+      "Bash(npm test:*)", "Bash(npm run:*)", "Bash(npx prettier:*)", "Bash(npx eslint:*)",
+      "Bash(dotnet test:*)", "Bash(dotnet build:*)", "Bash(dotnet format:*)",
+      "Bash(pytest:*)", "Bash(python -m pytest:*)", "Bash(black:*)", "Bash(ruff:*)",
+      "Bash(ls:*)", "Bash(cat:*)", "Bash(mkdir:*)"
+    ],
+    "deny": [
+      "Read(./.env)", "Read(./.env.*)", "Read(./**/*.pem)", "Read(./**/*.key)",
+      "Bash(git push --force:*)", "Bash(rm -rf:*)", "Bash(curl:*)", "Bash(wget:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [{ "type": "command", "command": "bash .claude/hooks/format.sh" }]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [{ "type": "command", "command": "bash .claude/hooks/verify.sh", "timeout": 120 }]
+      }
+    ]
+  }
+}
