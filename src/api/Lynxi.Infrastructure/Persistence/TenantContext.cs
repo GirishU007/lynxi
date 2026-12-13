@@ -9,6 +9,7 @@ namespace Lynxi.Infrastructure.Persistence;
 public sealed class TenantContext
 {
     public const string StaffRole = "staff";
+    public const string PrescriberRole = "prescriber";
     public const string ParentRole = "parent";
     public const string NoRole = "none";
 
@@ -17,8 +18,8 @@ public sealed class TenantContext
     public string Role { get; private set; } = NoRole;
     public string? UserId { get; private set; }
 
-    /// <summary>Acts as a member of staff of one practice.</summary>
-    public void ActAsStaff(Guid practiceId, string userId) => (PracticeId, GuardianId, Role, UserId) = (practiceId, null, StaffRole, userId);
+    /// <summary>Acts as a member of staff of one practice. Only an orthoptist or ophthalmologist is a prescriber; the database refuses plan changes from anyone else.</summary>
+    public void ActAsStaff(Guid practiceId, string userId, bool prescriber) => (PracticeId, GuardianId, Role, UserId) = (practiceId, null, prescriber ? PrescriberRole : StaffRole, userId);
 
     /// <summary>Acts as one guardian, limited to the children they hold a care link for.</summary>
     public void ActAsParent(Guid practiceId, Guid guardianId, string userId) => (PracticeId, GuardianId, Role, UserId) = (practiceId, guardianId, ParentRole, userId);

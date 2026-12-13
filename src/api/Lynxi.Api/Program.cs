@@ -29,14 +29,18 @@ builder.Services
     });
 builder.Services.AddAuthorization();
 
-var app = builder.Build();
-
-if (builder.Configuration.GetValue("Lynxi:MigrateOnStartup", false))
+// "dotnet Lynxi.Api.dll --migrate=true" applies migrations as the owner role and exits. The serving API never holds the owner's connection string.
+if (builder.Configuration.GetValue("migrate", false))
+{
     await InfrastructureServices.MigrateAsync(builder.Configuration);
+    return;
+}
+
+var app = builder.Build();
 
 app.UseAuthentication();
 app.UseAuthorization();
-app.MapOpenApi();
+if (app.Environment.IsDevelopment()) app.MapOpenApi(); // the generated client is built from it; it is not served on a hosted demo
 
 app.MapGet("/health", async (LynxiDbContext db, CancellationToken ct) =>
     await db.Database.CanConnectAsync(ct) ? Results.Ok(new HealthResponse("ok")) : Results.StatusCode(StatusCodes.Status503ServiceUnavailable))

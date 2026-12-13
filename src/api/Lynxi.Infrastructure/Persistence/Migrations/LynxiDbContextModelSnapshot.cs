@@ -60,16 +60,16 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_acuity_measurements");
 
-                    b.HasIndex("ChildId")
-                        .HasDatabaseName("ix_acuity_measurements_child_id");
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_acuity_measurements_practice_id_child_id");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_acuity_measurements_practice_id");
+                    b.HasIndex("PracticeId", "VisitId")
+                        .HasDatabaseName("ix_acuity_measurements_practice_id_visit_id");
 
-                    b.HasIndex("VisitId")
-                        .HasDatabaseName("ix_acuity_measurements_visit_id");
-
-                    b.ToTable("acuity_measurements", (string)null);
+                    b.ToTable("acuity_measurements", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_acuity_measurements_tenths", "tenths BETWEEN 1 AND 10");
+                        });
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.AuditEntry", b =>
@@ -112,8 +112,8 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_audit_entries");
 
-                    b.HasIndex("ChildId")
-                        .HasDatabaseName("ix_audit_entries_child_id");
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_audit_entries_practice_id_child_id");
 
                     b.HasIndex("PracticeId", "OccurredAt")
                         .HasDatabaseName("ix_audit_entries_practice_id_occurred_at");
@@ -152,16 +152,16 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_binocular_tests");
 
-                    b.HasIndex("ChildId")
-                        .HasDatabaseName("ix_binocular_tests_child_id");
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_binocular_tests_practice_id_child_id");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_binocular_tests_practice_id");
+                    b.HasIndex("PracticeId", "VisitId")
+                        .HasDatabaseName("ix_binocular_tests_practice_id_visit_id");
 
-                    b.HasIndex("VisitId")
-                        .HasDatabaseName("ix_binocular_tests_visit_id");
-
-                    b.ToTable("binocular_tests", (string)null);
+                    b.ToTable("binocular_tests", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_binocular_tests_lang_score", "lang_score BETWEEN 0 AND 3");
+                        });
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.CareLink", b =>
@@ -192,15 +192,15 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_care_links");
 
-                    b.HasIndex("ChildId")
-                        .HasDatabaseName("ix_care_links_child_id");
-
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_care_links_practice_id");
-
                     b.HasIndex("GuardianId", "ChildId")
                         .IsUnique()
                         .HasDatabaseName("ix_care_links_guardian_id_child_id");
+
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_care_links_practice_id_child_id");
+
+                    b.HasIndex("PracticeId", "GuardianId")
+                        .HasDatabaseName("ix_care_links_practice_id_guardian_id");
 
                     b.ToTable("care_links", (string)null);
                 });
@@ -255,11 +255,11 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_children");
 
-                    b.HasIndex("LeadClinicianId")
-                        .HasDatabaseName("ix_children_lead_clinician_id");
+                    b.HasAlternateKey("PracticeId", "Id")
+                        .HasName("ak_children_practice_id_id");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_children_practice_id");
+                    b.HasIndex("PracticeId", "LeadClinicianId")
+                        .HasDatabaseName("ix_children_practice_id_lead_clinician_id");
 
                     b.ToTable("children", (string)null);
                 });
@@ -296,11 +296,11 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_clinical_notes");
 
-                    b.HasIndex("ChildId")
-                        .HasDatabaseName("ix_clinical_notes_child_id");
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_clinical_notes_practice_id_child_id");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_clinical_notes_practice_id");
+                    b.HasIndex("PracticeId", "ClinicianId")
+                        .HasDatabaseName("ix_clinical_notes_practice_id_clinician_id");
 
                     b.ToTable("clinical_notes", (string)null);
                 });
@@ -337,12 +337,12 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_clinicians");
 
+                    b.HasAlternateKey("PracticeId", "Id")
+                        .HasName("ak_clinicians_practice_id_id");
+
                     b.HasIndex("Login")
                         .IsUnique()
                         .HasDatabaseName("ix_clinicians_login");
-
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_clinicians_practice_id");
 
                     b.ToTable("clinicians", (string)null);
                 });
@@ -383,11 +383,11 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_clinician_alerts");
 
-                    b.HasIndex("ChildId")
-                        .HasDatabaseName("ix_clinician_alerts_child_id");
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_clinician_alerts_practice_id_child_id");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_clinician_alerts_practice_id");
+                    b.HasIndex("PracticeId", "ClinicianId")
+                        .HasDatabaseName("ix_clinician_alerts_practice_id_clinician_id");
 
                     b.ToTable("clinician_alerts", (string)null);
                 });
@@ -428,11 +428,11 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_consents");
 
-                    b.HasIndex("ChildId")
-                        .HasDatabaseName("ix_consents_child_id");
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_consents_practice_id_child_id");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_consents_practice_id");
+                    b.HasIndex("PracticeId", "GuardianId")
+                        .HasDatabaseName("ix_consents_practice_id_guardian_id");
 
                     b.ToTable("consents", (string)null);
                 });
@@ -473,15 +473,18 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_consolidations");
 
-                    b.HasIndex("ChildId")
-                        .HasDatabaseName("ix_consolidations_child_id");
-
                     b.HasIndex("CourseId")
                         .IsUnique()
                         .HasDatabaseName("ix_consolidations_course_id");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_consolidations_practice_id");
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_consolidations_practice_id_child_id");
+
+                    b.HasIndex("PracticeId", "ClinicianId")
+                        .HasDatabaseName("ix_consolidations_practice_id_clinician_id");
+
+                    b.HasIndex("PracticeId", "CourseId")
+                        .HasDatabaseName("ix_consolidations_practice_id_course_id");
 
                     b.ToTable("consolidations", (string)null);
                 });
@@ -523,11 +526,11 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_day_reports");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_day_reports_practice_id");
-
                     b.HasIndex("ChildId", "Day")
                         .HasDatabaseName("ix_day_reports_child_id_day");
+
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_day_reports_practice_id_child_id");
 
                     b.ToTable("day_reports", (string)null);
                 });
@@ -591,11 +594,14 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_family_instructions");
 
-                    b.HasIndex("ChildId")
-                        .HasDatabaseName("ix_family_instructions_child_id");
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_family_instructions_practice_id_child_id");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_family_instructions_practice_id");
+                    b.HasIndex("PracticeId", "ClinicianId")
+                        .HasDatabaseName("ix_family_instructions_practice_id_clinician_id");
+
+                    b.HasIndex("PracticeId", "ReadByGuardianId")
+                        .HasDatabaseName("ix_family_instructions_practice_id_read_by_guardian_id");
 
                     b.ToTable("family_instructions", (string)null);
                 });
@@ -626,12 +632,12 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_guardians");
 
+                    b.HasAlternateKey("PracticeId", "Id")
+                        .HasName("ak_guardians_practice_id_id");
+
                     b.HasIndex("Login")
                         .IsUnique()
                         .HasDatabaseName("ix_guardians_login");
-
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_guardians_practice_id");
 
                     b.ToTable("guardians", (string)null);
                 });
@@ -668,15 +674,12 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_invites");
 
-                    b.HasIndex("ChildId")
-                        .HasDatabaseName("ix_invites_child_id");
-
                     b.HasIndex("CodeHash")
                         .IsUnique()
                         .HasDatabaseName("ix_invites_code_hash");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_invites_practice_id");
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_invites_practice_id_child_id");
 
                     b.ToTable("invites", (string)null);
                 });
@@ -720,13 +723,16 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_patch_sessions");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_patch_sessions_practice_id");
-
                     b.HasIndex("ChildId", "Day")
                         .HasDatabaseName("ix_patch_sessions_child_id_day");
 
-                    b.ToTable("patch_sessions", (string)null);
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_patch_sessions_practice_id_child_id");
+
+                    b.ToTable("patch_sessions", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_patch_sessions_minutes", "minutes BETWEEN 1 AND 1440");
+                        });
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.Practice", b =>
@@ -811,14 +817,14 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_prescriptions");
 
-                    b.HasIndex("ChildId")
-                        .HasDatabaseName("ix_prescriptions_child_id");
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_prescriptions_practice_id_child_id");
 
-                    b.HasIndex("CourseId")
-                        .HasDatabaseName("ix_prescriptions_course_id");
+                    b.HasIndex("PracticeId", "ClinicianId")
+                        .HasDatabaseName("ix_prescriptions_practice_id_clinician_id");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_prescriptions_practice_id");
+                    b.HasIndex("PracticeId", "CourseId")
+                        .HasDatabaseName("ix_prescriptions_practice_id_course_id");
 
                     b.ToTable("prescriptions", (string)null);
                 });
@@ -853,11 +859,11 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_reminders");
 
-                    b.HasIndex("ChildId")
-                        .HasDatabaseName("ix_reminders_child_id");
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_reminders_practice_id_child_id");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_reminders_practice_id");
+                    b.HasIndex("PracticeId", "GuardianId")
+                        .HasDatabaseName("ix_reminders_practice_id_guardian_id");
 
                     b.ToTable("reminders", (string)null);
                 });
@@ -881,8 +887,8 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("ChildId")
                         .HasName("pk_reward_settings");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_reward_settings_practice_id");
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_reward_settings_practice_id_child_id");
 
                     b.ToTable("reward_settings", (string)null);
                 });
@@ -919,11 +925,11 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_sticker_awards");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_sticker_awards_practice_id");
-
                     b.HasIndex("ChildId", "Day")
                         .HasDatabaseName("ix_sticker_awards_child_id_day");
+
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_sticker_awards_practice_id_child_id");
 
                     b.ToTable("sticker_awards", (string)null);
                 });
@@ -960,12 +966,15 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_treatment_courses");
 
+                    b.HasAlternateKey("PracticeId", "Id")
+                        .HasName("ak_treatment_courses_practice_id_id");
+
                     b.HasIndex("ChildId")
                         .IsUnique()
                         .HasDatabaseName("ix_treatment_courses_child_id");
 
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_treatment_courses_practice_id");
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_treatment_courses_practice_id_child_id");
 
                     b.ToTable("treatment_courses", (string)null);
                 });
@@ -1006,139 +1015,162 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_visits");
 
-                    b.HasIndex("ChildId")
-                        .HasDatabaseName("ix_visits_child_id");
-
-                    b.HasIndex("PracticeId")
-                        .HasDatabaseName("ix_visits_practice_id");
+                    b.HasAlternateKey("PracticeId", "Id")
+                        .HasName("ak_visits_practice_id_id");
 
                     b.HasIndex("CourseId", "Kind")
                         .IsUnique()
                         .HasDatabaseName("ix_visits_course_id_kind");
+
+                    b.HasIndex("PracticeId", "ChildId")
+                        .HasDatabaseName("ix_visits_practice_id_child_id");
+
+                    b.HasIndex("PracticeId", "ClinicianId")
+                        .HasDatabaseName("ix_visits_practice_id_clinician_id");
+
+                    b.HasIndex("PracticeId", "CourseId")
+                        .HasDatabaseName("ix_visits_practice_id_course_id");
 
                     b.ToTable("visits", (string)null);
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.AcuityMeasurement", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_acuity_measurements_children_child_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_acuity_measurements_practices_practice_id");
 
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acuity_measurements_children_practice_id_child_id");
+
                     b.HasOne("Lynxi.Domain.Entities.Visit", null)
                         .WithMany()
-                        .HasForeignKey("VisitId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasForeignKey("PracticeId", "VisitId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_acuity_measurements_visits_visit_id");
+                        .HasConstraintName("fk_acuity_measurements_visits_practice_id_visit_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.AuditEntry", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .HasConstraintName("fk_audit_entries_children_child_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_audit_entries_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_audit_entries_children_practice_id_child_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.BinocularTest", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_binocular_tests_children_child_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_binocular_tests_practices_practice_id");
 
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_binocular_tests_children_practice_id_child_id");
+
                     b.HasOne("Lynxi.Domain.Entities.Visit", null)
                         .WithMany()
-                        .HasForeignKey("VisitId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasForeignKey("PracticeId", "VisitId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_binocular_tests_visits_visit_id");
+                        .HasConstraintName("fk_binocular_tests_visits_practice_id_visit_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.CareLink", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_care_links_children_child_id");
-
-                    b.HasOne("Lynxi.Domain.Entities.Guardian", null)
-                        .WithMany()
-                        .HasForeignKey("GuardianId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_care_links_guardians_guardian_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_care_links_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_care_links_children_practice_id_child_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Guardian", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "GuardianId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_care_links_guardians_practice_id_guardian_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.Child", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Clinician", null)
-                        .WithMany()
-                        .HasForeignKey("LeadClinicianId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_children_clinicians_lead_clinician_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_children_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Clinician", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "LeadClinicianId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_children_clinicians_practice_id_lead_clinician_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.ClinicalNote", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_clinical_notes_children_child_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_clinical_notes_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_clinical_notes_children_practice_id_child_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Clinician", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ClinicianId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_clinical_notes_clinicians_practice_id_clinician_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.Clinician", b =>
@@ -1146,101 +1178,146 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_clinicians_practices_practice_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.ClinicianAlert", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_clinician_alerts_children_child_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_clinician_alerts_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_clinician_alerts_children_practice_id_child_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Clinician", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ClinicianId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_clinician_alerts_clinicians_practice_id_clinician_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.Consent", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_consents_children_child_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_consents_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_consents_children_practice_id_child_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Guardian", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "GuardianId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_consents_guardians_practice_id_guardian_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.Consolidation", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_consolidations_children_child_id");
-
-                    b.HasOne("Lynxi.Domain.Entities.TreatmentCourse", null)
-                        .WithMany()
-                        .HasForeignKey("CourseId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_consolidations_treatment_courses_course_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_consolidations_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_consolidations_children_practice_id_child_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Clinician", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ClinicianId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_consolidations_clinicians_practice_id_clinician_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.TreatmentCourse", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "CourseId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_consolidations_treatment_courses_practice_id_course_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.DayReport", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_day_reports_children_child_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_day_reports_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_day_reports_children_practice_id_child_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.FamilyInstruction", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_family_instructions_children_child_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_family_instructions_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_family_instructions_children_practice_id_child_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Clinician", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ClinicianId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_family_instructions_clinicians_practice_id_clinician_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Guardian", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ReadByGuardianId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_family_instructions_guardians_practice_id_read_by_guardian_");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.Guardian", b =>
@@ -1248,159 +1325,193 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_guardians_practices_practice_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.Invite", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_invites_children_child_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_invites_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_invites_children_practice_id_child_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.PatchSession", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_patch_sessions_children_child_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_patch_sessions_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_patch_sessions_children_practice_id_child_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.Prescription", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_prescriptions_children_child_id");
-
-                    b.HasOne("Lynxi.Domain.Entities.TreatmentCourse", null)
-                        .WithMany()
-                        .HasForeignKey("CourseId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_prescriptions_treatment_courses_course_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_prescriptions_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_prescriptions_children_practice_id_child_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Clinician", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ClinicianId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_prescriptions_clinicians_practice_id_clinician_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.TreatmentCourse", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "CourseId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_prescriptions_treatment_courses_practice_id_course_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.Reminder", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_reminders_children_child_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_reminders_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_reminders_children_practice_id_child_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Guardian", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "GuardianId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_reminders_guardians_practice_id_guardian_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.RewardSettings", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_reward_settings_children_child_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_reward_settings_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_reward_settings_children_practice_id_child_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.StickerAward", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_sticker_awards_children_child_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_sticker_awards_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_sticker_awards_children_practice_id_child_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.TreatmentCourse", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_treatment_courses_children_child_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_treatment_courses_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_treatment_courses_children_practice_id_child_id");
                 });
 
             modelBuilder.Entity("Lynxi.Domain.Entities.Visit", b =>
                 {
-                    b.HasOne("Lynxi.Domain.Entities.Child", null)
-                        .WithMany()
-                        .HasForeignKey("ChildId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_visits_children_child_id");
-
-                    b.HasOne("Lynxi.Domain.Entities.TreatmentCourse", null)
-                        .WithMany()
-                        .HasForeignKey("CourseId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_visits_treatment_courses_course_id");
-
                     b.HasOne("Lynxi.Domain.Entities.Practice", null)
                         .WithMany()
                         .HasForeignKey("PracticeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_visits_practices_practice_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Child", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ChildId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_visits_children_practice_id_child_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.Clinician", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "ClinicianId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_visits_clinicians_practice_id_clinician_id");
+
+                    b.HasOne("Lynxi.Domain.Entities.TreatmentCourse", null)
+                        .WithMany()
+                        .HasForeignKey("PracticeId", "CourseId")
+                        .HasPrincipalKey("PracticeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_visits_treatment_courses_practice_id_course_id");
                 });
 #pragma warning restore 612, 618
         }

@@ -38,12 +38,13 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_clinicians", x => x.id);
+                    table.UniqueConstraint("ak_clinicians_practice_id_id", x => new { x.practice_id, x.id });
                     table.ForeignKey(
                         name: "fk_clinicians_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -58,12 +59,13 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_guardians", x => x.id);
+                    table.UniqueConstraint("ak_guardians_practice_id_id", x => new { x.practice_id, x.id });
                     table.ForeignKey(
                         name: "fk_guardians_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -83,18 +85,19 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_children", x => x.id);
+                    table.UniqueConstraint("ak_children_practice_id_id", x => new { x.practice_id, x.id });
                     table.ForeignKey(
-                        name: "fk_children_clinicians_lead_clinician_id",
-                        column: x => x.lead_clinician_id,
+                        name: "fk_children_clinicians_practice_id_lead_clinician_id",
+                        columns: x => new { x.practice_id, x.lead_clinician_id },
                         principalTable: "clinicians",
-                        principalColumn: "id",
+                        principalColumns: new[] { "practice_id", "id" },
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_children_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -113,17 +116,17 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 {
                     table.PrimaryKey("pk_audit_entries", x => x.id);
                     table.ForeignKey(
-                        name: "fk_audit_entries_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_audit_entries_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_audit_entries_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -140,23 +143,23 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 {
                     table.PrimaryKey("pk_care_links", x => x.id);
                     table.ForeignKey(
-                        name: "fk_care_links_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_care_links_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "fk_care_links_guardians_guardian_id",
-                        column: x => x.guardian_id,
+                        name: "fk_care_links_guardians_practice_id_guardian_id",
+                        columns: x => new { x.practice_id, x.guardian_id },
                         principalTable: "guardians",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_care_links_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -174,17 +177,23 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 {
                     table.PrimaryKey("pk_clinical_notes", x => x.id);
                     table.ForeignKey(
-                        name: "fk_clinical_notes_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_clinical_notes_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_clinical_notes_clinicians_practice_id_clinician_id",
+                        columns: x => new { x.practice_id, x.clinician_id },
+                        principalTable: "clinicians",
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_clinical_notes_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -203,17 +212,23 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 {
                     table.PrimaryKey("pk_clinician_alerts", x => x.id);
                     table.ForeignKey(
-                        name: "fk_clinician_alerts_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_clinician_alerts_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_clinician_alerts_clinicians_practice_id_clinician_id",
+                        columns: x => new { x.practice_id, x.clinician_id },
+                        principalTable: "clinicians",
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_clinician_alerts_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -232,17 +247,23 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 {
                     table.PrimaryKey("pk_consents", x => x.id);
                     table.ForeignKey(
-                        name: "fk_consents_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_consents_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_consents_guardians_practice_id_guardian_id",
+                        columns: x => new { x.practice_id, x.guardian_id },
+                        principalTable: "guardians",
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_consents_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -261,17 +282,17 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 {
                     table.PrimaryKey("pk_day_reports", x => x.id);
                     table.ForeignKey(
-                        name: "fk_day_reports_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_day_reports_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_day_reports_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -295,17 +316,29 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 {
                     table.PrimaryKey("pk_family_instructions", x => x.id);
                     table.ForeignKey(
-                        name: "fk_family_instructions_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_family_instructions_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_family_instructions_clinicians_practice_id_clinician_id",
+                        columns: x => new { x.practice_id, x.clinician_id },
+                        principalTable: "clinicians",
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_family_instructions_guardians_practice_id_read_by_guardian_",
+                        columns: x => new { x.practice_id, x.read_by_guardian_id },
+                        principalTable: "guardians",
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_family_instructions_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -323,17 +356,17 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 {
                     table.PrimaryKey("pk_invites", x => x.id);
                     table.ForeignKey(
-                        name: "fk_invites_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_invites_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_invites_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -352,18 +385,19 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_patch_sessions", x => x.id);
+                    table.CheckConstraint("ck_patch_sessions_minutes", "minutes BETWEEN 1 AND 1440");
                     table.ForeignKey(
-                        name: "fk_patch_sessions_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_patch_sessions_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_patch_sessions_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -381,17 +415,23 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 {
                     table.PrimaryKey("pk_reminders", x => x.id);
                     table.ForeignKey(
-                        name: "fk_reminders_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_reminders_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_reminders_guardians_practice_id_guardian_id",
+                        columns: x => new { x.practice_id, x.guardian_id },
+                        principalTable: "guardians",
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_reminders_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -406,17 +446,17 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 {
                     table.PrimaryKey("pk_reward_settings", x => x.child_id);
                     table.ForeignKey(
-                        name: "fk_reward_settings_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_reward_settings_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_reward_settings_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -434,17 +474,17 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 {
                     table.PrimaryKey("pk_sticker_awards", x => x.id);
                     table.ForeignKey(
-                        name: "fk_sticker_awards_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_sticker_awards_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_sticker_awards_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -461,18 +501,19 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_treatment_courses", x => x.id);
+                    table.UniqueConstraint("ak_treatment_courses_practice_id_id", x => new { x.practice_id, x.id });
                     table.ForeignKey(
-                        name: "fk_treatment_courses_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_treatment_courses_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_treatment_courses_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -491,23 +532,29 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 {
                     table.PrimaryKey("pk_consolidations", x => x.id);
                     table.ForeignKey(
-                        name: "fk_consolidations_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_consolidations_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_consolidations_clinicians_practice_id_clinician_id",
+                        columns: x => new { x.practice_id, x.clinician_id },
+                        principalTable: "clinicians",
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_consolidations_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "fk_consolidations_treatment_courses_course_id",
-                        column: x => x.course_id,
+                        name: "fk_consolidations_treatment_courses_practice_id_course_id",
+                        columns: x => new { x.practice_id, x.course_id },
                         principalTable: "treatment_courses",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -529,23 +576,29 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 {
                     table.PrimaryKey("pk_prescriptions", x => x.id);
                     table.ForeignKey(
-                        name: "fk_prescriptions_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_prescriptions_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_prescriptions_clinicians_practice_id_clinician_id",
+                        columns: x => new { x.practice_id, x.clinician_id },
+                        principalTable: "clinicians",
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_prescriptions_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "fk_prescriptions_treatment_courses_course_id",
-                        column: x => x.course_id,
+                        name: "fk_prescriptions_treatment_courses_practice_id_course_id",
+                        columns: x => new { x.practice_id, x.course_id },
                         principalTable: "treatment_courses",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -563,24 +616,31 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_visits", x => x.id);
+                    table.UniqueConstraint("ak_visits_practice_id_id", x => new { x.practice_id, x.id });
                     table.ForeignKey(
-                        name: "fk_visits_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_visits_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_visits_clinicians_practice_id_clinician_id",
+                        columns: x => new { x.practice_id, x.clinician_id },
+                        principalTable: "clinicians",
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_visits_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "fk_visits_treatment_courses_course_id",
-                        column: x => x.course_id,
+                        name: "fk_visits_treatment_courses_practice_id_course_id",
+                        columns: x => new { x.practice_id, x.course_id },
                         principalTable: "treatment_courses",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -598,24 +658,25 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_acuity_measurements", x => x.id);
+                    table.CheckConstraint("ck_acuity_measurements_tenths", "tenths BETWEEN 1 AND 10");
                     table.ForeignKey(
-                        name: "fk_acuity_measurements_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_acuity_measurements_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_acuity_measurements_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "fk_acuity_measurements_visits_visit_id",
-                        column: x => x.visit_id,
+                        name: "fk_acuity_measurements_visits_practice_id_visit_id",
+                        columns: x => new { x.practice_id, x.visit_id },
                         principalTable: "visits",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -632,45 +693,41 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_binocular_tests", x => x.id);
+                    table.CheckConstraint("ck_binocular_tests_lang_score", "lang_score BETWEEN 0 AND 3");
                     table.ForeignKey(
-                        name: "fk_binocular_tests_children_child_id",
-                        column: x => x.child_id,
+                        name: "fk_binocular_tests_children_practice_id_child_id",
+                        columns: x => new { x.practice_id, x.child_id },
                         principalTable: "children",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_binocular_tests_practices_practice_id",
                         column: x => x.practice_id,
                         principalTable: "practices",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "fk_binocular_tests_visits_visit_id",
-                        column: x => x.visit_id,
+                        name: "fk_binocular_tests_visits_practice_id_visit_id",
+                        columns: x => new { x.practice_id, x.visit_id },
                         principalTable: "visits",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumns: new[] { "practice_id", "id" },
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "ix_acuity_measurements_child_id",
+                name: "ix_acuity_measurements_practice_id_child_id",
                 table: "acuity_measurements",
-                column: "child_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_acuity_measurements_practice_id",
+                name: "ix_acuity_measurements_practice_id_visit_id",
                 table: "acuity_measurements",
-                column: "practice_id");
+                columns: new[] { "practice_id", "visit_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_acuity_measurements_visit_id",
-                table: "acuity_measurements",
-                column: "visit_id");
-
-            migrationBuilder.CreateIndex(
-                name: "ix_audit_entries_child_id",
+                name: "ix_audit_entries_practice_id_child_id",
                 table: "audit_entries",
-                column: "child_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_audit_entries_practice_id_occurred_at",
@@ -678,24 +735,14 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 columns: new[] { "practice_id", "occurred_at" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_binocular_tests_child_id",
+                name: "ix_binocular_tests_practice_id_child_id",
                 table: "binocular_tests",
-                column: "child_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_binocular_tests_practice_id",
+                name: "ix_binocular_tests_practice_id_visit_id",
                 table: "binocular_tests",
-                column: "practice_id");
-
-            migrationBuilder.CreateIndex(
-                name: "ix_binocular_tests_visit_id",
-                table: "binocular_tests",
-                column: "visit_id");
-
-            migrationBuilder.CreateIndex(
-                name: "ix_care_links_child_id",
-                table: "care_links",
-                column: "child_id");
+                columns: new[] { "practice_id", "visit_id" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_care_links_guardian_id_child_id",
@@ -704,39 +751,39 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "ix_care_links_practice_id",
+                name: "ix_care_links_practice_id_child_id",
                 table: "care_links",
-                column: "practice_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_children_lead_clinician_id",
+                name: "ix_care_links_practice_id_guardian_id",
+                table: "care_links",
+                columns: new[] { "practice_id", "guardian_id" });
+
+            migrationBuilder.CreateIndex(
+                name: "ix_children_practice_id_lead_clinician_id",
                 table: "children",
-                column: "lead_clinician_id");
+                columns: new[] { "practice_id", "lead_clinician_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_children_practice_id",
-                table: "children",
-                column: "practice_id");
-
-            migrationBuilder.CreateIndex(
-                name: "ix_clinical_notes_child_id",
+                name: "ix_clinical_notes_practice_id_child_id",
                 table: "clinical_notes",
-                column: "child_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_clinical_notes_practice_id",
+                name: "ix_clinical_notes_practice_id_clinician_id",
                 table: "clinical_notes",
-                column: "practice_id");
+                columns: new[] { "practice_id", "clinician_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_clinician_alerts_child_id",
+                name: "ix_clinician_alerts_practice_id_child_id",
                 table: "clinician_alerts",
-                column: "child_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_clinician_alerts_practice_id",
+                name: "ix_clinician_alerts_practice_id_clinician_id",
                 table: "clinician_alerts",
-                column: "practice_id");
+                columns: new[] { "practice_id", "clinician_id" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_clinicians_login",
@@ -745,24 +792,14 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "ix_clinicians_practice_id",
-                table: "clinicians",
-                column: "practice_id");
-
-            migrationBuilder.CreateIndex(
-                name: "ix_consents_child_id",
+                name: "ix_consents_practice_id_child_id",
                 table: "consents",
-                column: "child_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_consents_practice_id",
+                name: "ix_consents_practice_id_guardian_id",
                 table: "consents",
-                column: "practice_id");
-
-            migrationBuilder.CreateIndex(
-                name: "ix_consolidations_child_id",
-                table: "consolidations",
-                column: "child_id");
+                columns: new[] { "practice_id", "guardian_id" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_consolidations_course_id",
@@ -771,9 +808,19 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "ix_consolidations_practice_id",
+                name: "ix_consolidations_practice_id_child_id",
                 table: "consolidations",
-                column: "practice_id");
+                columns: new[] { "practice_id", "child_id" });
+
+            migrationBuilder.CreateIndex(
+                name: "ix_consolidations_practice_id_clinician_id",
+                table: "consolidations",
+                columns: new[] { "practice_id", "clinician_id" });
+
+            migrationBuilder.CreateIndex(
+                name: "ix_consolidations_practice_id_course_id",
+                table: "consolidations",
+                columns: new[] { "practice_id", "course_id" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_day_reports_child_id_day",
@@ -781,19 +828,24 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 columns: new[] { "child_id", "day" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_day_reports_practice_id",
+                name: "ix_day_reports_practice_id_child_id",
                 table: "day_reports",
-                column: "practice_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_family_instructions_child_id",
+                name: "ix_family_instructions_practice_id_child_id",
                 table: "family_instructions",
-                column: "child_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_family_instructions_practice_id",
+                name: "ix_family_instructions_practice_id_clinician_id",
                 table: "family_instructions",
-                column: "practice_id");
+                columns: new[] { "practice_id", "clinician_id" });
+
+            migrationBuilder.CreateIndex(
+                name: "ix_family_instructions_practice_id_read_by_guardian_id",
+                table: "family_instructions",
+                columns: new[] { "practice_id", "read_by_guardian_id" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_guardians_login",
@@ -802,25 +854,15 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "ix_guardians_practice_id",
-                table: "guardians",
-                column: "practice_id");
-
-            migrationBuilder.CreateIndex(
-                name: "ix_invites_child_id",
-                table: "invites",
-                column: "child_id");
-
-            migrationBuilder.CreateIndex(
                 name: "ix_invites_code_hash",
                 table: "invites",
                 column: "code_hash",
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "ix_invites_practice_id",
+                name: "ix_invites_practice_id_child_id",
                 table: "invites",
-                column: "practice_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_patch_sessions_child_id_day",
@@ -828,39 +870,39 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 columns: new[] { "child_id", "day" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_patch_sessions_practice_id",
+                name: "ix_patch_sessions_practice_id_child_id",
                 table: "patch_sessions",
-                column: "practice_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_prescriptions_child_id",
+                name: "ix_prescriptions_practice_id_child_id",
                 table: "prescriptions",
-                column: "child_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_prescriptions_course_id",
+                name: "ix_prescriptions_practice_id_clinician_id",
                 table: "prescriptions",
-                column: "course_id");
+                columns: new[] { "practice_id", "clinician_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_prescriptions_practice_id",
+                name: "ix_prescriptions_practice_id_course_id",
                 table: "prescriptions",
-                column: "practice_id");
+                columns: new[] { "practice_id", "course_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_reminders_child_id",
+                name: "ix_reminders_practice_id_child_id",
                 table: "reminders",
-                column: "child_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_reminders_practice_id",
+                name: "ix_reminders_practice_id_guardian_id",
                 table: "reminders",
-                column: "practice_id");
+                columns: new[] { "practice_id", "guardian_id" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_reward_settings_practice_id",
+                name: "ix_reward_settings_practice_id_child_id",
                 table: "reward_settings",
-                column: "practice_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_sticker_awards_child_id_day",
@@ -868,9 +910,9 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 columns: new[] { "child_id", "day" });
 
             migrationBuilder.CreateIndex(
-                name: "ix_sticker_awards_practice_id",
+                name: "ix_sticker_awards_practice_id_child_id",
                 table: "sticker_awards",
-                column: "practice_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_treatment_courses_child_id",
@@ -879,14 +921,9 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "ix_treatment_courses_practice_id",
+                name: "ix_treatment_courses_practice_id_child_id",
                 table: "treatment_courses",
-                column: "practice_id");
-
-            migrationBuilder.CreateIndex(
-                name: "ix_visits_child_id",
-                table: "visits",
-                column: "child_id");
+                columns: new[] { "practice_id", "child_id" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_visits_course_id_kind",
@@ -895,9 +932,19 @@ namespace Lynxi.Infrastructure.Persistence.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "ix_visits_practice_id",
+                name: "ix_visits_practice_id_child_id",
                 table: "visits",
-                column: "practice_id");
+                columns: new[] { "practice_id", "child_id" });
+
+            migrationBuilder.CreateIndex(
+                name: "ix_visits_practice_id_clinician_id",
+                table: "visits",
+                columns: new[] { "practice_id", "clinician_id" });
+
+            migrationBuilder.CreateIndex(
+                name: "ix_visits_practice_id_course_id",
+                table: "visits",
+                columns: new[] { "practice_id", "course_id" });
         }
 
         /// <inheritdoc />

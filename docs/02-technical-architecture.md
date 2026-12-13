@@ -1,6 +1,6 @@
 # Lynxi: technical architecture
 
-This document sets the target architecture after the 24 Nov 2026 decision to build on a .NET 10 (LTS) / C# backend with PostgreSQL and EF Core, a Next.js web app for clinicians and an Expo (React Native) app for parents. It replaces `docs/archive/2026-11-23-system-architecture.md`, which proposed TypeScript end to end; the reasons are in `docs/decisions/0002-dotnet-backend.md`. Nothing here is built yet except the prototype in `app/` and the reference contracts in `backend-contracts/`, which have not been compiled. Library names are choices to confirm at build time; no versions are pinned here.
+This document sets the target architecture after the 24 Nov 2026 decision to build on a .NET 10 (LTS) / C# backend with PostgreSQL and EF Core, a Next.js web app for clinicians and an Expo (React Native) app for parents. It replaces `docs/archive/2026-11-23-system-architecture.md`, which proposed TypeScript end to end; the reasons are in `docs/decisions/0002-dotnet-backend.md`. Built so far (13 Dec 2026, Phase 1): the domain rules, the database schema with row-level security, the API host and the Docker Compose stack. The data model in section 2 has since gained `practice_id` and `child_id` on every table, a last name on the child, and one `family_instruction` table in place of `acknowledgement` (`docs/03-build-plan.md`, F5 and F6); `src/api/Lynxi.Domain/Entities.cs` is the current truth. Library names are choices to confirm at build time; no versions are pinned here.
 
 ## 1. System architecture
 
@@ -59,33 +59,25 @@ flowchart LR
   JOBS -. planned .-> PMS
 ```
 
-### 1.1 Backend structure
+### 1.1 Repository and backend structure
 
-Vertical slices inside a small clean core: the domain has no dependency on EF Core or ASP.NET, and each use case is one folder holding its endpoint, request, validator and handler.
+Set by ADR 0003 (13 Dec 2026), which replaced the layout first drawn here. The domain has no dependency on EF Core or ASP.NET. From Phase 2 each use case is one folder holding its endpoint, request, validator and handler. Background jobs run inside the API process.
 
 ```
-src/
-├─ Lynxi.Domain/            Entities, enums, rules (pure C#, unit-tested)
-├─ Lynxi.Contracts/         DTO records and enums exposed by the API (starts from backend-contracts/)
-├─ Lynxi.Api/
-│  ├─ Features/
-│  │  ├─ Sessions/          StartTimer, StopTimer, DeleteSession
-│  │  ├─ DayReports/        ReportHardDay
-│  │  ├─ Prescriptions/     ChangeRegime, AcknowledgeChange
-│  │  ├─ Visits/            RecordFirstVisit, RecordControl
-│  │  ├─ Lifecycle/         StartConsolidation, CompleteTreatment
-│  │  ├─ Children/          ListChildren, GetChild, InviteFamily
-│  │  └─ Rewards/           OpenGift, SetTreat
-│  ├─ Hubs/DashboardHub.cs
-│  └─ Program.cs
-├─ Lynxi.Infrastructure/    EF Core DbContext, migrations, RLS setup, push, audit
-├─ Lynxi.Workers/           Hangfire jobs: flag evaluation, reminders, clinician alerts
-└─ tests/                   Domain tests ported from tests/domain.test.js, API tests
-apps/
-├─ web/                     Next.js clinician dashboard
-└─ mobile/                  Expo parent app
-packages/
-└─ api-client/              Generated TypeScript client; never edited by hand
+src/api/                    Lynxi.slnx, package versions in Directory.Packages.props
+├─ Lynxi.Domain/            Enums, entities, rules (pure C#, ported from domain.js)
+├─ Lynxi.Infrastructure/    EF Core DbContext, migrations, row-level security, demo seed
+├─ Lynxi.Api/               Host, sign-in validation, endpoints (Features/ from Phase 2)
+└─ tests/
+   ├─ Lynxi.Domain.Tests/   The prototype's rule tests, ported one for one
+   └─ Lynxi.Api.Tests/      Seed parity, row-level security, API host, smoke test
+src/web/                    Next.js clinician dashboard (Phase 3)
+src/mobile/                 Expo parent app (Phase 4)
+src/shared/                 Generated API client, shared translation keys (Phase 2)
+infra/                      docker-compose.yml, Keycloak realm, database init, scripts
+content/assistant/          Approved answers for the parent assistant (Phase 5)
+ml/                         Drop-off model (Phase 5)
+reference/                  Frozen prototype and uncompiled C# contracts; read-only
 ```
 
 ### 1.2 Where rules run
@@ -116,7 +108,7 @@ One database, shared schema, **row-level security by practice**. Every clinical 
 
 ### 1.5 Identity
 
-Keycloak as the OIDC provider, issuing JWTs to both apps. Parents sign in with a one-time code; clinicians with password plus a second factor, with Pro Santé Connect federation to evaluate (to verify eligibility). Roles in the token: `guardian`, `orthoptist`, `ophthalmologist`, `practice_admin`. SME Q17: `orthoptist` and `ophthalmologist` carry the same prescribing permissions.
+Keycloak as the OIDC provider, issuing JWTs to both apps. Parents sign in with a one-time code; clinicians with password plus a second factor, with Pro Santé Connect federation to evaluate (to verify eligibility). Roles in the token: `Parent`, `Orthoptist`, `Ophthalmologist`, `PracticeAdmin` (ADR 0004); the data model keeps the word guardian for the person. In the demo everyone signs in with a password; the one-time code and the second factor are for the pilot. SME Q17: `orthoptist` and `ophthalmologist` carry the same prescribing permissions.
 
 ## 2. Domain data model
 
@@ -363,7 +355,7 @@ The API emits its OpenAPI document at build time. A script regenerates `packages
 | --- | --- | --- |
 | Push (APNs, FCM) | Outbound from workers; payload has no health content | Needed for MVP |
 | Doctolib, "AREA" (SME Q16) | To scope: deep link to the patient file, or a summary export. No write into third-party records before a contract and a regulatory opinion | Open (N11) |
-| AI | None in the patching companion. The squint photo module will be a separate service with its own regulatory file | Later |
+| AI | Three features inside the API from Phase 5: drop-off prediction (ONNX model, clinicians only, trained on simulated data), parent assistant (approved text only, ADR 0008), smart nudges. One outbound call, to the LLM provider, carrying no identifying data. The squint photo module stays a separate later service | Phase 5 |
 | Games by acuity (SME Q3) | Content service keyed by `GameTier`; not designed until N6 and N7 are answered | Later |
 
 ## 4. Security and compliance, in brief

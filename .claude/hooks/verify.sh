@@ -2,8 +2,8 @@
 # Stop hook: runs the project's verification command when Claude finishes a turn.
 # EDIT THE COMMAND BELOW for your stack. Keep it fast (< 60 s) or Claude will dread it.
 # Examples:  npm test --silent | dotnet test --nologo | pytest -q | go test ./...
-# Until Phase 1 lands this runs the prototype's domain tests; then switch to: dotnet test src/api --nologo
-VERIFY_CMD="${VERIFY_CMD:-node --test reference/prototype/tests/domain.test.js}"
+# Needs Docker running: the database tests start a real PostgreSQL.
+VERIFY_CMD="${VERIFY_CMD:-dotnet test src/api --nologo}"
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || exit 0
 out=$(bash -c "$VERIFY_CMD" 2>&1)
 status=$?

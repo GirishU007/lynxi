@@ -1,6 +1,6 @@
 # ADR 0005: Days, time zones and rounding
 
-Date: 13 Dec 2026. Status: proposed.
+Date: 13 Dec 2026. Status: accepted by Girish, 13 Dec 2026.
 
 ## Context
 Every rule in `domain.js` works on calendar-day keys and whole percentages. The prototype took "today" from the browser. A server in UTC, a practice in Montpellier and a phone that may be offline have to agree on which day a minute of patching belongs to, and C# rounds differently from JavaScript by default.

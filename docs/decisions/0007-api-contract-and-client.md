@@ -1,6 +1,6 @@
 # ADR 0007: API contract, generated client and where sentences live
 
-Date: 13 Dec 2026. Status: proposed.
+Date: 13 Dec 2026. Status: accepted by Girish, 13 Dec 2026.
 
 ## Context
 Both front ends must use a client generated from the API's OpenAPI document. The architecture document left the generator open (Orval or NSwag). The reference DTOs return English sentences for flags and rule violations, while the product is French first.

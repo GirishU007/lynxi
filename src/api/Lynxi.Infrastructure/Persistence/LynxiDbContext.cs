@@ -62,20 +62,30 @@ public class LynxiDbContext(DbContextOptions<LynxiDbContext> options, TenantCont
         b.Entity<Invite>().HasIndex(x => x.CodeHash).IsUnique();
         b.Entity<AuditEntry>().HasIndex(x => new { x.PracticeId, x.OccurredAt });
 
-        b.Entity<Child>().HasOne<Clinician>().WithMany().HasForeignKey(x => x.LeadClinicianId).OnDelete(DeleteBehavior.Restrict);
-        b.Entity<CareLink>().HasOne<Guardian>().WithMany().HasForeignKey(x => x.GuardianId).OnDelete(DeleteBehavior.Cascade);
-        b.Entity<Prescription>().HasOne<TreatmentCourse>().WithMany().HasForeignKey(x => x.CourseId).OnDelete(DeleteBehavior.Cascade);
-        b.Entity<Consolidation>().HasOne<TreatmentCourse>().WithMany().HasForeignKey(x => x.CourseId).OnDelete(DeleteBehavior.Cascade);
-        b.Entity<Visit>().HasOne<TreatmentCourse>().WithMany().HasForeignKey(x => x.CourseId).OnDelete(DeleteBehavior.Cascade);
-        b.Entity<AcuityMeasurement>().HasOne<Visit>().WithMany().HasForeignKey(x => x.VisitId).OnDelete(DeleteBehavior.Cascade);
-        b.Entity<BinocularTest>().HasOne<Visit>().WithMany().HasForeignKey(x => x.VisitId).OnDelete(DeleteBehavior.Cascade);
+        b.Entity<PatchSession>().ToTable(t => t.HasCheckConstraint("ck_patch_sessions_minutes", "minutes BETWEEN 1 AND 1440"));
+        b.Entity<AcuityMeasurement>().ToTable(t => t.HasCheckConstraint("ck_acuity_measurements_tenths", "tenths BETWEEN 1 AND 10"));
+        b.Entity<BinocularTest>().ToTable(t => t.HasCheckConstraint("ck_binocular_tests_lang_score", "lang_score BETWEEN 0 AND 3"));
 
+        // Every reference to a person, course or visit is a composite key that includes practice_id, so a row can never
+        // point at another practice's child, clinician or guardian (row-level security does not apply to foreign-key checks).
+        // Nothing cascades: deleting a child cannot take audit entries, notes or results with it.
+        var references = new (string Property, Type Principal)[]
+        {
+            ("ChildId", typeof(Child)), ("LeadClinicianId", typeof(Clinician)), ("ClinicianId", typeof(Clinician)),
+            ("GuardianId", typeof(Guardian)), ("ReadByGuardianId", typeof(Guardian)), ("CourseId", typeof(TreatmentCourse)), ("VisitId", typeof(Visit)),
+        };
         foreach (var entity in b.Model.GetEntityTypes().Where(e => typeof(IPracticeOwned).IsAssignableFrom(e.ClrType)).ToList())
         {
             var builder = b.Entity(entity.ClrType);
-            builder.HasOne(typeof(Practice)).WithMany().HasForeignKey(nameof(IPracticeOwned.PracticeId)).OnDelete(DeleteBehavior.Cascade);
-            if (entity.ClrType != typeof(Child) && entity.FindProperty("ChildId") is { } childId)
-                builder.HasOne(typeof(Child)).WithMany().HasForeignKey(childId.Name).OnDelete(DeleteBehavior.Cascade);
+            builder.HasOne(typeof(Practice)).WithMany().HasForeignKey(nameof(IPracticeOwned.PracticeId)).OnDelete(DeleteBehavior.Restrict);
+            foreach (var (property, principal) in references)
+            {
+                if (entity.FindProperty(property) is null) continue;
+                builder.HasOne(principal).WithMany()
+                    .HasForeignKey(nameof(IPracticeOwned.PracticeId), property)
+                    .HasPrincipalKey(nameof(IPracticeOwned.PracticeId), "Id")
+                    .OnDelete(DeleteBehavior.Restrict);
+            }
             builder.HasQueryFilter(PracticeFilter(entity.ClrType));
         }
     }

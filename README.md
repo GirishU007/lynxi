@@ -7,6 +7,33 @@ Amblyopia patching companion: a mobile app for parents and a web dashboard for c
 - **Prototype (frozen reference):** `reference/prototype/`. Run it with `npm run dev` from that folder. Its own repository is `C:\Development\Git\lynxi-prototype`.
 - **No real patient data** anywhere in this repository.
 
+## Run it locally
+
+You need Docker Desktop (running), the .NET 10 SDK and PowerShell. From the repository root:
+
+```powershell
+# 1. Start PostgreSQL, Redis, Keycloak and the API. The first start takes a few minutes: Keycloak builds itself.
+docker compose -f infra/docker-compose.yml up -d --build
+
+# 2. Create the demo sign-ins (three staff, eight fictional families). Choose your own password.
+$env:LYNXI_DEMO_PASSWORD = "<8 characters or more>"
+.\infra\scripts\New-DemoUsers.ps1 -DevClient
+
+# 3. Run every test. With LYNXI_DEMO_PASSWORD set, this includes a smoke test of the running stack.
+dotnet test src/api --nologo
+```
+
+| What | Where |
+| --- | --- |
+| API | http://localhost:5080 (`/health`, `/openapi/v1.json`) |
+| Keycloak | http://localhost:8180 (admin console: user `admin`) |
+| PostgreSQL | localhost:15432, database `lynxi` |
+| Redis | localhost:6379 |
+
+Ports 8180 and 15432 are used because 8080 and 5432 are often taken; change them with `LYNXI_KC_PORT` and `LYNXI_PG_PORT`. With no `infra/.env` file the stack uses local-only passwords and listens on this machine only. Before running it anywhere else, copy `infra/env.example` to `infra/.env` and set real values. Stop with `docker compose -f infra/docker-compose.yml down` (add `-v` to wipe the data).
+
+Demo sign-ins are `claire.vasseur@lynxi.example` (ophthalmologist), `marion.delmas@lynxi.example` (orthoptist), `admin@lynxi.example` and one per family, for example `camille.martin@lynxi.example`. There is no screen to sign in to yet: the web dashboard is Phase 3 and the parent app Phase 4.
+
 ---
 
 The rest of this file describes the project template this repository was created from.

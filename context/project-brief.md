@@ -18,6 +18,8 @@ Build a fully working investor demo: real API, database, logins, clinician web a
 - Others: Chrysanthi (ophthalmologist, co-founder, clinical authority on every domain rule)
 
 ## Decisions already made (do not re-open)
+- ADRs 0003 to 0008, accepted 13 Dec 2026: repository layout with three API projects; Keycloak for sign-in; the practice's time zone defines the day; row-level security with parents denied by default; Orval client with codes from the API and sentences in the apps; the assistant shows approved text word for word, with Claude Haiku 5.5.
+- Girish's answers to the 22 build-plan questions (`docs/03-build-plan.md`, section 2): every recommendation accepted, 13 Dec 2026.
 - France first, clinicians as the channel: a family joins only through a clinician's invitation.
 - Parents see adherence, never visual acuity. Only clinicians (orthoptist or ophthalmologist) set or change the regime.
 - A prescription is one of four regimes: 6 h a day, school hours (8 h), all day, day and night.

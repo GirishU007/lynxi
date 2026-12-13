@@ -1,6 +1,6 @@
 # Lynxi: build plan (Phase 0)
 
-This is the detailed plan for turning the frozen prototype into the working investor demo described in `prompts/lynxi-build-prompt.md`. It lists what I found when reading the specifications against the reference code, the questions that need an answer from Girish or Chrysanthi, the work in each of the six build phases with its exit test, and the risks. Nothing here is built. Status on 13 Dec 2026: proposed, waiting for Girish's answers to section 2.
+This is the detailed plan for turning the frozen prototype into the working investor demo described in `prompts/lynxi-build-prompt.md`. It lists what I found when reading the specifications against the reference code, the questions that need an answer from Girish or Chrysanthi, the work in each of the six build phases with its exit test, and the risks. Status: Girish accepted every recommendation in section 2 on 13 Dec 2026. Phase 1 is built; see `notes/2026-12-13-phase-1-foundation.md`.
 
 ## 1. What I found reading the material
 

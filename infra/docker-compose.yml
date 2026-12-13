@@ -1,0 +1,84 @@
+# infra/docker-compose.yml
+# Starts PostgreSQL (with pgvector), Redis, Keycloak and the API (after a one-shot migration step):
+#   docker compose -f infra/docker-compose.yml up -d --build
+# Ports are bound to this machine only. The fallback passwords are for local use; set real ones in infra/.env elsewhere.
+name: lynxi
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: lynxi
+      POSTGRES_USER: lynxi_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lynxi-local-only}
+      LYNXI_APP_DB_PASSWORD: ${LYNXI_APP_DB_PASSWORD:-lynxi-local-only}
+      KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:-lynxi-local-only}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    # Host port 15432: 5432 is often taken or reserved on Windows. Override with LYNXI_PG_PORT.
+    ports: ["127.0.0.1:${LYNXI_PG_PORT:-15432}:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lynxi_owner -d lynxi"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:8-alpine
+    ports: ["127.0.0.1:6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:-lynxi-local-only}
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-lynxi-local-only}
+      # Tokens always name this address as issuer; the API reaches Keycloak by its container name.
+      KC_HOSTNAME: http://localhost:${LYNXI_KC_PORT:-8180}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+    volumes:
+      - ./keycloak/import:/opt/keycloak/data/import:ro
+      - ./keycloak/dev:/opt/lynxi/dev:ro
+    # Host port 8180, because 8080 is commonly taken. Override with LYNXI_KC_PORT.
+    ports: ["127.0.0.1:${LYNXI_KC_PORT:-8180}:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  # Runs once per start, applies database migrations as the owner, then exits. Only this container knows the owner's password.
+  migrate:
+    build: &api-build
+      context: ..
+      dockerfile: src/api/Dockerfile
+    command: ["--migrate=true"]
+    environment:
+      ConnectionStrings__App: unused
+      ConnectionStrings__Owner: Host=postgres;Database=lynxi;Username=lynxi_owner;Password=${POSTGRES_PASSWORD:-lynxi-local-only}
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    build: *api-build
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__App: Host=postgres;Database=lynxi;Username=lynxi_app;Password=${LYNXI_APP_DB_PASSWORD:-lynxi-local-only}
+      Auth__Authority: http://localhost:${LYNXI_KC_PORT:-8180}/realms/lynxi
+      Auth__MetadataAddress: http://keycloak:8080/realms/lynxi/.well-known/openid-configuration
+      Auth__Audience: lynxi-api
+    ports: ["127.0.0.1:5080:8080"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+volumes:
+  pgdata:

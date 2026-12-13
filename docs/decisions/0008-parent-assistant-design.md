@@ -1,6 +1,6 @@
 # ADR 0008: The parent assistant shows approved text word for word
 
-Date: 13 Dec 2026. Status: proposed. The provider line depends on Girish's answer to question 1.
+Date: 13 Dec 2026. Status: accepted by Girish, 13 Dec 2026, including Claude Haiku 5.5 as the model.
 
 ## Context
 The assistant must answer only from content Chrysanthi has approved, show its source, refuse anything about diagnosis, results, the plan, medication or stopping, and run in tests without a key. Lynxi must not advise on treatment. A model that rewrites approved content in its own words can add a sentence nobody approved.

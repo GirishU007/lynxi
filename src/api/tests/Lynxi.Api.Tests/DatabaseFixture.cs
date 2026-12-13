@@ -24,6 +24,7 @@ public sealed class DatabaseFixture : IAsyncLifetime
     public static readonly Guid ChildLea = Guid.Parse("aaaaaaaa-0000-0000-0000-0000000000c1");
     public static readonly Guid ChildNoah = Guid.Parse("aaaaaaaa-0000-0000-0000-0000000000c2");
     public static readonly Guid ChildOther = Guid.Parse("bbbbbbbb-0000-0000-0000-0000000000c1");
+    public static readonly Guid ClinicianA = Guid.Parse("aaaaaaaa-0000-0000-0000-0000000000d1");
 
     public string OwnerConnection => _container.GetConnectionString();
 
@@ -46,13 +47,25 @@ public sealed class DatabaseFixture : IAsyncLifetime
     /// <summary>A context on the owner connection. The container's owner is a superuser, so policies do not apply to it.</summary>
     public LynxiDbContext OwnerContext() => Context(OwnerConnection, new TenantContext());
 
+    /// <summary>A context on the owner connection acting as a tenant: policies do not apply, EF's query filter does.</summary>
+    public LynxiDbContext OwnerAs(TenantContext tenant) => Context(OwnerConnection, tenant);
+
     /// <summary>A context on the application role's connection, acting as the given tenant, with the interceptor the API uses.</summary>
     public LynxiDbContext AppContext(TenantContext tenant) => Context(AppConnection, tenant);
 
+    /// <summary>An orthoptist or ophthalmologist of the practice.</summary>
     public static TenantContext Staff(Guid practiceId)
     {
         var t = new TenantContext();
-        t.ActAsStaff(practiceId, "test-staff");
+        t.ActAsStaff(practiceId, "test-prescriber", prescriber: true);
+        return t;
+    }
+
+    /// <summary>The practice admin: staff, but not a prescriber.</summary>
+    public static TenantContext Admin(Guid practiceId)
+    {
+        var t = new TenantContext();
+        t.ActAsStaff(practiceId, "test-admin", prescriber: false);
         return t;
     }
 
@@ -103,6 +116,9 @@ public sealed class DatabaseFixture : IAsyncLifetime
         db.BinocularTests.Add(new BinocularTest { Id = Guid.NewGuid(), PracticeId = practice, ChildId = child, VisitId = visit, LangScore = 2 });
         db.ClinicalNotes.Add(new ClinicalNote { Id = Guid.NewGuid(), PracticeId = practice, ChildId = child, ClinicianId = clinician, WrittenAt = DateTimeOffset.UtcNow, Text = "4/10 at the first visit." });
         db.PatchSessions.Add(new PatchSession { Id = Guid.NewGuid(), PracticeId = practice, ChildId = child, Day = day, StartedAt = DateTimeOffset.UtcNow, Minutes = 120, SyncedAt = DateTimeOffset.UtcNow });
+        db.FamilyInstructions.Add(new FamilyInstruction { Id = Guid.NewGuid(), PracticeId = practice, ChildId = child, ClinicianId = clinician, Kind = InstructionKind.RegimeChange, Regime = PatchingRegime.SixHours, Message = "Keep going.", SentDay = day, SentAt = DateTimeOffset.UtcNow });
+        db.ClinicianAlerts.Add(new ClinicianAlert { Id = Guid.NewGuid(), PracticeId = practice, ChildId = child, ClinicianId = clinician, Flag = FlagCode.NoLogs, RaisedAt = DateTimeOffset.UtcNow });
+        db.Invites.Add(new Invite { Id = Guid.NewGuid(), PracticeId = practice, ChildId = child, CodeHash = "hash-" + child, ExpiresAt = DateTimeOffset.UtcNow.AddDays(7) });
         db.AuditEntries.Add(new AuditEntry { Id = Guid.NewGuid(), PracticeId = practice, ChildId = child, Actor = "seed", Action = "FirstVisit", OccurredAt = DateTimeOffset.UtcNow });
     }
 }

@@ -32,9 +32,17 @@ public static class Rls
     public static string Enable(string table) =>
         $"ALTER TABLE {table} ENABLE ROW LEVEL SECURITY; ALTER TABLE {table} FORCE ROW LEVEL SECURITY;";
 
-    /// <summary>Staff of the row's practice may run the given commands (for example "SELECT, INSERT, UPDATE, DELETE").</summary>
-    public static string Staff(string table, string commands = "SELECT, INSERT, UPDATE, DELETE", string practiceColumn = "practice_id") =>
-        $"GRANT {commands} ON {table} TO {AppRole}; " + Policies(table, "staff", commands, $"app_role() = 'staff' AND {practiceColumn} = app_practice_id()");
+    /// <summary>Any member of staff of the row's practice (prescriber or practice admin) may run the given commands, for example "SELECT, INSERT".</summary>
+    public static string Staff(string table, string commands, string practiceColumn = "practice_id") =>
+        $"GRANT {commands} ON {table} TO {AppRole}; " + Policies(table, "staff", commands, $"app_role() IN ('staff', 'prescriber') AND {practiceColumn} = app_practice_id()");
+
+    /// <summary>Only an orthoptist or ophthalmologist of the row's practice may run the given commands (rule 3, SME Q17). A practice admin cannot.</summary>
+    public static string Prescriber(string table, string commands, string practiceColumn = "practice_id") =>
+        $"GRANT {commands} ON {table} TO {AppRole}; " + Policies(table, "prescriber", commands, $"app_role() = 'prescriber' AND {practiceColumn} = app_practice_id()");
+
+    /// <summary>Narrows UPDATE on a table to the named columns; every other column becomes read-only for the application role.</summary>
+    public static string UpdateOnly(string table, string columns) =>
+        $"REVOKE UPDATE ON {table} FROM {AppRole}; GRANT UPDATE ({columns}) ON {table} TO {AppRole};";
 
     /// <summary>A parent may run the given commands on rows of their practice that satisfy the condition (by default: about a child they care for).</summary>
     public static string Parent(string table, string commands, string condition = "app_sees_child(child_id)", string practiceColumn = "practice_id") =>
