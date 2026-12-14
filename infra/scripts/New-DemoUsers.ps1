@@ -4,7 +4,7 @@
 #
 #   $env:LYNXI_DEMO_PASSWORD = "<a password of at least 8 characters>"
 #   .\infra\scripts\New-DemoUsers.ps1            # demo users only
-#   .\infra\scripts\New-DemoUsers.ps1 -DevClient # also adds the "lynxi-dev" client that the smoke test signs in through
+#   .\infra\scripts\New-DemoUsers.ps1 -DevClient # also adds the "lynxi-dev" client the smoke test signs in through, and lets the parent app run in a local browser
 #
 # Safe to run again: existing users keep their account and get the password and role set again.
 param([switch]$DevClient)
@@ -51,5 +51,10 @@ foreach ($u in $users) {
 if ($DevClient) {
     Invoke-Kcadm -AllowFailure @("create", "clients", "-r", "lynxi", "-f", "/opt/lynxi/dev/dev-client.json") | Out-Null
     Write-Host "lynxi-dev client present (local smoke tests only; do not create it on a hosted demo)."
+    # The parent app can run in a browser for development and its browser tests (http://localhost:8081). A phone build never uses this address.
+    $found = (Invoke-Kcadm @("get", "clients", "-r", "lynxi", "-q", "clientId=lynxi-mobile", "--fields", "id", "--format", "csv", "--noquotes")) | Select-Object -Last 1
+    $mobileId = "$found".Trim()
+    Invoke-Kcadm @("update", "clients/$mobileId", "-r", "lynxi", "-s", 'redirectUris=["lynxi://auth","http://localhost:8081/*"]', "-s", 'webOrigins=["http://localhost:8081"]') | Out-Null
+    Write-Host "lynxi-mobile client also accepts http://localhost:8081 (local development only)."
 }
 Write-Host "Done: $($users.Count) demo users."

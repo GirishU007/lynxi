@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Lynxi",
+    "slug": "lynxi",
+    "version": "0.1.0",
+    "scheme": "lynxi",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "example.lynxi.parent",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "example.lynxi.parent",
+      "permissions": [
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.VIBRATE"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-web-browser",
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "sounds": [
+            "./assets/alarm.wav"
+          ]
+        }
+      ],
+      "expo-asset"
+    ]
+  }
+}

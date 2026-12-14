@@ -96,7 +96,7 @@
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": false,
       "redirectUris": [
-        "lynxi://*"
+        "lynxi://auth"
       ],
       "webOrigins": [],
       "attributes": {

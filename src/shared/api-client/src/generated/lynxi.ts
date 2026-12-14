@@ -509,6 +509,7 @@ export interface ParentTodayDto {
   childId: string;
   firstName: string;
   today: string;
+  timeZone: string;
   phase: TreatmentPhase;
   eyeToCover: Eye;
   prescription: null | PrescriptionDto;

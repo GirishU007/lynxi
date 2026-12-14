@@ -3,7 +3,7 @@
 # EDIT THE COMMAND BELOW for your stack. Keep it fast (< 60 s) or Claude will dread it.
 # Examples:  npm test --silent | dotnet test --nologo | pytest -q | go test ./...
 # Needs Docker running: the database tests start a real PostgreSQL.
-VERIFY_CMD="${VERIFY_CMD:-dotnet test src/api --nologo && npm --prefix src/web run check --silent}"
+VERIFY_CMD="${VERIFY_CMD:-dotnet test src/api --nologo && npm --prefix src/web run check --silent && npm --prefix src/mobile run check --silent}"
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || exit 0
 out=$(bash -c "$VERIFY_CMD" 2>&1)
 status=$?

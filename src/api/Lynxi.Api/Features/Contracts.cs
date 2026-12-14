@@ -98,6 +98,8 @@ public record ParentTodayDto(
     Guid ChildId,
     string FirstName,
     DateOnly Today,
+    /// <summary>The practice's IANA time zone, for example "Europe/Paris": the phone needs it to agree with the server on which day a minute belongs to.</summary>
+    string TimeZone,
     TreatmentPhase Phase,
     Eye EyeToCover,
     PrescriptionDto? Prescription,

@@ -51,6 +51,8 @@ Q6 to Q13 and Q18 to Q25 were not answered and stay open (section 6).
 | On track | Window adherence 80% or more, no flags | Assumption (N9) |
 | Silence | No session for 3 full days = needs attention | Assumption |
 | End-of-time alarm | Fires when today's saved time plus the running session reaches the regime's daily time | SME (Q15) |
+| Alarm on a locked phone | A notification with a beep every 30 seconds for 10 minutes, cancelled when the timer is stopped | Decision (N23, ADR 0010) |
+| Timer once the day is done | The Start button gives way to "today's prescribed time is done" until the next day | Assumption |
 | Kept on past the alarm | 60 min or more past the daily time on any day in the window = flag | Assumption (N1) |
 | Unseen change | Regime change not confirmed by the family after 3 days = flag | Assumption |
 | Overdue control | A planned control not recorded 7 days after its due date = flag | Assumption (N16) |
@@ -237,7 +239,7 @@ Evaluated in this order; the first match wins.
 - **N20.** Which topics may the parent assistant answer, which must it always pass to you, and are the draft answers right? Each one needs your approval before it is used.
 - **N21.** Who checks the French clinical wording (regime names, skin tips, the assistant's refusals)?
 - **N22.** Is "likely to fall under 50% in the next 14 days" the warning you would want, and is 14 days early enough to act?
-- **N23.** If the phone is locked when the time is up, is a notification sound repeated a few times enough, or must it keep sounding until the parent stops the timer? (An iPhone may not allow the second; to verify.) **Still open on 14 Dec 2026: the answer received was "yes", which does not choose between the two.**
+- **N23.** If the phone is locked when the time is up, is a notification sound repeated a few times enough, or must it keep sounding until the parent stops the timer? (An iPhone may not allow the second; to verify.) **Answered on 14 Dec 2026 (relayed by Girish): it must keep sounding until the parent stops the timer.** Whether an iPhone allows this while locked is NOT VERIFIED; **Decision (Girish, 14 Dec 2026):** with the app open, the alarm sounds and flashes until the parent presses Stop; on a locked phone, where an app can only post notifications, it notifies with a beep every 30 seconds for 10 minutes and stops when the timer is stopped (ADR 0010). For Chrysanthi to confirm that 10 minutes is enough.
 
 **Decided after Phase 2, 13 Dec 2026**
 - **Decision (Girish).** Time the family's phone sends in two or more days after the day it is for is listed on the child's page under "Time sent in late". It still counts towards adherence. The two-day threshold is an Assumption: a phone offline overnight is ordinary.

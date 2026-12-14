@@ -78,6 +78,7 @@ services:
       ConnectionStrings__Redis: redis:6379
       Jobs__Enabled: "true"
       Cors__Origins__0: http://localhost:3100 # the dashboard; the same address is registered in the Keycloak realm
+      Cors__Origins__1: http://localhost:8081 # the parent app run in a browser, local development only
     ports: ["127.0.0.1:5080:8080"]
     depends_on:
       migrate: { condition: service_completed_successfully }

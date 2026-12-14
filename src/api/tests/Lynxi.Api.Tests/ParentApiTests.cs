@@ -42,6 +42,8 @@ public class ParentApiTests(ApiFixture api)
         await api.ResetAsync();
         var parent = api.Parent();
         var today = await parent.GetAsync<ParentTodayDto>("/api/me/child");
+        // The phone works out "today" and midnight in the practice's time zone, wherever the phone is (ADR 0005).
+        Assert.Equal("Europe/Paris", today.TimeZone);
 
         Assert.Equal(("Léa", TreatmentPhase.Patching, Eye.Right, PatchingRegime.SixHours), (today.FirstName, today.Phase, today.EyeToCover, today.Prescription!.Regime));
         Assert.Equal(2, today.SessionsToday.Count);

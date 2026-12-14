@@ -36,7 +36,7 @@ public sealed class Readers(LynxiDbContext db, ChildFiles files, CurrentUser use
         var treat = await db.RewardSettings.AsNoTracking().Where(r => r.ChildId == childId).Select(r => r.Treat).FirstOrDefaultAsync(ct) ?? "";
         var stickers = await db.StickerAwards.AsNoTracking().Where(s => s.ChildId == childId).ToListAsync(ct);
         var reminder = await db.Reminders.AsNoTracking().FirstOrDefaultAsync(r => r.ChildId == childId && r.GuardianId == user.Id, ct);
-        return ChildViews.ParentToday(file, clock.Today, await ClinicianNamesAsync(ct), user.PracticeName, treat, stickers, reminder);
+        return ChildViews.ParentToday(file, clock.Today, user.Zone, await ClinicianNamesAsync(ct), user.PracticeName, treat, stickers, reminder);
     }
 
     /// <summary>Adds a line to the append-only audit table. Details are codes and ids, never free text or results.</summary>

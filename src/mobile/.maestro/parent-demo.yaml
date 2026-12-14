@@ -1,0 +1,43 @@
+# src/mobile/.maestro/parent-demo.yaml
+# The parent demo path on an Android emulator or phone, for Maestro (https://maestro.mobile.dev).
+# NOT RUN yet: the build machine has no Android SDK. It needs a development build of the app installed,
+# the stack reachable from the device, freshly reset demo data, and the demo password:
+#   maestro test -e LYNXI_DEMO_PASSWORD=<password> .maestro/parent-demo.yaml
+appId: example.lynxi.parent
+---
+- launchApp:
+    clearState: true
+- tapOn: "Se connecter"
+- tapOn:
+    id: "username"
+- inputText: "sofia.roux@lynxi.example"
+- tapOn:
+    id: "password"
+- inputText: ${LYNXI_DEMO_PASSWORD}
+- tapOn:
+    id: "kc-login"
+- assertVisible: "Le cache de Inès"
+- assertVisible: "6 heures par jour"
+- tapOn:
+    id: "timer-start"
+- assertVisible:
+    id: "clock"
+# Lock the phone and come back: the clock must have kept counting from the stored start.
+- pressKey: Lock
+- waitForAnimationToEnd:
+    timeout: 65000
+- pressKey: Power
+- swipe:
+    direction: UP
+- assertVisible:
+    id: "clock"
+    text: "00:01:.*"
+- tapOn:
+    id: "timer-stop"
+- assertVisible: "Retirer"
+- tapOn:
+    id: "tab-progress"
+- assertVisible: "5 derniers jours"
+- tapOn:
+    id: "tab-care"
+- assertVisible: "Prescription en cours"

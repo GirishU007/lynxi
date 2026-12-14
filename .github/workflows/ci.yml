@@ -59,6 +59,23 @@ jobs:
       - run: npm run build
       - run: npm audit --audit-level=high
 
+  mobile:
+    # Lint (including "no literal text in screens"), types, unit and screen tests, and a web build as proof the app bundles.
+    # A phone build needs Expo's build service and is Phase 6.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run check
+      - run: npm run export:web
+      - run: npm audit --audit-level=high
+
   image:
     runs-on: ubuntu-latest
     steps:

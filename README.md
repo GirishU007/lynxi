@@ -27,6 +27,7 @@ dotnet test src/api --nologo
 | What | Where |
 | --- | --- |
 | Clinician dashboard | http://localhost:3100 |
+| Parent app, run in a browser (development) | http://localhost:8081, started by hand, see below |
 | API | http://localhost:5080 (`/health`, `/openapi/v1.json`) |
 | Keycloak | http://localhost:8180 (admin console: user `admin`) |
 | PostgreSQL | localhost:15432, database `lynxi` |
@@ -34,7 +35,7 @@ dotnet test src/api --nologo
 
 Ports 8180 and 15432 are used because 8080 and 5432 are often taken; change them with `LYNXI_KC_PORT` and `LYNXI_PG_PORT`. With no `infra/.env` file the stack uses local-only passwords and listens on this machine only. Before running it anywhere else, copy `infra/env.example` to `infra/.env` and set real values. Stop with `docker compose -f infra/docker-compose.yml down` (add `-v` to wipe the data).
 
-Open the dashboard at http://localhost:3100 and sign in as `claire.vasseur@lynxi.example` (ophthalmologist), `marion.delmas@lynxi.example` (orthoptist) or `admin@lynxi.example` (read only), with the password you gave the script. Each family has a sign-in too, for example `camille.martin@lynxi.example`; the dashboard turns a parent away, and the parent app is Phase 4. The language switch is at the bottom left; French is the default.
+Open the dashboard at http://localhost:3100 and sign in as `claire.vasseur@lynxi.example` (ophthalmologist), `marion.delmas@lynxi.example` (orthoptist) or `admin@lynxi.example` (read only), with the password you gave the script. Each family has a sign-in too, for example `camille.martin@lynxi.example`; the dashboard turns a parent away; the parent app is below. The language switch is at the bottom left; French is the default.
 
 ```powershell
 # Dashboard checks: lint, types and component tests, then the browser tests against the running stack.
@@ -46,6 +47,25 @@ cd ../..
 # Work on the dashboard with live reload: stop the container, then run the dev server on the same port.
 docker compose -f infra/docker-compose.yml stop web
 cd src/web; npm run dev
+```
+
+### The parent app
+
+The parent app is an Expo (React Native) project in `src/mobile`. Until there is a phone build (Phase 6), the quickest way to see it is in a browser on this machine. Run `New-DemoUsers.ps1 -DevClient` once first: it lets the local sign-in server accept the browser address.
+
+```powershell
+cd src/mobile; npm ci
+npm run preview                    # builds the app for the browser and serves it on http://localhost:8081
+```
+
+Open http://localhost:8081, narrow the window to phone width, and sign in as a parent, for example `camille.martin@lynxi.example` (Léa, one hour from the alarm) or `karim.lefevre@lynxi.example` (Adam, a regime change to confirm). A browser cannot show the notifications or the alarm on a locked phone; those need a real phone.
+
+```powershell
+# Parent app checks: lint, types, unit and screen tests; then the browser tests against the running stack.
+cd src/mobile; npm run check
+docker compose -f ../../infra/docker-compose.yml run --rm migrate --seed=always   # the tests need the starting data
+npm run export:web; npm run e2e
+cd ../..
 ```
 
 ```powershell

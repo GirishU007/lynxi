@@ -142,13 +142,13 @@ public static class ChildViews
             history.OrderByDescending(h => h.OccurredAt).Select(h => new FileEventDto(h.OccurredAt, h.Actor, h.Action, h.Data)).ToList());
     }
 
-    public static ParentTodayDto ParentToday(ChildFile file, DateOnly today, IReadOnlyDictionary<Guid, string> clinicians, string practiceName,
+    public static ParentTodayDto ParentToday(ChildFile file, DateOnly today, TimeZoneInfo zone, IReadOnlyDictionary<Guid, string> clinicians, string practiceName,
         string treat, IReadOnlyList<StickerAward> stickers, Reminder? reminder)
     {
         var p = file.Snapshot;
         var eyeToCover = file.Child.AmblyopicEye == Eye.Left ? Eye.Right : Eye.Left; // the patch goes on the good eye
         return new ParentTodayDto(
-            file.Child.Id, file.Child.FirstName, today, Treatment.Phase(p), eyeToCover, file.Current?.ToDto(),
+            file.Child.Id, file.Child.FirstName, today, zone.Id, Treatment.Phase(p), eyeToCover, file.Current?.ToDto(),
             file.Consolidation is { } c ? new ConsolidationDto(c.Filter, c.StartDate) : null,
             Adherence.PrescribedMinutes(p, today), Adherence.LoggedMinutes(p, today), Adherence.GoalMet(p, today),
             file.Sessions.Where(s => s.Day == today).Select(s => new SessionDto(s.Id, s.Day, s.StartedAt, s.Minutes, s.Activity)).ToList(),

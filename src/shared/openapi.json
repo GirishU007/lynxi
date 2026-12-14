@@ -2116,6 +2116,7 @@
           "childId",
           "firstName",
           "today",
+          "timeZone",
           "phase",
           "eyeToCover",
           "prescription",
@@ -2147,6 +2148,9 @@
           "today": {
             "type": "string",
             "format": "date"
+          },
+          "timeZone": {
+            "type": "string"
           },
           "phase": {
             "$ref": "#/components/schemas/TreatmentPhase"

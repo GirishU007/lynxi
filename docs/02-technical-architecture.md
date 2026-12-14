@@ -114,6 +114,21 @@ Keycloak as the OIDC provider, issuing JWTs to both apps. Parents sign in with a
 
 `src/web` is a Next.js site whose pages run in the browser (ADR 0009). The browser signs in to Keycloak with the authorisation-code flow and PKCE, keeps the token for the tab, and calls the API through the generated client; the API names the dashboard's address as the only browser origin it accepts. Screens read through React Query. After a write the API's answer replaces the cached page; when SignalR says a child changed, that child and the list are read again. Every sentence comes from `src/lib/fr.ts` or `en.ts`, built from the codes and numbers the API sends. The dashboard holds no rules: the two thresholds it repeats (the five-day window in a column title, the hour past the alarm in the chart's colours) are for wording and colour only.
 
+### 1.7 Parent app (Phase 4)
+
+An Expo (React Native) app in `src/mobile`, in TypeScript, talking to the API through the same generated client as the dashboard (ADR 0010). Four tabs: Today, Rewards, Progress, Care.
+
+| Part | File | What it does |
+| --- | --- | --- |
+| Timer arithmetic | `src/lib/timer.ts` | Elapsed time is "now minus the stored start"; whole minutes; split at midnight; the alarm time |
+| Locked-phone alarm | `src/lib/alarm.ts` | The moments to notify: the alarm, then every 30 seconds for 10 minutes (Decision, 14 Dec 2026) |
+| Offline queue | `src/lib/queue.ts` | Finished runs wait on the phone until the server has answered about each one |
+| Store | `src/lib/store.ts` | One state for the screens: the server's day, the running timer, the queue; books the alarm and the reminder |
+| Sign-in | `src/lib/auth.ts`, `signin.ts` | Keycloak code flow with PKCE; refresh token in the phone's keychain |
+| Notifications | `src/lib/notifications.ts` | Local alarm and daily reminder; push token for "new instruction" |
+
+The phone, the server, the clock and the notifications are passed into the store as parameters, so every rule above is tested without a phone. The same code runs in a browser for development and for the Playwright run of the parent path; notifications do nothing there.
+
 ## 2. Domain data model
 
 ```mermaid
@@ -338,7 +353,7 @@ Built in Phase 2. The contract is `src/shared/openapi.json`, written from the ru
 | `POST /api/children/{id}/notes` | Prescriber | Add a note | `addNote()` |
 | `POST /api/children/{id}/invite` | Prescriber | A fresh code while no family is linked | not in prototype |
 | `POST /api/invites/redeem` | Signed in with the Parent role | Link this sign-in to the child | not in prototype |
-| `GET /api/me/child` | Parent | Everything the parent app shows; no acuity, test, note, flag or status | `parentPatient()` |
+| `GET /api/me/child` | Parent | Everything the parent app shows, with the practice's time zone; no acuity, test, note, flag or status | `parentPatient()` |
 | `POST /api/children/{id}/sessions` | Parent | Save timer runs; safe to send twice; each refused run is listed with its reason and the rest are saved | `logTimerSession()` |
 | `DELETE /api/children/{id}/sessions/{sessionId}` | Parent | Remove a session of today | `deleteSession()` |
 | `POST /api/children/{id}/day-reports` | Parent | Hard day; skin tips as codes, or the bonus | `reportDay()` |
