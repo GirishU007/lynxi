@@ -77,10 +77,22 @@ services:
       Auth__Audience: lynxi-api
       ConnectionStrings__Redis: redis:6379
       Jobs__Enabled: "true"
+      Cors__Origins__0: http://localhost:3100 # the dashboard; the same address is registered in the Keycloak realm
     ports: ["127.0.0.1:5080:8080"]
     depends_on:
       migrate: { condition: service_completed_successfully }
       redis: { condition: service_healthy }
+
+  # The clinician dashboard. Port 3100 is fixed: Keycloak only returns sign-ins to that address.
+  web:
+    build:
+      context: ..
+      dockerfile: src/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:5080
+        NEXT_PUBLIC_AUTH_URL: http://localhost:${LYNXI_KC_PORT:-8180}/realms/lynxi
+    ports: ["127.0.0.1:3100:3100"]
+    depends_on: [api]
 
 volumes:
   pgdata:

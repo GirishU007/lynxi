@@ -110,6 +110,10 @@ One database, shared schema, **row-level security by practice**. Every clinical 
 
 Keycloak as the OIDC provider, issuing JWTs to both apps. Parents sign in with a one-time code; clinicians with password plus a second factor, with Pro Santé Connect federation to evaluate (to verify eligibility). Roles in the token: `Parent`, `Orthoptist`, `Ophthalmologist`, `PracticeAdmin` (ADR 0004); the data model keeps the word guardian for the person. In the demo everyone signs in with a password; the one-time code and the second factor are for the pilot. SME Q17: `orthoptist` and `ophthalmologist` carry the same prescribing permissions.
 
+### 1.6 Clinician dashboard (Phase 3)
+
+`src/web` is a Next.js site whose pages run in the browser (ADR 0009). The browser signs in to Keycloak with the authorisation-code flow and PKCE, keeps the token for the tab, and calls the API through the generated client; the API names the dashboard's address as the only browser origin it accepts. Screens read through React Query. After a write the API's answer replaces the cached page; when SignalR says a child changed, that child and the list are read again. Every sentence comes from `src/lib/fr.ts` or `en.ts`, built from the codes and numbers the API sends. The dashboard holds no rules: the two thresholds it repeats (the five-day window in a column title, the hour past the alarm in the chart's colours) are for wording and colour only.
+
 ## 2. Domain data model
 
 ```mermaid

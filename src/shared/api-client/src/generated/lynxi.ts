@@ -278,6 +278,13 @@ export interface DailyMinutesDto {
   prescribedMinutes: number | string;
 }
 
+export interface LateSyncDto {
+  day: string;
+  /** @pattern ^-?(?:0|[1-9]\d*)$ */
+  minutes: number | string;
+  syncedDay: string;
+}
+
 export type HardDayReason = typeof HardDayReason[keyof typeof HardDayReason];
 
 
@@ -338,6 +345,9 @@ export interface ChildDetailDto {
   visits: VisitDto[];
   acuity: AcuityDto[];
   last28Days: DailyMinutesDto[];
+  /** @pattern ^-?(?:0|[1-9]\d*)$ */
+  streakDays: number | string;
+  lateSynced: LateSyncDto[];
   dayReports: DayReportDto[];
   notes: NoteDto[];
   history: FileEventDto[];

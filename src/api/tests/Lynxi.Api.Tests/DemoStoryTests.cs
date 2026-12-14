@@ -57,7 +57,8 @@ public class DemoStoryTests(ApiFixture api)
         Assert.Equal(ApiFixture.Today, changed.CurrentPrescription.StartDate);
         Assert.Equal((PatchingRegime.SixHours, (DateOnly?)ApiFixture.Today), (changed.EarlierPrescriptions[^1].Regime, changed.EarlierPrescriptions[^1].EndDate));
         Assert.False(changed.Instruction!.Acknowledged);
-        Assert.Contains(changed.History, h => h.Action == "RegimeChanged" && h.Actor == ApiFixture.Vasseur);
+        Assert.Contains(changed.History, h => h.Action == "RegimeChanged" && h.Actor == "Dr Claire Vasseur" && h.Data.Contains("\"from\""));
+        Assert.Contains(changed.History, h => h.Action == "FirstVisit" && h.Data.Contains("\"regime\"")); // seeded lines carry the same details as live ones
         Assert.Equal([new PushTarget("ExponentPushToken[test]", "fr")], api.Push.Sent); // the phone is told, with no health detail in the message
 
         // The parent sees the new plan and the message, and confirms.

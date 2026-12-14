@@ -98,7 +98,8 @@ public static class DemoSeeder
                 Phase = c.Consolidation is null ? TreatmentPhase.Patching : TreatmentPhase.Consolidation,
             });
 
-            foreach (var (period, index) in c.Earlier.Append(c.Current).Select((p, i) => (p, i)))
+            var periods = c.Earlier.Append(c.Current).ToList();
+            foreach (var (period, index) in periods.Select((p, i) => (p, i)))
             {
                 db.Prescriptions.Add(new Prescription
                 {
@@ -113,7 +114,7 @@ public static class DemoSeeder
                     EndDate = period.EndDate,
                     Note = c.PrescriptionNote is { Length: > 0 } note ? note : null,
                 });
-                if (index > 0) Audit("RegimeChanged", period.StartDate, c.ClinicianKey, new { regime = period.Regime.ToString() });
+                if (index > 0) Audit("RegimeChanged", period.StartDate, c.ClinicianKey, new { from = periods[index - 1].Regime.ToString(), to = period.Regime.ToString() });
             }
 
             var visits = new List<Visit>();
@@ -122,7 +123,8 @@ public static class DemoSeeder
                 var visit = new Visit { Id = Guid.NewGuid(), PracticeId = practice, ChildId = child, CourseId = course, ClinicianId = Id(v.ClinicianKey), Kind = v.Kind, VisitDate = v.Day };
                 visits.Add(visit);
                 db.Visits.Add(visit);
-                Audit(v.Kind == VisitKind.First ? "FirstVisit" : "ControlRecorded", v.Day, v.ClinicianKey, new { kind = v.Kind.ToString() });
+                if (v.Kind == VisitKind.First) Audit("FirstVisit", v.Day, v.ClinicianKey, new { regime = periods[0].Regime.ToString() });
+                else Audit("ControlRecorded", v.Day, v.ClinicianKey, new { kind = v.Kind.ToString() });
             }
             var first = visits.Single(v => v.Kind == VisitKind.First);
             db.BinocularTests.Add(new BinocularTest { Id = Guid.NewGuid(), PracticeId = practice, ChildId = child, VisitId = first.Id, LangScore = c.LangScore, TnoResult = c.TnoResult });

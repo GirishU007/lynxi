@@ -87,6 +87,10 @@ builder.Services
     });
 builder.Services.AddAuthorization(o => o.AddLynxiPolicies());
 
+// The dashboard runs in a browser at another address, so its origin has to be named. Nothing else may call from a browser. No cookies are involved: the token travels in a header.
+var origins = config.GetSection("Cors:Origins").Get<string[]>() ?? [];
+builder.Services.AddCors(o => o.AddDefaultPolicy(p => p.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod()));
+
 // An invitation code is short enough to read aloud, so guessing is slowed: five tries a minute per sign-in name.
 builder.Services.AddRateLimiter(o =>
 {
@@ -97,6 +101,7 @@ builder.Services.AddRateLimiter(o =>
 
 var app = builder.Build();
 
+app.UseCors();
 app.UseAuthentication();
 app.UseMiddleware<IdentityMiddleware>();
 app.UseAuthorization();

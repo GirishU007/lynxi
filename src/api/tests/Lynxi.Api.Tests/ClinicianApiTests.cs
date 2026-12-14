@@ -151,7 +151,7 @@ public class ClinicianApiTests(ApiFixture api)
         // Every step left a line in the append-only audit table, with who and when.
         Assert.Equal(["ConsolidationStarted", "ControlRecorded", "TreatmentCompleted"],
             done.History.Where(h => h.At == api.Clock.GetUtcNow()).Select(h => h.Action).Order());
-        Assert.All(done.History.Where(h => h.At == api.Clock.GetUtcNow()), h => Assert.Equal(ApiFixture.Vasseur, h.Actor));
+        Assert.All(done.History.Where(h => h.At == api.Clock.GetUtcNow()), h => Assert.Equal("Dr Claire Vasseur", h.Actor)); // the name, not the sign-in address
     }
 
     [Fact(DisplayName = "a first visit creates the child, the plan and a one-time invitation; a new sign-in redeems it once and sees that child only")]

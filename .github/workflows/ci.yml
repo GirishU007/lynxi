@@ -43,12 +43,30 @@ jobs:
       - run: npm run check
       - run: npm audit --audit-level=high
 
+  web:
+    # Lint (including "no literal text in screens"), types, component tests, production build. The browser tests need the whole stack and run locally.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm audit --audit-level=high
+
   image:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Build the API image
         run: docker build -f src/api/Dockerfile -t lynxi-api:ci .
+      - name: Build the dashboard image
+        run: docker build -f src/web/Dockerfile -t lynxi-web:ci .
 
   prototype:
     runs-on: ubuntu-latest

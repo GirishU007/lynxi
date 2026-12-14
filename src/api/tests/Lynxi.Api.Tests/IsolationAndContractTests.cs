@@ -65,6 +65,23 @@ public class IsolationAndContractTests(ApiFixture api)
         Assert.Null(Common.IdentityMiddleware.PracticeOf(forged));
     }
 
+    [Fact(DisplayName = "a browser may call the API from the dashboard's address only")]
+    public async Task Cors()
+    {
+        async Task<string?> AllowedFor(string origin)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Options, "/api/children");
+            request.Headers.Add("Origin", origin);
+            request.Headers.Add("Access-Control-Request-Method", "GET");
+            request.Headers.Add("Access-Control-Request-Headers", "authorization");
+            var response = await api.Client().SendAsync(request, Ct);
+            return response.Headers.TryGetValues("Access-Control-Allow-Origin", out var values) ? values.Single() : null;
+        }
+
+        Assert.Equal("http://localhost:3100", await AllowedFor("http://localhost:3100"));
+        Assert.Null(await AllowedFor("https://elsewhere.example"));
+    }
+
     [Fact(DisplayName = "a token whose role does not match the person's row is treated as unknown")]
     public async Task RoleMustMatch()
     {

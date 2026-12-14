@@ -54,6 +54,9 @@ public record ChildSummaryDto(
     Guid LeadClinicianId,
     string LeadClinicianName);
 
+/// <summary>Decision (13 Dec 2026): time the family sent in two or more days after the day it is for, so the clinician can weigh it.</summary>
+public record LateSyncDto(DateOnly Day, int Minutes, DateOnly SyncedDay);
+
 public record ChildDetailDto(
     ChildSummaryDto Summary,
     DateOnly Today,
@@ -74,6 +77,8 @@ public record ChildDetailDto(
     IReadOnlyList<VisitDto> Visits,
     IReadOnlyList<AcuityDto> Acuity,
     IReadOnlyList<DailyMinutesDto> Last28Days,
+    int StreakDays,
+    IReadOnlyList<LateSyncDto> LateSynced,
     IReadOnlyList<DayReportDto> DayReports,
     IReadOnlyList<NoteDto> Notes,
     IReadOnlyList<FileEventDto> History);

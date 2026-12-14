@@ -237,7 +237,11 @@ Evaluated in this order; the first match wins.
 - **N20.** Which topics may the parent assistant answer, which must it always pass to you, and are the draft answers right? Each one needs your approval before it is used.
 - **N21.** Who checks the French clinical wording (regime names, skin tips, the assistant's refusals)?
 - **N22.** Is "likely to fall under 50% in the next 14 days" the warning you would want, and is 14 days early enough to act?
-- **N23.** If the phone is locked when the time is up, is a notification sound repeated a few times enough, or must it keep sounding until the parent stops the timer? (An iPhone may not allow the second; to verify.)
+- **N23.** If the phone is locked when the time is up, is a notification sound repeated a few times enough, or must it keep sounding until the parent stops the timer? (An iPhone may not allow the second; to verify.) **Still open on 14 Dec 2026: the answer received was "yes", which does not choose between the two.**
+
+**Decided after Phase 2, 13 Dec 2026**
+- **Decision (Girish).** Time the family's phone sends in two or more days after the day it is for is listed on the child's page under "Time sent in late". It still counts towards adherence. The two-day threshold is an Assumption: a phone offline overnight is ordinary.
+- **SME (via Girish).** Parents see the prescription's practical line (for example "change the patch morning and evening").
 
 **Still open from the first round**
 - **Q6.** Should part of a day earn something, especially on 8 to 24 hour regimes?

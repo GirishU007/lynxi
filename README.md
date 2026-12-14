@@ -26,6 +26,7 @@ dotnet test src/api --nologo
 
 | What | Where |
 | --- | --- |
+| Clinician dashboard | http://localhost:3100 |
 | API | http://localhost:5080 (`/health`, `/openapi/v1.json`) |
 | Keycloak | http://localhost:8180 (admin console: user `admin`) |
 | PostgreSQL | localhost:15432, database `lynxi` |
@@ -33,7 +34,19 @@ dotnet test src/api --nologo
 
 Ports 8180 and 15432 are used because 8080 and 5432 are often taken; change them with `LYNXI_KC_PORT` and `LYNXI_PG_PORT`. With no `infra/.env` file the stack uses local-only passwords and listens on this machine only. Before running it anywhere else, copy `infra/env.example` to `infra/.env` and set real values. Stop with `docker compose -f infra/docker-compose.yml down` (add `-v` to wipe the data).
 
-Demo sign-ins are `claire.vasseur@lynxi.example` (ophthalmologist), `marion.delmas@lynxi.example` (orthoptist), `admin@lynxi.example` and one per family, for example `camille.martin@lynxi.example`. There is no screen to sign in to yet: the web dashboard is Phase 3 and the parent app Phase 4. Until then the API can be explored from `http://localhost:5080/openapi/v1.json`.
+Open the dashboard at http://localhost:3100 and sign in as `claire.vasseur@lynxi.example` (ophthalmologist), `marion.delmas@lynxi.example` (orthoptist) or `admin@lynxi.example` (read only), with the password you gave the script. Each family has a sign-in too, for example `camille.martin@lynxi.example`; the dashboard turns a parent away, and the parent app is Phase 4. The language switch is at the bottom left; French is the default.
+
+```powershell
+# Dashboard checks: lint, types and component tests, then the browser tests against the running stack.
+cd src/web; npm ci; npm run check
+npx playwright install chromium   # once
+npm run e2e                        # needs LYNXI_DEMO_PASSWORD, as above
+cd ../..
+
+# Work on the dashboard with live reload: stop the container, then run the dev server on the same port.
+docker compose -f infra/docker-compose.yml stop web
+cd src/web; npm run dev
+```
 
 ```powershell
 # Put the demo data back to its starting point, dated today (wipes every table, made-up data only).

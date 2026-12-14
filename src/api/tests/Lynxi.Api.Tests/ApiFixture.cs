@@ -101,6 +101,7 @@ public sealed class ApiFixture : IAsyncLifetime
         _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
         {
             b.UseSetting("ConnectionStrings:App", AppConnection);
+            b.UseSetting("Cors:Origins:0", "http://localhost:3100");
             b.ConfigureTestServices(services =>
             {
                 services.AddSingleton<TimeProvider>(Clock);

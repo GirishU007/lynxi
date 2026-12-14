@@ -108,7 +108,17 @@ public static class ChildViews
             next is null ? null : Control(file, next), file.Child.LeadClinicianId, clinicians.GetValueOrDefault(file.Child.LeadClinicianId, ""));
     }
 
-    public static ChildDetailDto Detail(ChildFile file, DateOnly today, IReadOnlyDictionary<Guid, string> clinicians,
+    /// <summary>Assumption: "late" is two or more calendar days after the day patched. A phone offline overnight is ordinary.</summary>
+    public const int LateSyncDays = 2;
+
+    private static IReadOnlyList<LateSyncDto> LateSynced(ChildFile file, DateOnly today, TimeZoneInfo zone) =>
+        file.Sessions.Where(s => s.Day > today.AddDays(-28))
+            .Select(s => (s.Day, s.Minutes, Synced: PracticeClock.DayOf(s.SyncedAt, zone)))
+            .Where(s => Days.Between(s.Day, s.Synced) >= LateSyncDays)
+            .GroupBy(s => (s.Day, s.Synced)).OrderBy(g => g.Key.Day)
+            .Select(g => new LateSyncDto(g.Key.Day, g.Sum(s => s.Minutes), g.Key.Synced)).ToList();
+
+    public static ChildDetailDto Detail(ChildFile file, DateOnly today, TimeZoneInfo zone, IReadOnlyDictionary<Guid, string> clinicians,
         (string Name, string Relation)? guardian, BinocularTest? binocular, IEnumerable<ClinicalNote> notes, IEnumerable<AuditEntry> history)
     {
         var p = file.Snapshot;
@@ -126,7 +136,7 @@ public static class ChildViews
             file.Consolidation is { } c ? new ConsolidationDto(c.Filter, c.StartDate) : null, file.Course.CompletedDate,
             Controls.Schedule(p, today).Select(s => Control(file, s)).ToList(), file.Visits.Select(Visit).ToList(),
             file.Acuity.OrderBy(a => dates[a.VisitId]).Select(a => new AcuityDto(dates[a.VisitId], a.Eye, a.Tenths, a.Test)).ToList(),
-            Last28Days(p, today),
+            Last28Days(p, today), Adherence.Streak(p, today), LateSynced(file, today, zone),
             file.DayReports.OrderByDescending(r => r.Day).Select(r => new DayReportDto(r.Day, r.Reason, r.Note, r.BonusArmed)).ToList(),
             notes.OrderByDescending(n => n.WrittenAt).Select(n => new NoteDto(n.WrittenAt, clinicians.GetValueOrDefault(n.ClinicianId, ""), n.Text)).ToList(),
             history.OrderByDescending(h => h.OccurredAt).Select(h => new FileEventDto(h.OccurredAt, h.Actor, h.Action, h.Data)).ToList());

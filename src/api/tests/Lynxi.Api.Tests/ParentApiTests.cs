@@ -119,6 +119,22 @@ public class ParentApiTests(ApiFixture api)
         Assert.Equal(ChildStatus.Watch, lea.Status);
     }
 
+    [Fact(DisplayName = "time sent in two or more days after the day it is for is marked for the clinician; next-morning sync is not")]
+    public async Task LateSyncIsMarked()
+    {
+        await api.ResetAsync();
+        await using (var db = api.OwnerContext())
+            await db.PatchSessions.IgnoreQueryFilters().Where(s => s.ChildId == ApiFixture.Lea && s.Day >= ApiFixture.Today.AddDays(-3)).ExecuteDeleteAsync(Ct);
+        await Sync(api.Parent(), Lea, Run(At(-3, 9), At(-3, 15))); // three days ago, sent today
+        await Sync(api.Parent(), Lea, Run(At(-1, 9), At(-1, 15))); // yesterday, sent today: an ordinary offline evening
+
+        var page = await api.Ophthalmologist().GetAsync<ChildDetailDto>(Lea);
+        var late = Assert.Single(page.LateSynced);
+        Assert.Equal((ApiFixture.Today.AddDays(-3), 360, ApiFixture.Today), (late.Day, late.Minutes, late.SyncedDay));
+        Assert.Equal(1, page.StreakDays); // yesterday is complete, the day before has nothing
+        Assert.DoesNotContain("late", (await api.Parent().GetStringAsync("/api/me/child", Ct)).ToLowerInvariant());
+    }
+
     [Fact(DisplayName = "M4, M5: skin gives the three tips and a flag; a refusal arms the bonus; the gift opens once, only when the time is done, with two stickers")]
     public async Task HardDayAndGift()
     {

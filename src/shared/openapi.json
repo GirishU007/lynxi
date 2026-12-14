@@ -1142,6 +1142,8 @@
           "visits",
           "acuity",
           "last28Days",
+          "streakDays",
+          "lateSynced",
           "dayReports",
           "notes",
           "history"
@@ -1261,6 +1263,20 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DailyMinutesDto"
+            }
+          },
+          "streakDays": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "lateSynced": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LateSyncDto"
             }
           },
           "dayReports": {
@@ -1951,6 +1967,32 @@
           "expiresAt": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "LateSyncDto": {
+        "required": [
+          "day",
+          "minutes",
+          "syncedDay"
+        ],
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "minutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "syncedDay": {
+            "type": "string",
+            "format": "date"
           }
         }
       },

@@ -23,7 +23,10 @@ public sealed class Readers(LynxiDbContext db, ChildFiles files, CurrentUser use
         var binocular = firstVisit is null ? null : await db.BinocularTests.AsNoTracking().FirstOrDefaultAsync(b => b.VisitId == firstVisit.Id, ct);
         var notes = await db.ClinicalNotes.AsNoTracking().Where(n => n.ChildId == childId).ToListAsync(ct);
         var history = await db.AuditEntries.AsNoTracking().Where(a => a.ChildId == childId).ToListAsync(ct);
-        return ChildViews.Detail(file, clock.Today, await ClinicianNamesAsync(ct), guardian is null ? null : (guardian.Name, guardian.Relation), binocular, notes, history);
+        // The audit line keeps the sign-in name; the page shows the person's name. These rows are untracked copies, so nothing is written back.
+        var people = await db.Clinicians.AsNoTracking().ToDictionaryAsync(c => c.Login, c => c.Name, ct);
+        foreach (var line in history) line.Actor = people.GetValueOrDefault(line.Actor, line.Actor);
+        return ChildViews.Detail(file, clock.Today, user.Zone, await ClinicianNamesAsync(ct), guardian is null ? null : (guardian.Name, guardian.Relation), binocular, notes, history);
     }
 
     /// <summary>The parent's view of a child they care for. Null when they hold no care link for it.</summary>
