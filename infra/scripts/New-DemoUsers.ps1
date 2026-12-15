@@ -16,10 +16,12 @@ if (-not $password -or $password.Length -lt 8) { throw "Set LYNXI_DEMO_PASSWORD 
 $adminPassword = if ($env:KEYCLOAK_ADMIN_PASSWORD) { $env:KEYCLOAK_ADMIN_PASSWORD } else { "lynxi-local-only" }
 
 function Invoke-Kcadm {
-    param([string[]]$Arguments, [switch]$AllowFailure)
+    param([string[]]$Arguments, [switch]$AllowFailure, [string]$Json)
     # kcadm writes progress to the error stream; in Windows PowerShell 5 that would stop the script, so it is relaxed for this call only.
     $ErrorActionPreference = "Continue"
-    $output = & docker compose -f $compose exec -T keycloak /opt/keycloak/bin/kcadm.sh @Arguments --config /tmp/kcadm.config 2>&1
+    # JSON goes in on standard input: Windows PowerShell 5 strips the quotes from JSON passed as an argument.
+    if ($Json) { $output = $Json | & docker compose -f $compose exec -T keycloak /opt/keycloak/bin/kcadm.sh @Arguments -f - --config /tmp/kcadm.config 2>&1 }
+    else { $output = & docker compose -f $compose exec -T keycloak /opt/keycloak/bin/kcadm.sh @Arguments --config /tmp/kcadm.config 2>&1 }
     if ($LASTEXITCODE -ne 0 -and -not $AllowFailure) { throw "kcadm $($Arguments[0]) failed: $output" }
     return $output
 }
@@ -54,7 +56,7 @@ if ($DevClient) {
     # The parent app can run in a browser for development and its browser tests (http://localhost:8081). A phone build never uses this address.
     $found = (Invoke-Kcadm @("get", "clients", "-r", "lynxi", "-q", "clientId=lynxi-mobile", "--fields", "id", "--format", "csv", "--noquotes")) | Select-Object -Last 1
     $mobileId = "$found".Trim()
-    Invoke-Kcadm @("update", "clients/$mobileId", "-r", "lynxi", "-s", 'redirectUris=["lynxi://auth","http://localhost:8081/*"]', "-s", 'webOrigins=["http://localhost:8081"]') | Out-Null
+    Invoke-Kcadm @("update", "clients/$mobileId", "-r", "lynxi", "-m") -Json '{"redirectUris":["lynxi://auth","http://localhost:8081/*"],"webOrigins":["http://localhost:8081"]}' | Out-Null
     Write-Host "lynxi-mobile client also accepts http://localhost:8081 (local development only)."
 }
 Write-Host "Done: $($users.Count) demo users."
