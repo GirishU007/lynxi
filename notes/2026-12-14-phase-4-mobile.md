@@ -49,8 +49,7 @@ Not done, by choice: the CORS line for `localhost:8081` stays in the one compose
 
 ## Left open
 
-- **The browser tests have NOT been run since the review fixes.** They passed 3 of 3 before the review (14 Dec 2026, local stack). The rerun was stopped when the machine ran low on memory. Where the hard questions above say "in the browser test", that test is written and not yet run. To run: reset the demo data, `npm run export:web`, `npm run e2e` in `src/mobile`.
-- The smoke test against the rebuilt API container has not been rerun either.
+- Browser tests rerun on the final code on 15 Dec 2026, local stack, freshly reset demo data: 3 of 3 passed, including the alarm on another tab, the gift, sign-out and the password prompt. The smoke test against the running stack was not rerun (it needs the demo password): NOT VERIFIED.
 - Real phones: alarm delivery when locked, exact timing on Android 14, the sound loop, keychain, sign-in return. All NOT VERIFIED.
 - Push for a new instruction: needs an Expo project id (Phase 6).
 - For Chrysanthi: is 10 minutes of repeats enough (N23); French wording (N21); the skin sheet's closing line (N5).
